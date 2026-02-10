@@ -27,8 +27,9 @@ model DCBusBar "Model of a DC busbar between the module and inverter"
   Modelica.Blocks.Math.Add add(k2=-1) annotation (Placement(transformation(origin = {6, 0}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Math.Division P_to_I annotation (
     Placement(transformation(origin = {-24, -50}, extent = {{-10, -10}, {10, 10}})));
-  Modelica.Blocks.Continuous.Integrator integrator(initType = Modelica.Blocks.Types.Init.SteadyState, k = 1 / C) annotation (
-    Placement(transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}})));
+  Modelica.Blocks.Continuous.Integrator integrator(initType = Modelica.Blocks.Types.Init.SteadyState,
+    k = 1 / C, y_start=Modelica.Constants.eps)
+    annotation (Placement(transformation(origin = {70, 0}, extent = {{-10, -10}, {10, 10}})));
 equation
   connect(I_pv, add.u1) annotation (
     Line(points={{-120.096,51.0723},{-10,51.0723},{-10,6},{-6,6}},
@@ -47,7 +48,7 @@ equation
     Icon(coordinateSystem(
         extent={{-100, -100},{100, 100}},
         preserveAspectRatio=true,
-        grid={2,2}), graphics={Rectangle(lineColor = {118, 18, 62},fillColor = {255, 255, 255}, fillPattern = FillPattern.Solid, extent = {{-100, -100}, {100, 100}}),Text(origin = {-50, -38}, fillPattern = FillPattern.Solid, extent = {{-29.23, -10}, {29.23, 10}}, textString = "P_conv", fontName = "Arial"),Text(origin = {-61.52, 42.04}, fillPattern = FillPattern.Solid, extent = {{-20.9, -9.01}, {20.9, 9.01}}, textString = "I_pv", fontName = "Arial"),Text(origin = {82, 0}, fillPattern = FillPattern.Solid, extent = {{-25.16, -9.47}, {25.16, 9.47}}, textString = "Udc", fontName = "Arial"), Line(points = {{6, 28}, {6, -28}}, color = {118, 18, 62}), Line(points = {{6, 0}, {38, 0}}, color = {118, 18, 62}), Line(points = {{-6, 28}, {-6, -28}}, color = {118, 18, 62}), Line(points = {{-40, 0}, {-6, 0}}, color = {118, 18, 62}), Text(origin = {0, -10}, lineColor = {0, 0, 255}, extent = {{-100, 150}, {100, 110}}, textString = "%name")}),
+        grid={2,2}), graphics={Rectangle(lineColor = {118, 18, 62},fillColor = {255, 255, 255}, fillPattern = FillPattern.Solid, extent = {{-100, -100}, {100, 100}}),Text(origin = {-50, -38},                                  extent = {{-29.23, -10}, {29.23, 10}}, textString = "P_conv", fontName = "Arial"),Text(origin = {-61.52, 42.04},                                  extent = {{-20.9, -9.01}, {20.9, 9.01}}, textString = "I_pv", fontName = "Arial"),Text(origin = {82, 0},                                  extent = {{-25.16, -9.47}, {25.16, 9.47}}, textString = "Udc", fontName = "Arial"), Line(points = {{6, 28}, {6, -28}}, color = {118, 18, 62}), Line(points = {{6, 0}, {38, 0}}, color = {118, 18, 62}), Line(points = {{-6, 28}, {-6, -28}}, color = {118, 18, 62}), Line(points = {{-40, 0}, {-6, 0}}, color = {118, 18, 62}), Text(origin = {0, -10}, textColor = {0, 0, 255}, extent = {{-100, 150}, {100, 110}}, textString = "%name")}),
     Diagram(coordinateSystem(
         extent={{-120, -100},{120, 100}},
         preserveAspectRatio=true,
