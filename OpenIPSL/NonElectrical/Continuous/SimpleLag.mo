@@ -5,7 +5,7 @@ block SimpleLag "First order lag transfer function block"
     annotation (Placement(transformation(extent={{-58,32},{-38,52}})));
   Real state(start=y_start);
   parameter Real K "Gain";
-  parameter Types.Time T "Lag time constant";
+  parameter Types.Time T "Lag time constant" annotation(Evaluate = true);
   parameter Real y_start "Output start value";
 protected
   parameter Real T_mod=if T < Modelica.Constants.eps then 1000 else T;
@@ -22,10 +22,10 @@ equation
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}}), graphics={Text(
           extent={{-18,68},{22,8}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="K"),Text(
           extent={{-68,-20},{72,-80}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="1 + Ts"),Line(
           points={{-78,0},{80,0}},
           color={0,0,255},

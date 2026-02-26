@@ -11,7 +11,7 @@ model NegCurLogic "Negative current logic block"
   Real Crowbar_V;
 equation
   Efd = if XadIfd < 0 then Crowbar_V else Vd;
-  Crowbar_V = if not (RC_rfd > 0 or RC_rfd < 0) then 0 else (-1)*RC_rfd*XadIfd;
+  Crowbar_V = if abs(RC_rfd) < Modelica.Constants.eps then 0 else (-1)*RC_rfd*XadIfd;
   annotation (
     Icon(graphics={Rectangle(
           extent={{-100,100},{100,-100}},
@@ -19,10 +19,10 @@ equation
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid),Text(
           extent={{-80,80},{80,-80}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="Negative Current Logic"),
                                     Text(
           extent={{-150,150},{150,110}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="%name")}));
 end NegCurLogic;

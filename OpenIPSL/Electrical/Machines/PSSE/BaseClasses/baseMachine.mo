@@ -91,6 +91,12 @@ partial model baseMachine "Base machine for PSSE models"
   Types.PerUnit iq "q-axis armature current [pu]";
   Types.PerUnit ud "d-axis terminal voltage [pu]";
   Types.PerUnit uq "q-axis terminal voltage [pu]";
+  Modelica.Blocks.Interfaces.RealOutput QELEC(start=p0)
+    "Machine electrical power (machine base)" annotation (Placement(
+        transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={80,110})));
 protected
   parameter Types.AngularVelocity w_b=2*C.pi*fn "System base speed";
   parameter Real CoB=M_b/S_b;
@@ -111,6 +117,7 @@ equation
   SPEED = w;
   ETERM = Vt;
   PELEC = P/CoB;
+  QELEC = Q/CoB;
   [p.ir; p.ii] = -CoB*[sin(delta), cos(delta); -cos(delta), sin(delta)]*[id; iq];
   [p.vr; p.vi] = [sin(delta), cos(delta); -cos(delta), sin(delta)]*[ud; uq];
   -P = p.vr*p.ir + p.vi*p.ii;
@@ -126,42 +133,33 @@ equation
             100}}), graphics={Rectangle(extent={{-100,100},{100,-100}},
           lineColor={0,0,255}),Text(
           extent={{64,75},{92,65}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="SPEED"),Text(
           extent={{60,-66},{92,-76}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="ISORCE"),Text(
           extent={{64,-25},{92,-35}},
-          lineColor={0,0,255},
+          textColor={0,0,255},
           textString="ETERM"),Text(
           extent={{64,94},{92,84}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="ANGLE"),Text(
           extent={{58,56},{92,46}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="PMECH0"),Text(
           extent={{64,34},{92,24}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="PELEC"),Text(
           extent={{72,-46},{92,-56}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="EFD0"),Text(
           extent={{56,-86},{92,-96}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="XADIFD0"),Text(
           extent={{-90,70},{-50,50}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="PMECH"), Text(
           extent={{-90,-50},{-60,-70}},
-          lineColor={0,0,255},
-          lineThickness=0.5,
+          textColor={0,0,255},
           textString="EFD")}));
 end baseMachine;

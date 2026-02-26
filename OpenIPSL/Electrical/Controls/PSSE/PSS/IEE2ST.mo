@@ -76,19 +76,19 @@ initial equation
   ICS10 = V_S1;
   ICS20 = V_S2;
 equation
-  if V_CU == 0 and not V_CL == 0 then
+  if not (V_CU < 0 or V_CU > 0) and (V_CL < 0 or V_CL > 0) then
     if VCT > V_CL then
       VOTHSG = VSS;
     else
       VOTHSG = 0;
     end if;
-  elseif V_CL == 0 and not V_CU == 0 then
+  elseif not (V_CL < 0 or V_CL > 0) and (V_CU < 0 or V_CU > 0) then
     if VCT < V_CU then
       VOTHSG = VSS;
     else
       VOTHSG = 0;
     end if;
-  elseif V_CU == 0 and V_CL == 0 then
+  elseif not (V_CU < 0 or V_CU > 0) and not (V_CL < 0 or V_CL > 0) then
     VOTHSG = VSS;
   elseif VCT > V_CL and VCT < V_CU then
     VOTHSG = VSS;
@@ -120,19 +120,19 @@ equation
             60}})),
     Icon( graphics={Text(
           extent={{-88,60},{-50,20}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="ICS1"),Text(
           extent={{-90,-20},{-50,-60}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="ICS2"),Text(
           extent={{-20,-70},{20,-92}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="VCT"),Text(
           extent={{50,20},{90,-20}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="VOTHSG"),Text(
           extent={{-40,80},{40,40}},
-          lineColor={28,108,200},
+          textColor={28,108,200},
           textString="IEE2ST"),Rectangle(extent={{-100,100},{100,-100}},
           lineColor={28,108,200})}),
     Documentation(revisions="<html>
