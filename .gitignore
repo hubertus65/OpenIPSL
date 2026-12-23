@@ -25,3 +25,8 @@ dymosim
 !OpenIPSL/Resources/Library/aarch64-linux/*.so
 !OpenIPSL/Resources/Library/aarch64-darwin/*.a
 !OpenIPSL/Resources/Library/arm64-darwin/*.a
+
+# ModCheck reports and run logs
+OpenIPSL/Resources/HtmlReports/
+OpenIPSL/Resources/ModCheck/logs/
+__pycache__/
