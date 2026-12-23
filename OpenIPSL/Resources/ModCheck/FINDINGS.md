@@ -36,6 +36,7 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | M7 | `Examples/PSATSystems/Discretization/FourthOrder_AVRII_Discrete.mo`, `..._Discretized_Continuous.mo`, `DiscreteAVR/AVRTypeII_discrete.mo` | Use `Modelica.Clocked` and `previous()`. Impact finds neither, so clocked models do not compile there |
 | M8 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | No `inner Modelica.Blocks.Noise.GlobalSeed`; the tool adds a default one, so the seed is not set by the model |
 | M9 | `Examples/Microgrids/IEEEMicrogrid/IEEEMicrogrid.mo` | 945,779 steps and 126 s CPU in Impact (CVode), against 11,404 steps and 4.6 s in Dymola, both at 1e-4. Cause not yet known |
+| M10 | `Examples/AKD/System/AKD.mo` | Impact initializes to the trivial solution: `bus_58563.v` = 0 for the whole run (Dymola: 1.0024). The run reports success. Suspected cause: missing start values for the bus voltages |
 
 ## Tools and harness
 
