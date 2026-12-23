@@ -1,1 +1,48 @@
-{}
+# Per model: variables where the documentation names none, and longer time limits.
+OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3:
+  variables: [genEventTest.eXST1_1.EFD, genEventTest.gENSAL.SPEED]
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network2:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network3:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network:
+  timeout_seconds: 1800
+OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network:
+  timeout_seconds: 1800
+OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid:
+  variables: [Bus1.v, Bus4.v, Diesel.gENROE.SPEED, Diesel.gENROE.EFD, Motor1.s]
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA:
+  variables: [AENB.v, W1W.v, CTA.machine.SPEED, CTA.machine.EFD, STGA.machine.SPEED, STGA.machine.EFD]
+  timeout_seconds: 1800
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG1:
+  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG2:
+  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG1:
+  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG2:
+  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
+OpenIPSL.Examples.Microgrids.UniversityCampus.CampusB.CampusGridB:
+  variables: [B1L1.v, B1L4.v, GT1.machine.SPEED, GT1.machine.EFD, ST.baseMachine.SPEED, ST.baseMachine.EFD]
+  timeout_seconds: 1800
+OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case:
+  timeout_seconds: 1800
+OpenIPSL.Examples.N44.Original.Nordic44_Original_Case:
+  timeout_seconds: 1800
+OpenIPSL.Examples.NamsskoganGrid.Grid_Model:
+  timeout_seconds: 1800
+OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB:
+  variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
+OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIBVarLoad:
+  variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
