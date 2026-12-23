@@ -38,6 +38,14 @@ class Generator(unittest.TestCase):
         c = next(c for c in cs if c["model"] == m)
         self.assertEqual((c["variables"], c["timeout_seconds"]), (["time", "x.v"], 1800))
 
+    def test_skip_in_impact_only(self):
+        m = "OpenIPSL.Examples.AKD.System.AKD"
+        cs = build_cases(ROOT, {m: {"skip_impact": "no clocks"}})
+        enabled = {t: next(c for c in case_list(cs, t)["cases"] if c["model"] == m)["enabled"]
+                   for t in ("dymola", "impact")}
+        self.assertEqual(enabled, {"dymola": True, "impact": False})
+        self.assertFalse(any("skip_impact" in c for t in enabled for c in case_list(cs, t)["cases"]))
+
     def test_two_lists_same_cases(self):
         cs = build_cases(ROOT, {})
         d, i = case_list(cs, "dymola"), case_list(cs, "impact")

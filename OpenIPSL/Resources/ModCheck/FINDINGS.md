@@ -33,10 +33,11 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | M4 | e.g. `Examples/KundurSMIB/SMIB_Partial.mo:10`, the DAEMode SMIB examples, N44 generators | Literals such as `Sn=2220000000` do not fit a 32-bit Integer; Impact warns and uses Real. `2220e6` avoids it |
 | M5 | `Examples/OpenCPS/Breakers/Breaker.mo:18-19` | `is = 0 + j*0` equates a Complex with an Integer (the constant folds). Impact refuses it; 3 OpenCPS examples do not compile. `Electrical/Events/Breaker.mo:3` already avoids it with `complexZero = Complex(0, 0)` |
 | M6 | `Electrical/Controls/PSSE/ES/AC7B.mo:82-85` | `EFD(start=VE0)`, where `VE0` is computed in the initial equations of the same block. Impact refuses it: "start value depends on variables which are computed in the same block". Fails `GUnitTest.CTG2` and `STG2` |
-| M7 | `Examples/PSATSystems/Discretization/FourthOrder_AVRII_Discrete.mo`, `..._Discretized_Continuous.mo`, `DiscreteAVR/AVRTypeII_discrete.mo` | Use `Modelica.Clocked` and `previous()`. Impact finds neither, so clocked models do not compile there |
+| M7 | `Examples/PSATSystems/Discretization/FourthOrder_AVRII_Discrete.mo`, `..._Discretized_Continuous.mo`, `DiscreteAVR/AVRTypeII_discrete.mo` | Use `Modelica.Clocked` and `previous()`. Impact does not support clocks. *No fix: skipped in Impact by decision of the owner, 2026-12-23* |
 | M8 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | No `inner Modelica.Blocks.Noise.GlobalSeed`; the tool adds a default one, so the seed is not set by the model |
 | M9 | `Examples/Microgrids/IEEEMicrogrid/IEEEMicrogrid.mo` | 945,779 steps and 126 s CPU in Impact (CVode), against 11,404 steps and 4.6 s in Dymola, both at 1e-4. Cause not yet known |
 | M10 | `Examples/AKD/System/AKD.mo` | Impact initializes to the trivial solution: `bus_58563.v` = 0 for the whole run (Dymola: 1.0024). The run reports success. Suspected cause: missing start values for the bus voltages |
+| M11 | `DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents` | Impact compiles and initializes it, then stops at the fault, t = 1.05 s: "Detected infinite loop in enhanced fixed point iteration in block 2". The log also lists many iteration variables without start values, e.g. `G2_bus7100.sTAB2A.transferFunction3.x_scaled[1]` |
 
 ## Tools and harness
 

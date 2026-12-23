@@ -53,3 +53,8 @@ OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom:
   variables: [B7.v, B8.v, B9.v]
 OpenIPSL.Examples.Tutorial.Example_3.Example_3:
   variables: [B1.v, B2.v, B3.v, gen1.gen.delta, gen2.gen.delta, gen3.gen.delta]
+# Impact does not support clocks (owner, 2026-12-23).
+OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discrete:
+  skip_impact: Modelica.Clocked is not supported
+OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Continuous:
+  skip_impact: Modelica.Clocked is not supported

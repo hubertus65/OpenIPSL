@@ -4,7 +4,8 @@
 
 Settings come from each model's own experiment annotation, the variables from the
 "Variables of interest" list in its documentation. case_overrides.yaml, keyed by model,
-replaces or adds case keys (variables, timeout_seconds).
+replaces or adds case keys (variables, timeout_seconds); skip_impact, with the reason,
+disables the case in the Impact list.
 """
 import re
 from pathlib import Path
@@ -98,7 +99,9 @@ def case_list(cases: list[dict], tool: str) -> dict:
     out = []
     for case in cases:
         c = dict(case)
-        dae, solver = c.pop("dae"), c.pop("solver")
+        dae, solver, skip = c.pop("dae"), c.pop("solver"), c.pop("skip_impact", None)
+        if tool == "impact" and skip:
+            c["enabled"] = False
         if tool == "dymola":
             if solver:
                 c["solver"] = solver
