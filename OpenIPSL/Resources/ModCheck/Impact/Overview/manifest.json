@@ -1,0 +1,5324 @@
+[
+  {
+    "name": "OIPSL_AKD_System_AKD",
+    "model": "OpenIPSL.Examples.AKD.System.AKD",
+    "variables": [
+      "bus_58563.angle",
+      "bus_58563.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 2.475350951994187,
+      "steps": 6472,
+      "rhs_evaluations": 6984,
+      "jacobian_evaluations": 115,
+      "time_events": 2,
+      "error_test_failures": 9,
+      "convergence_failures": 1,
+      "state_events": 2,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "bus_58563.v": "1",
+      "bus_58563.angle": "rad"
+    },
+    "display_units": {
+      "bus_58563.angle": "deg"
+    },
+    "format": "npz",
+    "bytes": 9803,
+    "record": {
+      "schema": 1,
+      "record_id": "453aeba3c634f2a903cf3b6acd29e81424a08e8a57efbda7d5b32b8dcba41871",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:44:01",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c3110e75d508d9948e616aac49c0d5c0",
+        "impact_fmu_id": "openipsl_examples_akd_system_akd_20261223_174324_93d1833",
+        "model_description_sha256": "f9fea1d6ddb3fdcf9cf39b5a9a28907497782f4577c5935bf7dc09df7181187d"
+      },
+      "experiment": {
+        "case_entry_sha256": "708b2d44a11a158e3ac85f6aee07f28b09975548f20472b95cff1700a3135957",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_akd_system_akd_20261223_174324_0e5458f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "e13fcc6b0d2a4c210f0ce6da7d0b2168b89bd64551ed57a6e45101033c531a1e"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.AKD.System.AKD",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 9803,
+        "file": "OIPSL_AKD_System_AKD.npz",
+        "format": "npz",
+        "sha256": "0dff1d7d8da9b4fb9f787d8c810b9f1ad5c389d68e8e7b5e2b3aa0ead558b34c"
+      },
+      "run": {
+        "utc": "2026-12-23T17:44:49+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Line_Opening",
+    "model": "OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening",
+    "variables": [
+      "G1_bus6500.gENSAL.SPEED",
+      "bus_7020.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 149.1384933149966,
+      "steps": 535,
+      "rhs_evaluations": 550,
+      "jacobian_evaluations": 10,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "bus_7020.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 8678,
+    "record": {
+      "schema": 1,
+      "record_id": "ad793e926a4935c4f909ca6802f36daa1d87ce81cfa15a76b5db925a20aabc38",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:19:05",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "bb9745fb247eb9b1751a853395236f05",
+        "impact_fmu_id": "_ginal_systems_nordic44_original_case_line_opening_20261223_191811_901e836",
+        "model_description_sha256": "dcc0436eb1ee37c9d9535d731c0c1493ccb2551a447515a0159ecb9857992e32"
+      },
+      "experiment": {
+        "case_entry_sha256": "186f058a28256c0d37f27afdd3884df0307842ad6f11b47fed9a9173f1c8643a",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ginal_systems_nordic44_original_case_line_opening_20261223_191811_e4a4fec",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "7e95d24f943cf1551c69478c9bb4a2ac4fa9487333e05d9b7e3c31a1a6137435"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 8678,
+        "file": "OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Line_Opening.npz",
+        "format": "npz",
+        "sha256": "f96facb3c38cb8c0f5495a22682548d0973441d64d5fd652ab4b0165c700039a"
+      },
+      "run": {
+        "utc": "2026-12-23T19:23:03+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_DAEMode_SMIB_Examples_Example_1Mod_Network",
+    "model": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network",
+    "variables": [
+      "G1.P",
+      "G1.Q",
+      "G1.order6.v",
+      "G1.order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 1.4866756080009509,
+      "steps": 29291,
+      "rhs_evaluations": 44957,
+      "jacobian_evaluations": 1483,
+      "time_events": 2,
+      "error_test_failures": 1647,
+      "convergence_failures": 0,
+      "state_events": 1227,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.P": "W",
+      "G1.Q": "var"
+    },
+    "display_units": {
+      "G1.P": "MW",
+      "G1.Q": "Mvar"
+    },
+    "format": "npz",
+    "bytes": 198707,
+    "record": {
+      "schema": 1,
+      "record_id": "2b7dd6462238194a205a6541d469ec4f147a483465c5f49abbb0d02469287940",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:23:07",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "653eb73b52c5028224431e692e9d87bd",
+        "impact_fmu_id": "_amples_daemode_smib_examples_example_1mod_network_20261223_192303_72b18a9",
+        "model_description_sha256": "32207ce1a309c09f6e4766a0b1e7681b336da6488f2f61517dec378b21210e3a"
+      },
+      "experiment": {
+        "case_entry_sha256": "9670a8ec450616fb29c0b5c1035181980de94f677b5982cc4c41a7824ce35a95",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amples_daemode_smib_examples_example_1mod_network_20261223_192303_2a3e889",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "a845a466990b6d3d5f9fcf579b6871f96f458da111acb95a681cc675b0a79d94"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 198707,
+        "file": "OIPSL_DAEMode_SMIB_Examples_Example_1Mod_Network.npz",
+        "format": "npz",
+        "sha256": "9d0bdc342342cd67a87cda1be932a28b399c3073e099ba55718d1c8b1a221846"
+      },
+      "run": {
+        "utc": "2026-12-23T19:23:12+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_DAEMode_SMIB_Examples_Example_1_Network1",
+    "model": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1",
+    "variables": [
+      "G1.P",
+      "G1.Q",
+      "G1.order6.v",
+      "G1.order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.6520695519866422,
+      "steps": 5121,
+      "rhs_evaluations": 5206,
+      "jacobian_evaluations": 93,
+      "time_events": 2,
+      "error_test_failures": 6,
+      "convergence_failures": 0,
+      "state_events": 6,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.P": "W",
+      "G1.Q": "var"
+    },
+    "display_units": {
+      "G1.P": "MW",
+      "G1.Q": "Mvar"
+    },
+    "format": "npz",
+    "bytes": 146481,
+    "record": {
+      "schema": 1,
+      "record_id": "22dc756649bae2f9aceee1951599b7a9c333356931cfbb2b83254486dc35a280",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:23:17",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "93365b4d91604904a1ceaa4ba453e45e",
+        "impact_fmu_id": "_examples_daemode_smib_examples_example_1_network1_20261223_192312_6e612d3",
+        "model_description_sha256": "1dc6e7d502b17dc3a326acb34d0b0502b335a6995ed88ed9acdafc5911fb587e"
+      },
+      "experiment": {
+        "case_entry_sha256": "e056f36da65c78c9c0760ac0b66b5d873b1a631f0924864c24990a4962c5efea",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_examples_daemode_smib_examples_example_1_network1_20261223_192312_fd0ae9e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "4e4c0cec7f2f7e0c31b302f82c6d886817aa2a9aa8b3d5d22d81a42f137b69c1"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 146481,
+        "file": "OIPSL_DAEMode_SMIB_Examples_Example_1_Network1.npz",
+        "format": "npz",
+        "sha256": "5b941ab435aa359a1c4560488d9b5dfbb65d6a067bc56bef1dfdff38b08d3965"
+      },
+      "run": {
+        "utc": "2026-12-23T19:23:21+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_DAEMode_SMIB_Examples_Example_1_Network2",
+    "model": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network2",
+    "variables": [
+      "G1.P",
+      "G1.Q",
+      "G1.order6.v",
+      "G1.order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.5848369129962521,
+      "steps": 5026,
+      "rhs_evaluations": 5043,
+      "jacobian_evaluations": 85,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.P": "W",
+      "G1.Q": "var"
+    },
+    "display_units": {
+      "G1.P": "MW",
+      "G1.Q": "Mvar"
+    },
+    "format": "npz",
+    "bytes": 145069,
+    "record": {
+      "schema": 1,
+      "record_id": "79f787adfbc176d221cc2723d4046033a485dd94c24c9982c287a487dc64ab12",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:23:28",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "70f09161ba19a60000d5c4f2d1281fe5",
+        "impact_fmu_id": "_examples_daemode_smib_examples_example_1_network2_20261223_192322_7eb08be",
+        "model_description_sha256": "cdd24b707012ff39b1c6e17c16f06f531453bdec34da590cef7c793574565d21"
+      },
+      "experiment": {
+        "case_entry_sha256": "25b5d1a0802b1edd8da924936e73d65823607864b5f0ec6e44f75fb27c9d259a",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_examples_daemode_smib_examples_example_1_network2_20261223_192322_9da8a39",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "a9f8d08d48625a99ab430fbac2a0c52fa834fb0a24cc5288d6ae4cf45358c55c"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network2",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 145069,
+        "file": "OIPSL_DAEMode_SMIB_Examples_Example_1_Network2.npz",
+        "format": "npz",
+        "sha256": "695c4f964958cd13f5970cccf918f41d7a384933e58ed0d5959ea86cc84ee848"
+      },
+      "run": {
+        "utc": "2026-12-23T19:23:34+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_DAEMode_SMIB_Examples_Example_2_Network",
+    "model": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network",
+    "variables": [
+      "G1.P",
+      "G1.Q",
+      "G1.order6.v",
+      "G1.order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07157445000484586,
+      "steps": 666,
+      "rhs_evaluations": 844,
+      "jacobian_evaluations": 28,
+      "time_events": 2,
+      "error_test_failures": 12,
+      "convergence_failures": 0,
+      "state_events": 18,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.P": "W",
+      "G1.Q": "var"
+    },
+    "display_units": {
+      "G1.P": "MW",
+      "G1.Q": "Mvar"
+    },
+    "format": "npz",
+    "bytes": 15344,
+    "record": {
+      "schema": 1,
+      "record_id": "b84a2245fbc85271abf32fa8a4126e174767fafb12be1c68999442582156e8b7",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:23:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c146a5f3f08a0a2d4ae926f36979491a",
+        "impact_fmu_id": "__examples_daemode_smib_examples_example_2_network_20261223_192343_eaa56ee",
+        "model_description_sha256": "a53dfb10e93d9092e902d2841f8925e5728786207828e420cfe84b1d5071dda6"
+      },
+      "experiment": {
+        "case_entry_sha256": "0046b07a6e094a8737776aafd4ac2021c7feca4253f61f4782c87c157471046e",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_daemode_smib_examples_example_2_network_20261223_192343_b52f7cc",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "7fef4293d2ae1e74365ddeadd682e579dfce4a2a5943321d17e2abadfe857ffa"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 15344,
+        "file": "OIPSL_DAEMode_SMIB_Examples_Example_2_Network.npz",
+        "format": "npz",
+        "sha256": "023675723527003421b6fff9fd6453f257412783470af44d99b92bc1d34d81fb"
+      },
+      "run": {
+        "utc": "2026-12-23T19:23:50+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_IEEE14_IEEE_14_Buses",
+    "model": "OpenIPSL.Examples.IEEE14.IEEE_14_Buses",
+    "variables": [
+      "B1.v",
+      "B2.v",
+      "B3.v",
+      "B6.v",
+      "B8.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 13.354608313995413,
+      "steps": 5318,
+      "rhs_evaluations": 5720,
+      "jacobian_evaluations": 127,
+      "time_events": 2,
+      "error_test_failures": 39,
+      "convergence_failures": 0,
+      "state_events": 42,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B1.v": "1",
+      "B2.v": "1",
+      "B3.v": "1",
+      "B6.v": "1",
+      "B8.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 169692,
+    "record": {
+      "schema": 1,
+      "record_id": "9c5bbe884d1028cc6fdce697a3b4af7e4099ffa8e0366f1c43590488d4d9d12f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:45:19",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d378f31fc7c013d705f423ac602a7bef",
+        "impact_fmu_id": "openipsl_examples_ieee14_ieee_14_buses_20261223_174450_cc741ac",
+        "model_description_sha256": "80461e612b06d716d9c1365e7d1c1c46156be29d8e53299db10184549667cd87"
+      },
+      "experiment": {
+        "case_entry_sha256": "3f9797b6c48b51fbd00df7c4e0d3376e41867cc9c68482a2d700a95898d98032",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_ieee14_ieee_14_buses_20261223_174450_bad5735",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "2e6a46a158a8467bf03bfbcd34b307069d74285e196198a27726272d5f8f55bb"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.IEEE14.IEEE_14_Buses",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 169692,
+        "file": "OIPSL_IEEE14_IEEE_14_Buses.npz",
+        "format": "npz",
+        "sha256": "7016737252cc28e146ff87dd705a595f13d26843efbff5295208a29ec86a9787"
+      },
+      "run": {
+        "utc": "2026-12-23T17:46:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_IEEE9_IEEE_9_Buses",
+    "model": "OpenIPSL.Examples.IEEE9.IEEE_9_Buses",
+    "variables": [
+      "B7.v",
+      "B8.v",
+      "B9.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 3.49538524899981,
+      "steps": 5190,
+      "rhs_evaluations": 5336,
+      "jacobian_evaluations": 96,
+      "time_events": 3,
+      "error_test_failures": 18,
+      "convergence_failures": 0,
+      "state_events": 8,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B8.v": "1",
+      "B7.v": "1",
+      "B9.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 105943,
+    "record": {
+      "schema": 1,
+      "record_id": "0579acf4175d5f39cf4b04dedfc6e8e12262fcc7838ff7c22a7766687ab1ad72",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:38:52",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e2236a0a0e541400d8f50065cf992dff",
+        "impact_fmu_id": "openipsl_examples_ieee9_ieee_9_buses_20261223_193844_b98914a",
+        "model_description_sha256": "20426d8a14162ffc44f3f320d6d003897d04b9ef50a7f7a0c5ee7833eb259cbf"
+      },
+      "experiment": {
+        "case_entry_sha256": "b64f1704466b22759a748a41cacd405bb8d6c3a8bad64f444a982e50c9c2977a",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_ieee9_ieee_9_buses_20261223_193843_fe7a663",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "75373a2791ac64342b2fb15f02348b5ae581e35e9699e92338edd184b3ad631d"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.IEEE9.IEEE_9_Buses",
+        "libraries": [
+          {
+            "git_commit": "d44de3ae928d442955d023c164302d996983f1f7",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 105943,
+        "file": "OIPSL_IEEE9_IEEE_9_Buses.npz",
+        "format": "npz",
+        "sha256": "39c4901a8b5ac31b1101643431829db4eeb26356f6b1b3abc153823fcf3126ea"
+      },
+      "run": {
+        "utc": "2026-12-23T19:38:59+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_IEEE9_IEEE_9_Buses_Statcom",
+    "model": "OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom",
+    "variables": [
+      "B7.v",
+      "B8.v",
+      "B9.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 3.579193250989192,
+      "steps": 5225,
+      "rhs_evaluations": 5403,
+      "jacobian_evaluations": 98,
+      "time_events": 3,
+      "error_test_failures": 19,
+      "convergence_failures": 0,
+      "state_events": 11,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B8.v": "1",
+      "B7.v": "1",
+      "B9.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 103477,
+    "record": {
+      "schema": 1,
+      "record_id": "a6240b124db2e468ee97678a8e0b51b8f31180269f420b155c8ee9d89d79f707",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:39:06",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d914ae012750c52f171f4039dbe661eb",
+        "impact_fmu_id": "openipsl_examples_ieee9_ieee_9_buses_statcom_20261223_193900_dcda695",
+        "model_description_sha256": "0c7e8f67b85165096261ebe44e15e7f372ceeca81986ea9bbdf2e36f8743e233"
+      },
+      "experiment": {
+        "case_entry_sha256": "6ab4aac54c0f3e63dfbf8431b45da8159ed1f5ec846a43aa670168e930b82fec",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_ieee9_ieee_9_buses_statcom_20261223_193859_fd1adf5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "825b1ac55fc6bf30dc95a5425bb9222feb247f808a724860383f18b1f3cfabd0"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom",
+        "libraries": [
+          {
+            "git_commit": "d44de3ae928d442955d023c164302d996983f1f7",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 103477,
+        "file": "OIPSL_IEEE9_IEEE_9_Buses_Statcom.npz",
+        "format": "npz",
+        "sha256": "e723c81aeaffeed6b5fae44336fe9596e55055bb2123f598751a4358df894666"
+      },
+      "run": {
+        "utc": "2026-12-23T19:39:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_KundurSMIB_SMIB",
+    "model": "OpenIPSL.Examples.KundurSMIB.SMIB",
+    "variables": [
+      "B1.v",
+      "G1.machine.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.5954175799997756,
+      "steps": 7508,
+      "rhs_evaluations": 8067,
+      "jacobian_evaluations": 127,
+      "time_events": 2,
+      "error_test_failures": 8,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.machine.delta": "rad",
+      "B1.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 85783,
+    "record": {
+      "schema": 1,
+      "record_id": "1b3672974152bdf4b03a7ce5fe99070e48ba3c7e645c0c133772ab33ebad3626",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:48:10",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "1a5cd43c29d10f893701b82f631cd819",
+        "impact_fmu_id": "openipsl_examples_kundursmib_smib_20261223_174756_26b7fee",
+        "model_description_sha256": "9c019e2b29daf74da558acf7ab1fd43ce293a3fb558af0df849645b13d1f711d"
+      },
+      "experiment": {
+        "case_entry_sha256": "6352f8e144ca93cb22a911f1073081c75862408d9398e6f601930805b59ee570",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_kundursmib_smib_20261223_174756_68ca7b4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "db88ba525cc771b52feb2594651cb96f8932159d933dce20367c0131d7c98846"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.KundurSMIB.SMIB",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 85783,
+        "file": "OIPSL_KundurSMIB_SMIB.npz",
+        "format": "npz",
+        "sha256": "36ee7c507c592cd4078d6fed4287e7089c9d5ca4c2c414d482dd84b7001108f5"
+      },
+      "run": {
+        "utc": "2026-12-23T17:48:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_KundurSMIB_SMIB_AVR",
+    "model": "OpenIPSL.Examples.KundurSMIB.SMIB_AVR",
+    "variables": [
+      "B1.v",
+      "G1.machine.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 1.5299737379973521,
+      "steps": 31176,
+      "rhs_evaluations": 47912,
+      "jacobian_evaluations": 1594,
+      "time_events": 2,
+      "error_test_failures": 1762,
+      "convergence_failures": 0,
+      "state_events": 1320,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.machine.delta": "rad",
+      "B1.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 111303,
+    "record": {
+      "schema": 1,
+      "record_id": "0a61b4014e65c5095c0b8d53ef8dd2bb00c506e7243dfdc9dc55324562ca7cb2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:48:21",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f6dce47f4f597d1f1f739f73c38e65fc",
+        "impact_fmu_id": "openipsl_examples_kundursmib_smib_avr_20261223_174816_61f9ff7",
+        "model_description_sha256": "b00b4362f8dcb5f4cbc6daa6e1baf2cf20b331b1aab280f0a25f7a49da8b2391"
+      },
+      "experiment": {
+        "case_entry_sha256": "09dc6f57eed931085f3a532aaa66728df91d59046d49f8558c626fa68791922d",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_kundursmib_smib_avr_20261223_174816_6abdf9e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "90ec187630ac5d884f1380685d200ab7a58dfcea3c648ca87859830ed39922fe"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.KundurSMIB.SMIB_AVR",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 111303,
+        "file": "OIPSL_KundurSMIB_SMIB_AVR.npz",
+        "format": "npz",
+        "sha256": "0b960e561b6e5eec75d7c172fda3508a0eb220bac5aa23174ec0c3d7dcf40759"
+      },
+      "run": {
+        "utc": "2026-12-23T17:48:26+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_KundurSMIB_SMIB_AVR_PSS",
+    "model": "OpenIPSL.Examples.KundurSMIB.SMIB_AVR_PSS",
+    "variables": [
+      "B1.v",
+      "G1.machine.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.6719402059970889,
+      "steps": 5214,
+      "rhs_evaluations": 5438,
+      "jacobian_evaluations": 104,
+      "time_events": 2,
+      "error_test_failures": 20,
+      "convergence_failures": 0,
+      "state_events": 20,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.machine.delta": "rad",
+      "B1.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 77007,
+    "record": {
+      "schema": 1,
+      "record_id": "4958ccf250cc872f3a575ab0599c7f403f964293972df32348133e263a86076d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:48:30",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3cc00d816179af618db5116d56698199",
+        "impact_fmu_id": "openipsl_examples_kundursmib_smib_avr_pss_20261223_174826_72bc02a",
+        "model_description_sha256": "ce2a4aa3a52e1588f824f92cad21b6e3469523d600fdb594209a1a7fbe38aa49"
+      },
+      "experiment": {
+        "case_entry_sha256": "904cecfa6e3945f82a74ac9f901004fbfa486e332cb9c0a02870ed57c5cfa1cd",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_kundursmib_smib_avr_pss_20261223_174826_b9d4eb3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "7f714e0ca40dda8f2e189144ae4c79f44b0515fe582a3da8cb52298597a4d8fa"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.KundurSMIB.SMIB_AVR_PSS",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 77007,
+        "file": "OIPSL_KundurSMIB_SMIB_AVR_PSS.npz",
+        "format": "npz",
+        "sha256": "8d762ccb054fcc8acf15f7fa5a9a7620eb8ff5ea67a91b79c0d2cb1ca9cbbd9a"
+      },
+      "run": {
+        "utc": "2026-12-23T17:48:35+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Microgrids_IEEEMicrogrid_IEEEMicrogrid",
+    "model": "OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid",
+    "variables": [
+      "Bus1.v",
+      "Bus4.v",
+      "Diesel.gENROE.EFD",
+      "Diesel.gENROE.SPEED",
+      "Motor1.s",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 126.34313645999646,
+      "steps": 945779,
+      "rhs_evaluations": 972818,
+      "jacobian_evaluations": 15766,
+      "time_events": 2,
+      "error_test_failures": 556,
+      "convergence_failures": 0,
+      "state_events": 15,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "Motor1.s": "1",
+      "Bus4.v": "1",
+      "Bus1.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 32788,
+    "record": {
+      "schema": 1,
+      "record_id": "82c514f2df06587982f86fabc0206daf94e1922e2ccc8a3d7f88f988eb3587d3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:48:46",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "90ead6f0adc4c4a2178ac0abe9bc8e32",
+        "impact_fmu_id": "_l_examples_microgrids_ieeemicrogrid_ieeemicrogrid_20261223_174835_a5c1c9c",
+        "model_description_sha256": "bed8eaadc5101e92549f95d608d5566266e9b1ae134f11a1ba31c097518c54d7"
+      },
+      "experiment": {
+        "case_entry_sha256": "335dd92deacbd471f86c0286be48cc473cc61a3d8324f39f9578ed09d483cc1d",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_microgrids_ieeemicrogrid_ieeemicrogrid_20261223_174835_e7eb7f6",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "e38eba31fcad4bda65108b21c78503314e4539509d63b2dcd7aaf7ce1929a843"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 32788,
+        "file": "OIPSL_Microgrids_IEEEMicrogrid_IEEEMicrogrid.npz",
+        "format": "npz",
+        "sha256": "f9f812d7d1d5b216548114d48fb30257b3ea79cebc381952290f89b8d1c9072b"
+      },
+      "run": {
+        "utc": "2026-12-23T17:51:00+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Microgrids_UniversityCampus_CampusA_CampusGridA",
+    "model": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA",
+    "variables": [
+      "AENB.v",
+      "CTA.machine.EFD",
+      "CTA.machine.SPEED",
+      "STGA.machine.EFD",
+      "STGA.machine.SPEED",
+      "W1W.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 1.2665061839943519,
+      "steps": 1107,
+      "rhs_evaluations": 1386,
+      "jacobian_evaluations": 69,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "state_events": 55,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "AENB.v": "1",
+      "W1W.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 43744,
+    "record": {
+      "schema": 1,
+      "record_id": "ebdb36c3106a79f80d454fe336284b901124f1d2dc1dfecaa00f6887c1bb4641",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:24:00",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "1ca9f0495449fd404f7ab7e96467568",
+        "impact_fmu_id": "_s_microgrids_universitycampus_campusa_campusgrida_20261223_192351_5c2d3d3",
+        "model_description_sha256": "6eccd57f96e1ef33d1939186151b14704856b67fbf706778f1801f2c4a0ec63a"
+      },
+      "experiment": {
+        "case_entry_sha256": "40f3025035c9dc72db1e52ae4b958ee283ab25fe9961181fac4c2ce8eaea2d45",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_microgrids_universitycampus_campusa_campusgrida_20261223_192350_1c5590c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "1f122e4537ff036e4b56fe192f1808ed63f0a3e29f13a951587587e34d270df8"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 43744,
+        "file": "OIPSL_Microgrids_UniversityCampus_CampusA_CampusGridA.npz",
+        "format": "npz",
+        "sha256": "00e88270c370ccbf71ae7391c5a912051b98bc32ffeda389518b521c1558d7df"
+      },
+      "run": {
+        "utc": "2026-12-23T19:24:07+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_CTG1",
+    "model": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG1",
+    "variables": [
+      "FAULT.v",
+      "GEN1.v",
+      "genUnit.machine.EFD",
+      "genUnit.machine.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.698808946995996,
+      "steps": 5033,
+      "rhs_evaluations": 5114,
+      "jacobian_evaluations": 94,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 11,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "GEN1.v": "1",
+      "FAULT.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 137472,
+    "record": {
+      "schema": 1,
+      "record_id": "57c2b4512eb4b196eceb8595d78495739aaede7e4d072f7cf98f7ca9242c084b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:51:06",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "75093ba8739a47e2b6d552dde75f97c7",
+        "impact_fmu_id": "_icrogrids_universitycampus_campusa_gunittest_ctg1_20261223_175101_ba7b015",
+        "model_description_sha256": "395b60dbb2312782ebfb1d8649e6baae955411672508b93fb593a3db3d7b7cdf"
+      },
+      "experiment": {
+        "case_entry_sha256": "52e9d66a21ab744d0068e79031ce8ce292b3802b3c40211477ad0d6573408aba",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_icrogrids_universitycampus_campusa_gunittest_ctg1_20261223_175101_6aa229d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "df857e3d555f88328ee9a1d61c8c989cf7f6087e25a31a65e891543b2b9e1682"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG1",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 137472,
+        "file": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_CTG1.npz",
+        "format": "npz",
+        "sha256": "5f0b9174263766a212bbc876c28485fa03b965640448db2e6a9019abe2fe2d7e"
+      },
+      "run": {
+        "utc": "2026-12-23T17:51:12+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_STG1",
+    "model": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG1",
+    "variables": [
+      "FAULT.v",
+      "GEN1.v",
+      "genUnit.machine.EFD",
+      "genUnit.machine.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.2781202890037093,
+      "steps": 5177,
+      "rhs_evaluations": 5453,
+      "jacobian_evaluations": 117,
+      "time_events": 2,
+      "error_test_failures": 16,
+      "convergence_failures": 0,
+      "state_events": 34,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "GEN1.v": "1",
+      "FAULT.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 136650,
+    "record": {
+      "schema": 1,
+      "record_id": "994319ead3072e4dec0d8ea13e812dec35c79032f6519b0226855271dc001c3a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:51:21",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "7388fa7f1556ccfc308e4c301db477d1",
+        "impact_fmu_id": "_icrogrids_universitycampus_campusa_gunittest_stg1_20261223_175118_5433230",
+        "model_description_sha256": "ec7c9f3ca21c8c4c375994d5d2f2dfcd3316013cfbfe9d176713f6e4332d8683"
+      },
+      "experiment": {
+        "case_entry_sha256": "7027f69d83c4e3f2c5f70e4b49128165ebc73650915a9138490be65c1cffc2c9",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_icrogrids_universitycampus_campusa_gunittest_stg1_20261223_175117_ca4d794",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "bc82700ba4e9f93c6ec610a292a76785e39eac1d08e53446107b87fa469ed1f7"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG1",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 136650,
+        "file": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_STG1.npz",
+        "format": "npz",
+        "sha256": "a39a5e4e8432c666b7fec84d63ab98adcda8fbe79a386577e484ee9c0ded03ea"
+      },
+      "run": {
+        "utc": "2026-12-23T17:51:26+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Microgrids_UniversityCampus_CampusB_CampusGridB",
+    "model": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusB.CampusGridB",
+    "variables": [
+      "B1L1.v",
+      "B1L4.v",
+      "GT1.machine.EFD",
+      "GT1.machine.SPEED",
+      "ST.baseMachine.EFD",
+      "ST.baseMachine.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 2.474364351000986,
+      "steps": 535,
+      "rhs_evaluations": 614,
+      "jacobian_evaluations": 30,
+      "error_test_failures": 0,
+      "convergence_failures": 10,
+      "state_events": 4,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B1L1.v": "1",
+      "B1L4.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 21805,
+    "record": {
+      "schema": 1,
+      "record_id": "39ce235d511188c0f2a4da889c075be9207b8179fbedc36059f7807465e69ceb",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:24:21",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3671a27f4825cc90d5126c3241015754",
+        "impact_fmu_id": "_s_microgrids_universitycampus_campusb_campusgridb_20261223_192408_767cf95",
+        "model_description_sha256": "aa6978e843b27de32d8f1766b53980f32ebc34388e660ab5c3b344334e022dea"
+      },
+      "experiment": {
+        "case_entry_sha256": "2c32909b08db7ff7eb0191a89efd83c0e61672785305fa894e3363e842da8d40",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_microgrids_universitycampus_campusb_campusgridb_20261223_192408_961c8e0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "30eeef6e38310ef1b89ab2df4c609e335ab8207c20d821d4232ad6572a78df82"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Microgrids.UniversityCampus.CampusB.CampusGridB",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 21805,
+        "file": "OIPSL_Microgrids_UniversityCampus_CampusB_CampusGridB.npz",
+        "format": "npz",
+        "sha256": "f81b6162c96f4d71745b41c84636fb346c92b01a705414b7121d67ee43c85bb3"
+      },
+      "run": {
+        "utc": "2026-12-23T19:24:30+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_N44_Base_Case_Nordic44_Base_Case",
+    "model": "OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case",
+    "variables": [
+      "G1_bus6500.gENSAL.SPEED",
+      "bus_7020.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 216.21656081199762,
+      "steps": 509,
+      "rhs_evaluations": 520,
+      "jacobian_evaluations": 9,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "bus_7020.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 8646,
+    "record": {
+      "schema": 1,
+      "record_id": "80d3b7b89c74a2ad3ac76ba825b68289b71013d93def5d320025a51d05d5d4a4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:26:04",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b4a10c0b720ce3d0dc83b63ef65e2971",
+        "impact_fmu_id": "openipsl_examples_n44_base_case_nordic44_base_case_20261223_192516_7e1661b",
+        "model_description_sha256": "29d05510d3e4b5c9b09e9a0acf8adaf88c0ee6c861d8fc8cb0c14f06857fcb1b"
+      },
+      "experiment": {
+        "case_entry_sha256": "afdcc8b942c6b80353a92d2e84862b3606bfe05bc2953ae088af25c609e6273b",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_n44_base_case_nordic44_base_case_20261223_192516_69daecf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "93c9e7bcc30c3d5761b07944ab5a4d7f01e6088ba5df67b909fe592d6a81076d"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 8646,
+        "file": "OIPSL_N44_Base_Case_Nordic44_Base_Case.npz",
+        "format": "npz",
+        "sha256": "21217936c8376a3c7bbf2fc848d0ea09bdbbfb75d97efccfe86bcab4e27cc296"
+      },
+      "run": {
+        "utc": "2026-12-23T19:32:53+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_N44_Original_Nordic44_Original_Case",
+    "model": "OpenIPSL.Examples.N44.Original.Nordic44_Original_Case",
+    "variables": [
+      "G1_bus6500.gENSAL.SPEED",
+      "bus_7020.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 145.09673578100046,
+      "steps": 511,
+      "rhs_evaluations": 522,
+      "jacobian_evaluations": 10,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "bus_7020.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 8663,
+    "record": {
+      "schema": 1,
+      "record_id": "6f2f9ce893fbfa337a4b56fda68f952e69c06f73ce0185bc1c0959772bf3232f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:33:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9daf1e61a2fad41091b1e1945e704077",
+        "impact_fmu_id": "_ipsl_examples_n44_original_nordic44_original_case_20261223_193253_5ae00dc",
+        "model_description_sha256": "7f3726464ca6b04d9ea98f507ea5393516e895e066d23624d6c76b31554234ac"
+      },
+      "experiment": {
+        "case_entry_sha256": "3090c1f535bdd27975c12a779a5501f9ef269271a2a47babd6aa33486b00962c",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ipsl_examples_n44_original_nordic44_original_case_20261223_193253_8c1a7f4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "717e4ef4d121c10f33c8eeb5d10e8e8375df57ceb64557ee44fd5117a78776d1"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.N44.Original.Nordic44_Original_Case",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 8663,
+        "file": "OIPSL_N44_Original_Nordic44_Original_Case.npz",
+        "format": "npz",
+        "sha256": "9f8392ad8aa90eff989bd846730b6f639f1fa70cb65eed2298bb3872579f6ef1"
+      },
+      "run": {
+        "utc": "2026-12-23T19:37:39+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_NamsskoganGrid_Grid_Model",
+    "model": "OpenIPSL.Examples.NamsskoganGrid.Grid_Model",
+    "variables": [
+      "B11.v",
+      "B26.v",
+      "B3.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 12.209613389000879,
+      "steps": 5035,
+      "rhs_evaluations": 5082,
+      "jacobian_evaluations": 86,
+      "time_events": 3,
+      "error_test_failures": 4,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B3.v": "1",
+      "B11.v": "1",
+      "B26.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 100016,
+    "record": {
+      "schema": 1,
+      "record_id": "511ee858c7dffaf58846a964d80068663ef286048ca489aa8612add48c8e0f52",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:37:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "79e139b00023b630fa2882ba1f180bd6",
+        "impact_fmu_id": "openipsl_examples_namsskogangrid_grid_model_20261223_193740_4f5c7b5",
+        "model_description_sha256": "2d3da8a9a581fe26c3f851b06b54132dfe6e6a2e46c0e415acbb48c74dc561d5"
+      },
+      "experiment": {
+        "case_entry_sha256": "8cd02a9e2c446f5ad3ddd9166c52f6ac71a49ac635ba70f78fae4bd0546f9dcc",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_namsskogangrid_grid_model_20261223_193739_349e536",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "c44d85b18ef060895ddd0e0487cc3b16449f6f89f783289dd69ccf9fa218a374"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.NamsskoganGrid.Grid_Model",
+        "libraries": [
+          {
+            "git_commit": "20eecd26ab39d04e8b6ee2d4867436ae1e112c77",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 100016,
+        "file": "OIPSL_NamsskoganGrid_Grid_Model.npz",
+        "format": "npz",
+        "sha256": "3e3b7ead2c71dd7479829fd05d5ef5647910f98a5896d113c37572f219c16a11"
+      },
+      "run": {
+        "utc": "2026-12-23T19:38:05+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_Discretization_FourthOrder_AVRII_Continuous",
+    "model": "OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Continuous",
+    "variables": [
+      "aVRTypeII.vf",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.09075918899907265,
+      "steps": 520,
+      "rhs_evaluations": 542,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 4454,
+    "record": {
+      "schema": 1,
+      "record_id": "1232741d93f7e1ea572b4e5d23e88c40855cede47e4044a04a30dd08811653fa",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:52:32",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3b6c3ad7bfe39ba6dfab68da10b5ef17",
+        "impact_fmu_id": "_stems_discretization_fourthorder_avrii_continuous_20261223_175229_10f421c",
+        "model_description_sha256": "8bbc9408c76c6702d58c14b297e9184b741a1f78d48d9569bc72ae8031a33b5c"
+      },
+      "experiment": {
+        "case_entry_sha256": "4c17dd09e3f988fe2620c5d2ef9d645b86cde93994b4ed66dbec7de6198dd8d7",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_stems_discretization_fourthorder_avrii_continuous_20261223_175229_48864fc",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "7a112c51d7f7c1b37005c4ceeb3bf8a43d44fab61c58452cdaa17b5da8c86dc0"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Continuous",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 4454,
+        "file": "OIPSL_PSATSystems_Discretization_FourthOrder_AVRII_Continuous.npz",
+        "format": "npz",
+        "sha256": "cf22c22d889b3c6425bfda4cd0c7dfbc100ea20c4b94f640938b97eebdf971ed"
+      },
+      "run": {
+        "utc": "2026-12-23T17:52:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRI",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.2505709170072805,
+      "steps": 5038,
+      "rhs_evaluations": 5063,
+      "jacobian_evaluations": 86,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 95534,
+    "record": {
+      "schema": 1,
+      "record_id": "dd30d3658dba699814650a302a78fee3fb0ffdcb287ff8f408fafac5c00bedc7",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:52:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "667bcc1c886ef6524c9c6ec5294bafd5",
+        "impact_fmu_id": "_sl_examples_psatsystems_threearea_fifthorder_avri_20261223_175244_2c9878f",
+        "model_description_sha256": "103ef0c508f5fb4a12bd77931a0102fa66271ad8b1028971ea9ef62966e3fe20"
+      },
+      "experiment": {
+        "case_entry_sha256": "7ecdf252a226448ff0cfe80ed05022386f6542e1d54f14e2ef19339fdbb207d4",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_sl_examples_psatsystems_threearea_fifthorder_avri_20261223_175243_b10f5a8",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "bc1509e5236dde9c2ac77a596613e3ca4906b8edb65e77ea54de40b5f69c524f"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 95534,
+        "file": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "4da062358e75f51ed8f7a4e46ec198edcc6d47d303928cf6e360fbeed7947887"
+      },
+      "run": {
+        "utc": "2026-12-23T17:52:52+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRII",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13402055299957283,
+      "steps": 545,
+      "rhs_evaluations": 573,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10487,
+    "record": {
+      "schema": 1,
+      "record_id": "802849e2e56ffd57cb72be31952039915d6e7c560523a02f3617b2b496506bb1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:52:57",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4f1ce9cf64344a79db128179fff668b4",
+        "impact_fmu_id": "_l_examples_psatsystems_threearea_fifthorder_avrii_20261223_175253_9e1ba01",
+        "model_description_sha256": "3f9ffa90baf5a270f0ad7ff5ff88ab17ebcc629471ca03631c45d2ec007a086c"
+      },
+      "experiment": {
+        "case_entry_sha256": "2ce1b38ad03de5f9dcb1463ced59fc2f0f10fd1c58fffe590e6747c58da75594",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_threearea_fifthorder_avrii_20261223_175253_44160b2",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "20e81326e88703ccbad084f40bfc8e7c4d9aba48aaceb2e0a89c8a230aa9b9af"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10487,
+        "file": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "81dac913119ffa4cedf0e75b723ccdc8817e94f808c78048f6bd1181be83998d"
+      },
+      "run": {
+        "utc": "2026-12-23T17:53:02+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRIII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRIII",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13691873599600513,
+      "steps": 551,
+      "rhs_evaluations": 577,
+      "jacobian_evaluations": 11,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10488,
+    "record": {
+      "schema": 1,
+      "record_id": "52aa3eed4cc36b78ca1bbc5dbe69f5e3df872fe741cac73fe66e4f6edb0a0d4d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:53:06",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b585ab1fabf01b62770db1d382862518",
+        "impact_fmu_id": "__examples_psatsystems_threearea_fifthorder_avriii_20261223_175303_ff44d8e",
+        "model_description_sha256": "83a3a19d1c5fce51a685043d67afddbb547e66bd0693df059acbace3ffd0acd6"
+      },
+      "experiment": {
+        "case_entry_sha256": "911e8426fd36e2fb2964551861128b5d9a3166475afc00d0c9ca53ec3ca1cbaf",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_threearea_fifthorder_avriii_20261223_175302_34fdff9",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "6afed59e28d69a545c4e28f8e8a1a8261ce5350bfefb747f93992c5a63d97e8a"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FifthOrder_AVRIII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10488,
+        "file": "OIPSL_PSATSystems_ThreeArea_FifthOrder_AVRIII.npz",
+        "format": "npz",
+        "sha256": "57b55fd446f192503e2fa4f98a37ec83f77d84e8da5881e8910e7c988ec42a8b"
+      },
+      "run": {
+        "utc": "2026-12-23T17:53:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order3_2.w",
+      "order4_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.2890171079925494,
+      "steps": 5036,
+      "rhs_evaluations": 5063,
+      "jacobian_evaluations": 85,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 95132,
+    "record": {
+      "schema": 1,
+      "record_id": "11c5ecfdf74204de19858a4bb9694da9c427c2e29f88e388147a6d6ccb5906e1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:53:15",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "5ff203e00500724eff209300b4b9c073",
+        "impact_fmu_id": "_l_examples_psatsystems_threearea_fourthorder_avri_20261223_175311_6ca8fb9",
+        "model_description_sha256": "c8c8935c3d76058134b5057bbc97be141945c54f4630f6e1a66a05c75774998c"
+      },
+      "experiment": {
+        "case_entry_sha256": "a5ec1d0afbdf4df5091178cb7dcb7ea3f6e9f20d0cde156577a990d339be75df",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_threearea_fourthorder_avri_20261223_175311_e35770e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "23ce8441a743ce6e4b5c7f0731c25e43d1db0849d8ec73df94275fb8a9ae175a"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 95132,
+        "file": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "5bb449036c61dcee0d44dfda8529972ec1ec529799c2046453534094f50dca0e"
+      },
+      "run": {
+        "utc": "2026-12-23T17:53:20+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order3_2.w",
+      "order4_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.17473709300975315,
+      "steps": 539,
+      "rhs_evaluations": 561,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10483,
+    "record": {
+      "schema": 1,
+      "record_id": "02ea8dcc1dd470b9b37e2e79fb1171d49fb35df2f3aed491b01b5e5d6a03a694",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:53:25",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "be2f6826e3ba7a8f10fd44ddd46b2c2d",
+        "impact_fmu_id": "__examples_psatsystems_threearea_fourthorder_avrii_20261223_175321_1cec2c7",
+        "model_description_sha256": "64bf69b3038513b606e5b801cf62a48b8e748c8e04e0c01e17005e1e52c04e8a"
+      },
+      "experiment": {
+        "case_entry_sha256": "eba6ad83c62a0058e350da7f69b06eb5d68af14cae7c4a54ca6798b8e66b2ea4",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_threearea_fourthorder_avrii_20261223_175321_5c418f9",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "09e1596d2f90285b642c12943f99a147a59b52bd2350ecb562123295e3749f59"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10483,
+        "file": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "c5951d743874525e534390f10ab4808c9fdf9de0ebf885e891fcf6b2189e75da"
+      },
+      "run": {
+        "utc": "2026-12-23T17:53:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRIII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRIII",
+    "variables": [
+      "order2.w",
+      "order3_2.w",
+      "order4_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.14366524301294703,
+      "steps": 551,
+      "rhs_evaluations": 583,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 2,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10487,
+    "record": {
+      "schema": 1,
+      "record_id": "c3affec4774260cb7e318ff0f64e88e3a69ce015d25198b5621e98cdcc45bab4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:53:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ef80043c1c8969b3efc032e9c1a3a7e6",
+        "impact_fmu_id": "_examples_psatsystems_threearea_fourthorder_avriii_20261223_175329_af64d7c",
+        "model_description_sha256": "8ec3c036a00da55b6356b1969eed88c4f1d30428685c242471d3e53ee4163d3d"
+      },
+      "experiment": {
+        "case_entry_sha256": "f5e7ef0482146d693f2d750c9c139d78a34942f1a153d6675a6fadfdc20a54ca",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_examples_psatsystems_threearea_fourthorder_avriii_20261223_175329_f6d7740",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "42a0d90184af3bc240822bab7e3e870d9c7e20aea86c6208505cc3bb48193ee0"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.FourthOrder_AVRIII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10487,
+        "file": "OIPSL_PSATSystems_ThreeArea_FourthOrder_AVRIII.npz",
+        "format": "npz",
+        "sha256": "6866a90f2a704ae1d9b317cef0b29659dee80aadb4834f1d0c4ed27b39065006"
+      },
+      "run": {
+        "utc": "2026-12-23T17:53:37+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRI",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.2845792370062554,
+      "steps": 5035,
+      "rhs_evaluations": 5058,
+      "jacobian_evaluations": 85,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 95109,
+    "record": {
+      "schema": 1,
+      "record_id": "d42a43ef758a242f11b31b8d618b13bec582179b47bc744efe3681a5b6bd4cfd",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:54:29",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4715206398a7d40c3ffcd091ab0db58e",
+        "impact_fmu_id": "_sl_examples_psatsystems_threearea_sixthorder_avri_20261223_175424_bb9b4b2",
+        "model_description_sha256": "6e60696288749472fa904678b39b8d889ae667ce07fc6967feed29e0a9f94282"
+      },
+      "experiment": {
+        "case_entry_sha256": "1482ea4e7d80582743d844a965bb91c276e35e779d03ddea9a7e4db50c605a6f",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_sl_examples_psatsystems_threearea_sixthorder_avri_20261223_175424_ded7c97",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "0a3815b7247a9bfd74d6022c0f0db53e2f5b0c648117fc568403d9d5fac0b645"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 95109,
+        "file": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "19b65cb0f05c5b9bf33fb6e9ff74f0c1d9445d615a6890437c3625bab30d8363"
+      },
+      "run": {
+        "utc": "2026-12-23T17:54:35+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRII",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13582841600873508,
+      "steps": 540,
+      "rhs_evaluations": 568,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10454,
+    "record": {
+      "schema": 1,
+      "record_id": "67591c55a2bf4a8193f97dac3e14148a5aaab7bd61b110d20c999151a0cc90ef",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:54:39",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9562818a9887b6e1ed577c3a0f0bc361",
+        "impact_fmu_id": "_l_examples_psatsystems_threearea_sixthorder_avrii_20261223_175435_49d4c69",
+        "model_description_sha256": "ff420e0d7cf05e41f5f19355cabd122b43983e2a44c8650b58d087ea9438b0ee"
+      },
+      "experiment": {
+        "case_entry_sha256": "d60d2eaca959cf0ddbebb4f0aae00b9610c9b0f7b619c1f9b3e715a74fb01e26",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_threearea_sixthorder_avrii_20261223_175435_e456bbe",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "afe31b9b06f69a6bb037db44afb5fa9ac7e7687ef1652e6d15ebf2366216e55b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10454,
+        "file": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "a034169ac5a898626c4d15bf2354392388304a8c353edea731865d33daf2e320"
+      },
+      "run": {
+        "utc": "2026-12-23T17:54:43+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRIII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRIII",
+    "variables": [
+      "Syn2.w",
+      "order2.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13245798498974182,
+      "steps": 549,
+      "rhs_evaluations": 577,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10467,
+    "record": {
+      "schema": 1,
+      "record_id": "95199754838f2e7c3f69858a0c5927d3796239e6b70a361326f88f45f8a5f7f3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:54:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "eda85389c83cfcc2926e8fa95159783",
+        "impact_fmu_id": "__examples_psatsystems_threearea_sixthorder_avriii_20261223_175444_b65a9a0",
+        "model_description_sha256": "41748a7262be084bf5673c51c0d71574cce12f3edfeff38c0e09d145a575c51b"
+      },
+      "experiment": {
+        "case_entry_sha256": "3247de42339b2389a9f117d50b390d1bbfbd88aafe307cdb6022cf78b77aaed9",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_threearea_sixthorder_avriii_20261223_175444_ce796c5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "f2c7afad6ccb1c25b8922da92e38c24425119115c45332a39c5b0ad43042c612"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.SixthOrder_AVRIII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10467,
+        "file": "OIPSL_PSATSystems_ThreeArea_SixthOrder_AVRIII.npz",
+        "format": "npz",
+        "sha256": "c569fe411b8ab0eebf0ca1d1586bbc33f290916c9e94c9ee272e65de71a41563"
+      },
+      "run": {
+        "utc": "2026-12-23T17:54:51+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order3_1.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13449187400692608,
+      "steps": 570,
+      "rhs_evaluations": 602,
+      "jacobian_evaluations": 11,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10500,
+    "record": {
+      "schema": 1,
+      "record_id": "52018d830fe38c892e856e12f4669a8b2669e7c7a06ba3a01a6efe49c04c0114",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:54:55",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "366736e0d70e144052a8a934dd47faed",
+        "impact_fmu_id": "_sl_examples_psatsystems_threearea_thirdorder_avri_20261223_175452_73b2956",
+        "model_description_sha256": "1238ac11a8313ed2dfdadd4c7ebe619964f6de9136793c15eca39662dbc09fa3"
+      },
+      "experiment": {
+        "case_entry_sha256": "60d5ab277f7350cb82098fb7c7eec7ab4b1ec93ae6014c15c70b931d763acb40",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_sl_examples_psatsystems_threearea_thirdorder_avri_20261223_175452_fd209ba",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "87452167a3a61588bf19f35224b2a7d44455bc393369c0b2000bcc3e2dbeb9e1"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10500,
+        "file": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "a21a3555dd27fa86d1d80df48f30b21b0ed469a98fccda0266f34bc96ee4fea6"
+      },
+      "run": {
+        "utc": "2026-12-23T17:54:59+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order3_1.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13650555700587574,
+      "steps": 539,
+      "rhs_evaluations": 561,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10508,
+    "record": {
+      "schema": 1,
+      "record_id": "281541200f9f5afee8fa11d28fcf50510bd457f172995fb8c1aeb639f708574e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:03",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "6fddced68159805856ade2eb98b258b7",
+        "impact_fmu_id": "_l_examples_psatsystems_threearea_thirdorder_avrii_20261223_175459_dfbaf65",
+        "model_description_sha256": "98ab34c5bd115c43a0f3f3e12dca333717276d9cbad119862e23e744fe065b3a"
+      },
+      "experiment": {
+        "case_entry_sha256": "d06415f948f5006e9cf17eea8538bc26363566e8029202168873e15c35094ae0",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_threearea_thirdorder_avrii_20261223_175459_4fa0367",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "b840831f28274b3bd3ea9fa28ca360bb0dacdf1d77eb262b03d75a35228d8683"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10508,
+        "file": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "8ef0a4a22599eac2cb12c13fce798d6674455f5b7a35e57d4480cdc5a4818481"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:07+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRIII",
+    "model": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRIII",
+    "variables": [
+      "order2.w",
+      "order3_1.w",
+      "order3_2.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.13241476999246515,
+      "steps": 551,
+      "rhs_evaluations": 583,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 2,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 10504,
+    "record": {
+      "schema": 1,
+      "record_id": "f5063d02f09caf77d3615826870a25f2852a842e9d600ccc094ac46cab7d0bf9",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:12",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "257e228e3eee6f32524c74247e29a7dd",
+        "impact_fmu_id": "__examples_psatsystems_threearea_thirdorder_avriii_20261223_175508_abfb11e",
+        "model_description_sha256": "a8e6b859348e358cfc48da4f85d569111655a8daac858f22c33ad852fc8da601"
+      },
+      "experiment": {
+        "case_entry_sha256": "93db3e517e4800d4338e691b96c7b9c089a589e19de25d7d7e114b58d5578f20",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_threearea_thirdorder_avriii_20261223_175508_43ecfaa",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "cc5a232e75a33168b891c5142ddc78aa5992946c395f309bd9cb4ecf11d5304a"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.ThreeArea.ThirdOrder_AVRIII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 10504,
+        "file": "OIPSL_PSATSystems_ThreeArea_ThirdOrder_AVRIII.npz",
+        "format": "npz",
+        "sha256": "c94f4b649e0a331559ecf079fbb1ca248fefb813ee12e59d64386901649db949"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_FifthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FifthOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order5.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07673823299410287,
+      "steps": 520,
+      "rhs_evaluations": 541,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7544,
+    "record": {
+      "schema": 1,
+      "record_id": "8790d64b38d60797356a5f32f496e2154f14fe804475026e07fa27a4c92b1b7f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:19",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a833cf766ae17fe34cd44f1eac899a6b",
+        "impact_fmu_id": "_l_examples_psatsystems_twoareaold_fifthorder_avri_20261223_175516_97af591",
+        "model_description_sha256": "f73dcab7a0cd224a4c4512b8885c790b5dac9bb4e78c1f555de3c4bc9e827226"
+      },
+      "experiment": {
+        "case_entry_sha256": "adf0544fe9acc1d21238d776a6ff5e6d75a235297b6d6eae78252d91e5129b09",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_twoareaold_fifthorder_avri_20261223_175516_0426eae",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "16a47960ffe88b25c7c2b3bd6fbabaee2e170369640b479a383a789438ca50e1"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FifthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7544,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_FifthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "647d5de6a7e1ecf4e96d4f272afb34e91601ac11d5acbe56cfae7157f791b410"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:21+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_FifthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FifthOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order5.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07679165499575902,
+      "steps": 520,
+      "rhs_evaluations": 541,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7563,
+    "record": {
+      "schema": 1,
+      "record_id": "a71a35f265af976bfa984cc1c0f6757c2bc66f7d8792ef1974dd2c4570466d08",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:25",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "25938e22d523a595839b64c8357a10dd",
+        "impact_fmu_id": "__examples_psatsystems_twoareaold_fifthorder_avrii_20261223_175522_a7d5d56",
+        "model_description_sha256": "ed20eada7f89aebfe7aa9705405581fd6093c7de392a89d9fe60156786f8538e"
+      },
+      "experiment": {
+        "case_entry_sha256": "91f615e7d33682187130c9067f7e40fbce037fd91d3114535ceb080b9c769378",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_twoareaold_fifthorder_avrii_20261223_175522_e70296c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "c625ba6db386aa0456c1a645fd5a36eccc72a427ee4530a11989fd14c77191bc"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FifthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7563,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_FifthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "1d4b361c38b03cb7345d91802618a634d49fbd863e87ee9ce768c520aefc77a5"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_FourthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FourthOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order4.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07580745599989314,
+      "steps": 515,
+      "rhs_evaluations": 536,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7371,
+    "record": {
+      "schema": 1,
+      "record_id": "bab0375e81fa591d94712dff486d106adf0b11f2bfb3c535f0e60ab24222fc6e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:32",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c9971cc62cc6d1c59f80baab93f33424",
+        "impact_fmu_id": "__examples_psatsystems_twoareaold_fourthorder_avri_20261223_175529_009b26d",
+        "model_description_sha256": "2b601e9a42c93dec700bf3ca8a819b56c8a319a302584adebdf04644028982c4"
+      },
+      "experiment": {
+        "case_entry_sha256": "7342a1a767363c5baa171ca1010adfd459466479d44c8facacee242813e99898",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_twoareaold_fourthorder_avri_20261223_175529_e2fbb6f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "b494222e6d65970255a25887236eed893bdb1ca3b0a055de8fdc0a02a9db634f"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FourthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7371,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_FourthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "3c7b3ece98e4fc9de9b66209fb186bb76c996cf6103ed8bb7a024a9274b9c7d3"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_FourthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FourthOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order4.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07837396299873944,
+      "steps": 520,
+      "rhs_evaluations": 542,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7433,
+    "record": {
+      "schema": 1,
+      "record_id": "1af7d4a9e6b15226a1b4aba1500c7eb884c6712fbc034445d9b75305e127c235",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:39",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f47b0fcb059bfc4b54c8f409070aa093",
+        "impact_fmu_id": "_examples_psatsystems_twoareaold_fourthorder_avrii_20261223_175536_4ad0037",
+        "model_description_sha256": "a593b3838984fc6cbd2263d1733180c6c33a6cb1de5fa0da1bbf93e53f6a73ba"
+      },
+      "experiment": {
+        "case_entry_sha256": "eaf39571328cf8757b61fbb983f0af753b2c8c3298eb7405b84a2cb670867044",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_examples_psatsystems_twoareaold_fourthorder_avrii_20261223_175536_78f3fec",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "4f8986ff0e8748b3d55d979c5b3f8b175578f8b6585f0ab222bf99c4a8a0897f"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.FourthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7433,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_FourthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "2df35293f323ff879eb920448e6098a7595e403f63a6802fa2fd0091e94713cc"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_SixthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.SixthOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.0756023199937772,
+      "steps": 518,
+      "rhs_evaluations": 536,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7180,
+    "record": {
+      "schema": 1,
+      "record_id": "bf26965e0c08bd9a9fc1f7c79e081ce8b806e00aa525f3a8507e3a4ed687b2cf",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d6a3eaf0b12024859e14ef49af4aa8e3",
+        "impact_fmu_id": "_l_examples_psatsystems_twoareaold_sixthorder_avri_20261223_175542_c6c8e9a",
+        "model_description_sha256": "03f3d15ca700502a777ce8d8f55680fa49ccdcdc41b799f731dd1540882d1e74"
+      },
+      "experiment": {
+        "case_entry_sha256": "05126cdd55a68e31c5d433d37fd908552b4e43069621b8130fd3fa42c959a66e",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_twoareaold_sixthorder_avri_20261223_175542_e4cba78",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "70600857f1945729b258812bfdcf2490c8b5a5cbef8acd375d2108e9306c4d18"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.SixthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7180,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_SixthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "a8b8ea2a83f0349fe0bbf01ed39ee2187e1a7598ef0227d55a44f517a7fe8544"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:48+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_SixthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.SixthOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07765940499666613,
+      "steps": 520,
+      "rhs_evaluations": 538,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7226,
+    "record": {
+      "schema": 1,
+      "record_id": "50e3cc2b6ebbe7b6dcdf611e22dc4f17a37991703bab2e32345ffbe12990fb86",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:55:52",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a6048b5d7d9fa010ef830175fb1913f3",
+        "impact_fmu_id": "__examples_psatsystems_twoareaold_sixthorder_avrii_20261223_175549_d641be1",
+        "model_description_sha256": "e216b25d22bed38864570f1a872f8d6f50417ec278ddcf024567aa4823c94f04"
+      },
+      "experiment": {
+        "case_entry_sha256": "c6dbd6be5ecb582e3e9c414e11779e0b844e5c25adaf6aa60f2db4ab832993fb",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_twoareaold_sixthorder_avrii_20261223_175548_5c39d9f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "70efa4e6e76f98190e6cbda1dd8ba07f731c972788f147ac021c2a334927f64a"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.SixthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7226,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_SixthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "41ffec136633ddfc3a82bd9a275915463bede723e06ccb7779b7652f4e1eaeef"
+      },
+      "run": {
+        "utc": "2026-12-23T17:55:55+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_ThirdOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.ThirdOrder_AVRI",
+    "variables": [
+      "order2.w",
+      "order3.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07440109898743685,
+      "steps": 517,
+      "rhs_evaluations": 537,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7980,
+    "record": {
+      "schema": 1,
+      "record_id": "3ae61dee46437c08aa25d1522e4ef37fdac8212eecf91f4a7f63940fb6111c7b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:56:44",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "fc92138bada5839d2a9d8a6254562ed6",
+        "impact_fmu_id": "_l_examples_psatsystems_twoareaold_thirdorder_avri_20261223_175641_dab6d8a",
+        "model_description_sha256": "185b31f752d0aa0a14cfb6ffdbd9066e5ec10c2d9662228c0810e52954279e7f"
+      },
+      "experiment": {
+        "case_entry_sha256": "f29cfae2126e9bd9d7b69602d92a11eadfc197503b9b31b7652587d2630822c8",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_l_examples_psatsystems_twoareaold_thirdorder_avri_20261223_175640_73efb99",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "35043a75163e11990434a004a7eacfed2051f4c9fd71a4c9ddf50db04c4be47b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.ThirdOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7980,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_ThirdOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "7537a0baed7707af4799c7a0239eb4e285857501e7878ecde268899fc65ddba5"
+      },
+      "run": {
+        "utc": "2026-12-23T17:56:47+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoAreaOld_ThirdOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.ThirdOrder_AVRII",
+    "variables": [
+      "order2.w",
+      "order3.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.07905323200975545,
+      "steps": 519,
+      "rhs_evaluations": 541,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7994,
+    "record": {
+      "schema": 1,
+      "record_id": "dc043941fc10884784c9156c03f54a66d54276191cb661052ddcf7264b6dea53",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:56:51",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "6092be607376a8f4949d245c8eb297e9",
+        "impact_fmu_id": "__examples_psatsystems_twoareaold_thirdorder_avrii_20261223_175648_68952d5",
+        "model_description_sha256": "66732f8faa7b520ee4a1c5bc4aa1e83cc7cb328946f50dffcdbb5abe5289480b"
+      },
+      "experiment": {
+        "case_entry_sha256": "4d1d1161bbf8bfcb2827c22ea66374c26be2970f29ab091f3935c615f874ae53",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "__examples_psatsystems_twoareaold_thirdorder_avrii_20261223_175647_07a38af",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "30a8ebbd825d865ef6aa5306873ed51e6e860103ed62b815bf2b01c9f4655d6b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoAreaOld.ThirdOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7994,
+        "file": "OIPSL_PSATSystems_TwoAreaOld_ThirdOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "62b1ed49ef48ccb4a7650116a30bf7738bdc3e681e777712f6af230a68022bed"
+      },
+      "run": {
+        "utc": "2026-12-23T17:56:54+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_FifthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.FifthOrder_AVRI",
+    "variables": [
+      "order3.w",
+      "order5.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.22813336200488266,
+      "steps": 520,
+      "rhs_evaluations": 542,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7659,
+    "record": {
+      "schema": 1,
+      "record_id": "cde6bb1c5fb4f1d3094fd25d7d0a9ca6c9e4e537012c91643ce518a70706d4a9",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:56:59",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e62175d3c45cd7ea37869259f8e43815",
+        "impact_fmu_id": "_ipsl_examples_psatsystems_twoarea_fifthorder_avri_20261223_175655_6442dfd",
+        "model_description_sha256": "b90e490eb8c84774f4253aac939602b19ea0ca6d327aea048f71b88f1f5ca8d6"
+      },
+      "experiment": {
+        "case_entry_sha256": "e2225e6f92454b274407b0769a3688722c4e39ee312252dd8eaf2b8a7bad4fc4",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ipsl_examples_psatsystems_twoarea_fifthorder_avri_20261223_175655_ce36cda",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "9b192974a66d2f215bfdb5d9ec4aff91c506619e50b78ea3e0a5dff39584e94d"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.FifthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7659,
+        "file": "OIPSL_PSATSystems_TwoArea_FifthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "5e2bfa6d128bdb1a01bddb117e70eaf62f9d5563536b67054fdd40ddb8fa023a"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:03+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_FifthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.FifthOrder_AVRII",
+    "variables": [
+      "order3.w",
+      "order5.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.22688924700196367,
+      "steps": 523,
+      "rhs_evaluations": 546,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7646,
+    "record": {
+      "schema": 1,
+      "record_id": "2447f3291611557bd8ef940a249533ca3f7005b60b1b9f82646c8036b76eafd9",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:08",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4816ee32e16bc7710759d791d39a17be",
+        "impact_fmu_id": "_psl_examples_psatsystems_twoarea_fifthorder_avrii_20261223_175704_b20c89b",
+        "model_description_sha256": "43039c0b35ccb67cf6aa02b72732c4f57fa2c801ec2bfc0077bfa90b66b71588"
+      },
+      "experiment": {
+        "case_entry_sha256": "78c44c2c96226eba484fb4d14c7f48137e1b61448dd483d7bc6ea82ac208af1c",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_psl_examples_psatsystems_twoarea_fifthorder_avrii_20261223_175704_adfb62e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "7172b62df4b01286da378f212e5b086836ca224580913f0216a362fe7bb8b2c0"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.FifthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7646,
+        "file": "OIPSL_PSATSystems_TwoArea_FifthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "0f85295c9742fe8e5a4404c89b2147c55d2a3544c47da7c4cd7d300153915a2d"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_FourthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.FourthOrder_AVRI",
+    "variables": [
+      "order3.w",
+      "order4.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.24423934001242742,
+      "steps": 515,
+      "rhs_evaluations": 536,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7606,
+    "record": {
+      "schema": 1,
+      "record_id": "910a8bbac7090315fb94c07efecc99b40162c82b6bfe16377061ebff4b684c36",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:18",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "de54cb1d902c7b76520fe8223068be5c",
+        "impact_fmu_id": "_psl_examples_psatsystems_twoarea_fourthorder_avri_20261223_175713_3ba22b1",
+        "model_description_sha256": "43c69a135f5261998e6ef7044dd4fd5ef3c1446a07f103cc96f799ac481dfa97"
+      },
+      "experiment": {
+        "case_entry_sha256": "bcda7a4edf08d66b3917a41d6f4b98141b91506c466aa76168476545dd558a8d",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_psl_examples_psatsystems_twoarea_fourthorder_avri_20261223_175713_38cddcf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "db9c99b93fabde850da8141e529cfd11b2c424a9c7d39cefe5dbd83de07b362e"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.FourthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7606,
+        "file": "OIPSL_PSATSystems_TwoArea_FourthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "8a5d25f04a79ca1d1d6bb9ca7f5cd1e326d61fe68d340b974417ff9b2557d731"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:22+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_FourthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.FourthOrder_AVRII",
+    "variables": [
+      "order3.w",
+      "order4.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.24152631699689664,
+      "steps": 518,
+      "rhs_evaluations": 537,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7614,
+    "record": {
+      "schema": 1,
+      "record_id": "195a67b77a569c4a09df60ee1f553a723f7ba6e12a216718cdac4f2e1cd2cd42",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:28",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a34146f3dfe951d7bc529c1511c17318",
+        "impact_fmu_id": "_sl_examples_psatsystems_twoarea_fourthorder_avrii_20261223_175723_4a529d4",
+        "model_description_sha256": "a74750289838309c2020a56499aabc819fcf0c7eef2d038ab394837ac70588b6"
+      },
+      "experiment": {
+        "case_entry_sha256": "1c78e9358567eb8795a7459c42adb5b6a8071efc3c0944347ec6069a59566489",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_sl_examples_psatsystems_twoarea_fourthorder_avrii_20261223_175723_797f984",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "f70bb7f3fd1bc20721c1dc6986ef30614a2e65bc8d3eb799516d353722665ed5"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.FourthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7614,
+        "file": "OIPSL_PSATSystems_TwoArea_FourthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "26867d85483a82eb362b387dcb100253e8c924d4466952509371187149285ccd"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:32+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_SixthOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.SixthOrder_AVRI",
+    "variables": [
+      "order3.w",
+      "order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.2580112220020965,
+      "steps": 518,
+      "rhs_evaluations": 536,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7524,
+    "record": {
+      "schema": 1,
+      "record_id": "03d07bb0051c9e0cb01c44b9221c1039facc935a24879555ee60c7a4128168eb",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:37",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a76c9a9b6f5b8090a08568f4783ab06a",
+        "impact_fmu_id": "_ipsl_examples_psatsystems_twoarea_sixthorder_avri_20261223_175732_c40e197",
+        "model_description_sha256": "9b6fd0c77e91bb05d0343383082851bdb01f315d1d93c83b7eb3577aef995fa0"
+      },
+      "experiment": {
+        "case_entry_sha256": "dc83afa5ce53f51cfc5ec6226e0718f6a27f9406a97f07c9ace3bc16bad874c4",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ipsl_examples_psatsystems_twoarea_sixthorder_avri_20261223_175732_cd78faf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "e16f2d9791b019586210e2d84007322e53adf38773b809c92056ca821ea48e5b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.SixthOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7524,
+        "file": "OIPSL_PSATSystems_TwoArea_SixthOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "888484003a8b1e79fce045e1b5b74f62dbe491d74d69484579c01fc1a609400b"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:41+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_SixthOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.SixthOrder_AVRII",
+    "variables": [
+      "order3.w",
+      "order6.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.2340939310088288,
+      "steps": 521,
+      "rhs_evaluations": 541,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7512,
+    "record": {
+      "schema": 1,
+      "record_id": "2d8db5034e26e7d2b01f8e52d4130d6c26c161bb04bdb11f41592added1b4c17",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:46",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "122e6505ec276fce4533a11065be5315",
+        "impact_fmu_id": "_psl_examples_psatsystems_twoarea_sixthorder_avrii_20261223_175741_c76436d",
+        "model_description_sha256": "1eda232c0f48daba98a55c7958f1cc0aa598997be8f7859211d1c51b927e7853"
+      },
+      "experiment": {
+        "case_entry_sha256": "dd5588b730df3d25c06b58e0ca31ecbd2f922b214d7e5a4354d257e4d294583c",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_psl_examples_psatsystems_twoarea_sixthorder_avrii_20261223_175741_f52a448",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "2968837e400e53b2cb85fb1003418de42211a42756bcce8d5bc590b831eafc1b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.SixthOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7512,
+        "file": "OIPSL_PSATSystems_TwoArea_SixthOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "53f2f79eff2fd784bdb2ac184972af144fd22e1d878ef9e79e6cd2b0ea0c72ea"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:50+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_ThirdOrder_AVRI",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.ThirdOrder_AVRI",
+    "variables": [
+      "order3.w",
+      "order3_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.2238173649966484,
+      "steps": 517,
+      "rhs_evaluations": 535,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7912,
+    "record": {
+      "schema": 1,
+      "record_id": "c083325639adcf405ba21aac87bdce69e74a808dcf6cdd69caa67f92a2789361",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:57:55",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "92d3226afa7e5f11131437c2ddcd89c5",
+        "impact_fmu_id": "_ipsl_examples_psatsystems_twoarea_thirdorder_avri_20261223_175751_ebeb128",
+        "model_description_sha256": "75e19456dd0ad5c034532a5bb20acee077942bcee47eeeee4a20df957e7d7f7b"
+      },
+      "experiment": {
+        "case_entry_sha256": "701e895586b7e66b949817713e41483b4059ddd8ff3028bcfc6a147987764d61",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ipsl_examples_psatsystems_twoarea_thirdorder_avri_20261223_175751_900e48d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "54c5d99a520491b90d368519a708b481edc032ac94af3b71d440aab7baca60e5"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.ThirdOrder_AVRI",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7912,
+        "file": "OIPSL_PSATSystems_TwoArea_ThirdOrder_AVRI.npz",
+        "format": "npz",
+        "sha256": "5a5d041c10aeb6a0d50cf842bc545369445860e09f9a67288bba827d62a6e604"
+      },
+      "run": {
+        "utc": "2026-12-23T17:57:59+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_PSATSystems_TwoArea_ThirdOrder_AVRII",
+    "model": "OpenIPSL.Examples.PSATSystems.TwoArea.ThirdOrder_AVRII",
+    "variables": [
+      "order3.w",
+      "order3_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.24234770900511649,
+      "steps": 523,
+      "rhs_evaluations": 546,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7894,
+    "record": {
+      "schema": 1,
+      "record_id": "239c5f62d7d786ab66936cdf7b998d7435e8271796a6246cf9ba5bc75c4241ea",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:58:05",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "52b5d9892e1f302c2d99e3656fbfefbc",
+        "impact_fmu_id": "_psl_examples_psatsystems_twoarea_thirdorder_avrii_20261223_175800_13923ba",
+        "model_description_sha256": "5e1c55596e52cfd22543e464505f7a04790d475aaff9898d82ea61a4fe7b5f19"
+      },
+      "experiment": {
+        "case_entry_sha256": "c1ebb9cc63a67bb0925ceab85a185d916f8b7118f3cf150949771bc499372237",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_psl_examples_psatsystems_twoarea_thirdorder_avrii_20261223_175800_df9c909",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "de087b0323982fd8ee372f0ce18c92f90876c4ad4ac3d370af7019c221827650"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.PSATSystems.TwoArea.ThirdOrder_AVRII",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7894,
+        "file": "OIPSL_PSATSystems_TwoArea_ThirdOrder_AVRII.npz",
+        "format": "npz",
+        "sha256": "06f1647b3dececbffcce1cf06b3c5de98dd44fcfadd035e8bc7bd7832955e544"
+      },
+      "run": {
+        "utc": "2026-12-23T17:58:09+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_RaPIdExperiments_Generator_Aggregation_Aggregated_system",
+    "model": "OpenIPSL.Examples.RaPIdExperiments.Generator_Aggregation.Aggregated_system",
+    "variables": [
+      "gENROE.SPEED",
+      "gENROE1.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.10479904199019074,
+      "steps": 503,
+      "rhs_evaluations": 517,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 9464,
+    "record": {
+      "schema": 1,
+      "record_id": "cc13b2a2de52da8bc769b1295a176c3f910e4344fef6872d193b0e83f1693079",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:58:13",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9f5dff8441d115e2807182c7b628ac5a",
+        "impact_fmu_id": "_periments_generator_aggregation_aggregated_system_20261223_175810_674f72f",
+        "model_description_sha256": "89a73c2bfe70ced7075ed9bfc0a85d9ff733af2e4d211b6828d34bfc94978b1b"
+      },
+      "experiment": {
+        "case_entry_sha256": "215df2cbb785daaa1b4b14121e5ea4719437a6fb1da0110deb1d8d40aa61d0c9",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_periments_generator_aggregation_aggregated_system_20261223_175810_cb95fd5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "8aaede020c271fceddd7f6e8e9af4943b006975074457b9b5969c10c308c4f1f"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.RaPIdExperiments.Generator_Aggregation.Aggregated_system",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 9464,
+        "file": "OIPSL_RaPIdExperiments_Generator_Aggregation_Aggregated_system.npz",
+        "format": "npz",
+        "sha256": "2a356539ac310969f9eed4608fd47803f68ddb1adbc654de8dc73a5503c8e431"
+      },
+      "run": {
+        "utc": "2026-12-23T17:58:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_RaPIdExperiments_Generator_Aggregation_Reference_system",
+    "model": "OpenIPSL.Examples.RaPIdExperiments.Generator_Aggregation.Reference_system",
+    "variables": [
+      "gENROE.SPEED",
+      "gENROE1.SPEED",
+      "gENROE2.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 0.11771028699877206,
+      "steps": 503,
+      "rhs_evaluations": 517,
+      "jacobian_evaluations": 10,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 13451,
+    "record": {
+      "schema": 1,
+      "record_id": "b2461656ed5c95745a05179e58094f0bc6b43a17073b349766986f8820314a5d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:58:19",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "77ead8f6bb92f517ccd5b4a20a00072e",
+        "impact_fmu_id": "_xperiments_generator_aggregation_reference_system_20261223_175816_0a75ac0",
+        "model_description_sha256": "65d1ab45f8333d3b8bdd28ae86cbdfde525a8319edd988b01fdf26da5e4bac0e"
+      },
+      "experiment": {
+        "case_entry_sha256": "e015cbd5baa980cf875adc19be36025ab8027bd56bdfa33e5f92211d817ffe25",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_xperiments_generator_aggregation_reference_system_20261223_175816_59ba0be",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "4300db1f4e9a8c3d17782b15bad3d4281d3d8259ea7e9d2fb71cb9d2c866d66e"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.RaPIdExperiments.Generator_Aggregation.Reference_system",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 13451,
+        "file": "OIPSL_RaPIdExperiments_Generator_Aggregation_Reference_system.npz",
+        "format": "npz",
+        "sha256": "978bb1483645411f91ebbda08bd8957097abdb6bd765f8edc558e6e426585006"
+      },
+      "run": {
+        "utc": "2026-12-23T17:58:22+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_RaPIdExperiments_Line_Aggregation_Reference_system",
+    "model": "OpenIPSL.Examples.RaPIdExperiments.Line_Aggregation.Reference_system",
+    "variables": [
+      "add1.y",
+      "gENROE.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.11070549499709159,
+      "steps": 516,
+      "rhs_evaluations": 552,
+      "jacobian_evaluations": 12,
+      "time_events": 4,
+      "error_test_failures": 3,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 6806,
+    "record": {
+      "schema": 1,
+      "record_id": "156b0f4353eca405e4107204def3dbe3a9eee65a6c530b18755ddf1a32935ba3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:59:12",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d1674d00dc4fad86c773d214ead29cbc",
+        "impact_fmu_id": "_apidexperiments_line_aggregation_reference_system_20261223_175909_5992e50",
+        "model_description_sha256": "1f7c788cfe175d8f94893e31aff22bca2cc06c4fc027767a56680eb3d6e2bcee"
+      },
+      "experiment": {
+        "case_entry_sha256": "64f687862d43ef5b1b68a0bc78fdfb6279ccf523d57159de8d405597122c59ae",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_apidexperiments_line_aggregation_reference_system_20261223_175909_88ca041",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "75a13311804762219ee28e03de99d3f64a307f0a47047ad522effeaf9f4d18b2"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.RaPIdExperiments.Line_Aggregation.Reference_system",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 6806,
+        "file": "OIPSL_RaPIdExperiments_Line_Aggregation_Reference_system.npz",
+        "format": "npz",
+        "sha256": "d72689d96d8b5b5d89487d72835b71020502238b25ddf3735dfbbe479246aa16"
+      },
+      "run": {
+        "utc": "2026-12-23T17:59:14+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_RaPIdExperiments_Mostar",
+    "model": "OpenIPSL.Examples.RaPIdExperiments.Mostar",
+    "variables": [
+      "sT5B.ECOMP",
+      "sT5B.EFD",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.07809789400198497,
+      "steps": 762,
+      "rhs_evaluations": 883,
+      "jacobian_evaluations": 16,
+      "time_events": 2,
+      "error_test_failures": 12,
+      "convergence_failures": 0,
+      "state_events": 4,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 8500,
+    "record": {
+      "schema": 1,
+      "record_id": "2a9a4ee0fe415e2a2a5413e61fd60342923102e094e3582252ce4df05c54c9ca",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:59:18",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "85fa65709b5fa2f165cb8f7b43aaff1e",
+        "impact_fmu_id": "openipsl_examples_rapidexperiments_mostar_20261223_175915_15cebca",
+        "model_description_sha256": "4b0f537a54da1ed33ac65f242f5c9757409a4fd38d5d20afb5be3bbb96f05d25"
+      },
+      "experiment": {
+        "case_entry_sha256": "33e630622ed35f3172db79646a355589f458cf8661d328f9f42691b91ff03290",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_rapidexperiments_mostar_20261223_175915_db35183",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "b24ed336e793d6ec7ac3baaa7658581b726e2ec073e5714e2a42778091fb6551"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.RaPIdExperiments.Mostar",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 8500,
+        "file": "OIPSL_RaPIdExperiments_Mostar.npz",
+        "format": "npz",
+        "sha256": "acdd822cf5b159227323136a7339c8e85c5b3e6e289b1ee612ed4b636c0568d3"
+      },
+      "run": {
+        "utc": "2026-12-23T17:59:21+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_SevenBus_Network",
+    "model": "OpenIPSL.Examples.SevenBus.Network",
+    "variables": [
+      "GEN1.iEESGO.SPEED",
+      "GEN2.iEESGO.SPEED",
+      "GEN3.iEESGO.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "cpu_time": 1.339958480995847,
+      "steps": 750,
+      "rhs_evaluations": 990,
+      "jacobian_evaluations": 35,
+      "time_events": 2,
+      "error_test_failures": 14,
+      "convergence_failures": 0,
+      "state_events": 26,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 14710,
+    "record": {
+      "schema": 1,
+      "record_id": "b7b0557523905ee1a82962b05023d4c95c24ae4fa2c14b25b8debf1f673314cc",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:59:27",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3c843160bb26b4d4e99217ccf79a9db9",
+        "impact_fmu_id": "openipsl_examples_sevenbus_network_20261223_175921_c51c4ae",
+        "model_description_sha256": "f3a6bc9b70933a0ed187375ff9bb4d9920d1907a9decdeec054577c31a73a83e"
+      },
+      "experiment": {
+        "case_entry_sha256": "90e3410dc07ae5c5fafc3fa80518cf8fbc8b04b7017b3bf7e30ff27c97c596c9",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_sevenbus_network_20261223_175921_3b3280d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "85b8efb130963ece2dc701f3397e5dd8e96011f69452ef3c7a5de4186dd5f0f7"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.SevenBus.Network",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 14710,
+        "file": "OIPSL_SevenBus_Network.npz",
+        "format": "npz",
+        "sha256": "2f75bf52b98b5229f7f0097a9901330485526f06f503c1b08918894b5fc06679"
+      },
+      "run": {
+        "utc": "2026-12-23T17:59:33+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Tutorial_Example_1_Example_1",
+    "model": "OpenIPSL.Examples.Tutorial.Example_1.Example_1",
+    "variables": [
+      "B1.v",
+      "B2.v",
+      "G1.machine.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.6514696320082294,
+      "steps": 6026,
+      "rhs_evaluations": 7034,
+      "jacobian_evaluations": 197,
+      "time_events": 2,
+      "error_test_failures": 57,
+      "convergence_failures": 0,
+      "state_events": 120,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.machine.delta": "rad",
+      "B1.v": "1",
+      "B2.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 125018,
+    "record": {
+      "schema": 1,
+      "record_id": "2c0e3b32a96ac254218e6054d5b89a66ba3a546ec852d38b21dedd2691bf2fa1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:59:37",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "86995f02f65fb9e525f856c8464e1b31",
+        "impact_fmu_id": "openipsl_examples_tutorial_example_1_example_1_20261223_175934_9ffa3d8",
+        "model_description_sha256": "28677f3e29b0b5a47cbe727687629e4c04382819c2d1ca9d14cd02a1d6d1eab8"
+      },
+      "experiment": {
+        "case_entry_sha256": "9697340cbcf790f641af657def96de158ef238dd433484a8366346dd97282e32",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_tutorial_example_1_example_1_20261223_175934_91a0870",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "ec817f93a52c225bf2435f4b883c1047b90eeb03712b08af696115a54614f894"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Tutorial.Example_1.Example_1",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 125018,
+        "file": "OIPSL_Tutorial_Example_1_Example_1.npz",
+        "format": "npz",
+        "sha256": "2e8ebba1af30f85edf66992ca9620343e002f29f15d4b92ab09d02e85913f987"
+      },
+      "run": {
+        "utc": "2026-12-23T17:59:41+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Tutorial_Example_2_Example_2",
+    "model": "OpenIPSL.Examples.Tutorial.Example_2.Example_2",
+    "variables": [
+      "B1.v",
+      "B2.v",
+      "G1.machine.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 0.6209227579965955,
+      "steps": 5192,
+      "rhs_evaluations": 5382,
+      "jacobian_evaluations": 102,
+      "time_events": 2,
+      "error_test_failures": 14,
+      "convergence_failures": 0,
+      "state_events": 18,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "G1.machine.delta": "rad",
+      "B1.v": "1",
+      "B2.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 97750,
+    "record": {
+      "schema": 1,
+      "record_id": "db81a73c5a5a4ff1bb452c3b8b6ec23b48b3ae3d9fccaece3273b3893afc7758",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T17:59:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a35a53ed1c808a42a2c531121f0a8837",
+        "impact_fmu_id": "openipsl_examples_tutorial_example_2_example_2_20261223_175942_4d9b244",
+        "model_description_sha256": "580f36aae7f5a68d4ff73adc53d28f4fc687fd1c43da6a1e152b05229bd9a2f6"
+      },
+      "experiment": {
+        "case_entry_sha256": "59fd3ce288e37d473577524ad6c80abd22b262eee4ac99f1b8c4bf78ca968f56",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_tutorial_example_2_example_2_20261223_175942_20ad0f7",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "4e747dcccf278f936ab54f82c40cab61caa556471ea2a2df483113b3f6dc4780"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Tutorial.Example_2.Example_2",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 97750,
+        "file": "OIPSL_Tutorial_Example_2_Example_2.npz",
+        "format": "npz",
+        "sha256": "433626b191fe38fe36e271b65ff2b6e93fde4c41d0012e432bb5f3c625b694ef"
+      },
+      "run": {
+        "utc": "2026-12-23T17:59:49+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Tutorial_Example_3_Example_3",
+    "model": "OpenIPSL.Examples.Tutorial.Example_3.Example_3",
+    "variables": [
+      "B1.v",
+      "B2.v",
+      "B3.v",
+      "gen1.gen.delta",
+      "gen2.gen.delta",
+      "gen3.gen.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 3.005564676001086,
+      "steps": 5191,
+      "rhs_evaluations": 5345,
+      "jacobian_evaluations": 98,
+      "time_events": 3,
+      "error_test_failures": 17,
+      "convergence_failures": 0,
+      "state_events": 10,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "gen1.gen.delta": "rad",
+      "gen2.gen.delta": "rad",
+      "gen3.gen.delta": "rad",
+      "B2.v": "1",
+      "B3.v": "1",
+      "B1.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 206017,
+    "record": {
+      "schema": 1,
+      "record_id": "b77d4ac04ca4eec56f39f4c9c84fe035f6029c0a2c9c86bd422016a2740996c2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:39:25",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "5c89b9c577b695f51a8a8be5a31e8eca",
+        "impact_fmu_id": "openipsl_examples_tutorial_example_3_example_3_20261223_193920_9be225c",
+        "model_description_sha256": "e7a06b2b10d78c5d7857e7bf9ff526c6e706afb64310dfb439170211840c710e"
+      },
+      "experiment": {
+        "case_entry_sha256": "eb2fb94401cd5abadeb8c5bde68e876600160f91a98d1a647ac8b8bea2c4985a",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_tutorial_example_3_example_3_20261223_193919_97ade36",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "f21d9e0291be4570fe66e5f3d82634d1481d8f04946e6f6409f0220b480e1855"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Tutorial.Example_3.Example_3",
+        "libraries": [
+          {
+            "git_commit": "d44de3ae928d442955d023c164302d996983f1f7",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 206017,
+        "file": "OIPSL_Tutorial_Example_3_Example_3.npz",
+        "format": "npz",
+        "sha256": "3a1be04b6fac0cc6a3f3e851356637f899465b10aef0e906a910c08d132effef"
+      },
+      "run": {
+        "utc": "2026-12-23T19:39:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Tutorial_Example_4_Experiments_SMIB",
+    "model": "OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB",
+    "variables": [
+      "B01.v",
+      "B03.v",
+      "genunit.gENROE.EFD",
+      "genunit.gENROE.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 1.070631256006891,
+      "steps": 5083,
+      "rhs_evaluations": 5147,
+      "jacobian_evaluations": 90,
+      "time_events": 2,
+      "error_test_failures": 7,
+      "convergence_failures": 0,
+      "state_events": 2,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B01.v": "1",
+      "B03.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 140801,
+    "record": {
+      "schema": 1,
+      "record_id": "d3901ea0b554b76094916bcb5534dcb5977e8de1b65bc43fce3d5318b6f7ab9b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:00:04",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ac5ca3fc5d3fa4a4e2cb8d2b25831d24",
+        "impact_fmu_id": "_ipsl_examples_tutorial_example_4_experiments_smib_20261223_180000_c075e66",
+        "model_description_sha256": "e9860e3b78abbf9e459a9d2cf64baa0c3a7c3ea30a375b12b2e8e4a4803a3d89"
+      },
+      "experiment": {
+        "case_entry_sha256": "4ba1ddec9109d0d525d76c41d79c0fcd362480d647ca44faad47fcc8750a678c",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ipsl_examples_tutorial_example_4_experiments_smib_20261223_180000_fbf4566",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "078df5fa89dda26b64c60eabbee307a2b56d8db331c16771a00e96423c2d4f1b"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 140801,
+        "file": "OIPSL_Tutorial_Example_4_Experiments_SMIB.npz",
+        "format": "npz",
+        "sha256": "7229ce9fc0fe81211438f6d5c77a93e192b079fd07703b2a6ef6f0d8108cb7c3"
+      },
+      "run": {
+        "utc": "2026-12-23T18:00:08+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_Tutorial_Example_4_Experiments_SMIBVarLoad",
+    "model": "OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIBVarLoad",
+    "variables": [
+      "B01.v",
+      "B03.v",
+      "genunit.gENROE.EFD",
+      "genunit.gENROE.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 1.105782464001095,
+      "steps": 5001,
+      "rhs_evaluations": 5005,
+      "jacobian_evaluations": 84,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {
+      "B01.v": "1",
+      "B03.v": "1"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 129218,
+    "record": {
+      "schema": 1,
+      "record_id": "fc7b363b30f3e3515be875186ea5e9ef593df70721efbc702177fa23ae6aae46",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:00:13",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ac4cc5bddf093999ff33df47ccaddf7b",
+        "impact_fmu_id": "_amples_tutorial_example_4_experiments_smibvarload_20261223_180009_5aed5b9",
+        "model_description_sha256": "a306e696256b872164fef9f89469e640490606e7234ca80be48a5e48b85cdfd2"
+      },
+      "experiment": {
+        "case_entry_sha256": "ed5aa3f3952f36dd502840ff467c2a626ebb6ee247c59c088436baf836c3ec0d",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amples_tutorial_example_4_experiments_smibvarload_20261223_180009_44def59",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "d81a4dc4c2d1545136a7a0a76b1c3c0bac289497550e3351543895ea06c2a090"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIBVarLoad",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 129218,
+        "file": "OIPSL_Tutorial_Example_4_Experiments_SMIBVarLoad.npz",
+        "format": "npz",
+        "sha256": "3df834efcd853f1e91abb36fabbfd4cd3db542edc3720698871c4c2bf02798c2"
+      },
+      "run": {
+        "utc": "2026-12-23T18:00:18+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_TwoAreas_Two_Areas_PSAT",
+    "model": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSAT",
+    "variables": [
+      "g1.order6_1.w",
+      "g2.order6_1.w",
+      "g3.order6_1.w",
+      "g4.order6_1.w",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-06,
+      "rtol": 1e-06,
+      "cpu_time": 2.552728593989741,
+      "steps": 5013,
+      "rhs_evaluations": 5036,
+      "jacobian_evaluations": 85,
+      "time_events": 2,
+      "error_test_failures": 2,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 126956,
+    "record": {
+      "schema": 1,
+      "record_id": "3c02a8ea8b61c39e5ff3a294c543253ecd690dc1f39b7a5aab24a68773c48540",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:00:22",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "fe11435c740402fc7bce5f67f4655407",
+        "impact_fmu_id": "openipsl_examples_twoareas_two_areas_psat_20261223_180018_be2e628",
+        "model_description_sha256": "03c403eac1086b1c291d8dd4ea05b56a1a09fb7023f4231940ee074d869359be"
+      },
+      "experiment": {
+        "case_entry_sha256": "1e9b16bcd43e69ed61fdba613885a676a75ae578e65f00d18466938c8d651887",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_twoareas_two_areas_psat_20261223_180018_24739cb",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "58761f2e994805d0ce1696e71d22f0a33debc34156baacd3c256a6a81034b55c"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSAT",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 126956,
+        "file": "OIPSL_TwoAreas_Two_Areas_PSAT.npz",
+        "format": "npz",
+        "sha256": "21c09effa724d8faf41953831a264b8cc750e02ddeadf2810446aa4d4ff4a6f1"
+      },
+      "run": {
+        "utc": "2026-12-23T18:00:28+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_TwoAreas_Two_Areas_PSSE",
+    "model": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE",
+    "variables": [
+      "g1.gENSAL.SPEED",
+      "g2.gENSAL.SPEED",
+      "g3.gENSAL.SPEED",
+      "g4.gENSAL.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "cpu_time": 0.43942899598914664,
+      "steps": 518,
+      "rhs_evaluations": 537,
+      "jacobian_evaluations": 11,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 17525,
+    "record": {
+      "schema": 1,
+      "record_id": "6b49f7de08e6bef74a4ce166ffa603757006777533755efa5743cfdcce88c650",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:00:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e668addcaf9268fc5e97dbb4157b202a",
+        "impact_fmu_id": "openipsl_examples_twoareas_two_areas_psse_20261223_180029_974f690",
+        "model_description_sha256": "56a8e5236075039de5efae2db7f68cfec55e4558eb2cd752b168b3b10dd31b80"
+      },
+      "experiment": {
+        "case_entry_sha256": "b6234616606e596c8e5bfb51280cd863fd170a16348616b9f454101bd40095d8",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_twoareas_two_areas_psse_20261223_180029_3f70bf7",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "14cad12a90a4bd134ba47badcd12c84ad7eee9290841a29b4498cf6deef96a0e"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 17525,
+        "file": "OIPSL_TwoAreas_Two_Areas_PSSE.npz",
+        "format": "npz",
+        "sha256": "2e4cf6bf27d659a60376c07ebc6fffdedd2bbaedf82389e29222d2b7fdd4e811"
+      },
+      "run": {
+        "utc": "2026-12-23T18:00:37+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_TwoAreas_Two_Areas_PSSE_AVR",
+    "model": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR",
+    "variables": [
+      "g1.g1.SPEED",
+      "g2.g2.SPEED",
+      "g3.g3.SPEED",
+      "g4.gENSAL.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 0.001,
+      "rtol": 0.001,
+      "cpu_time": 0.6559885860042414,
+      "steps": 614,
+      "rhs_evaluations": 762,
+      "jacobian_evaluations": 33,
+      "time_events": 2,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 22,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 18573,
+    "record": {
+      "schema": 1,
+      "record_id": "290ab0a4a62ef7359471367d0f1a325f3c7d2f7ce14147a05edc24bb8a9e14a1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:00:42",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "63850e9fa57e5b1c5eb7d7761bc0f6f2",
+        "impact_fmu_id": "openipsl_examples_twoareas_two_areas_psse_avr_20261223_180038_0f28bfa",
+        "model_description_sha256": "8e2670bbcb1e07bc3ad3c41f4829cb69ad6b785b41fbeac5b31d0b76a6f5c91f"
+      },
+      "experiment": {
+        "case_entry_sha256": "6e08a5b68bc3502c9a9e66d16e166016dc1abab8f2f497b45683873c3937115c",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "openipsl_examples_twoareas_two_areas_psse_avr_20261223_180038_7ac1404",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "28ef7eb2f74c490c80df0eb3f410976f6147080501446eb77447aa71881c503c"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR",
+        "libraries": [
+          {
+            "git_commit": "c645ca36622dad910868cabfebe956c7fdc55d37",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 18573,
+        "file": "OIPSL_TwoAreas_Two_Areas_PSSE_AVR.npz",
+        "format": "npz",
+        "sha256": "dada1abb89ee7a109eba5c91063739ecf8530bfd4df3f16b722e8a4a14cef186"
+      },
+      "run": {
+        "utc": "2026-12-23T18:00:47+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  }
+]

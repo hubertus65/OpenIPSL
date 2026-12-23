@@ -1,6 +1,6 @@
 """Compare the stored Dymola and Impact trajectories of the examples, one line per case.
 
-    python compare_overview.py [--csv FILE]
+    python compare_overview.py [--csv FILE] [--dymola-dir DIR] [--impact-dir DIR]
 
 The deviation is the distance from the Impact value to the range Dymola covers within one
 output interval before and after, so an event sampled on either side is no difference. It is
@@ -44,12 +44,14 @@ def compare(t_ref, y_ref, t, y) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--csv", type=Path)
+    parser.add_argument("--dymola-dir", type=Path, default=HERE / "ReferenceResults")
+    parser.add_argument("--impact-dir", type=Path, default=HERE / "Impact/Overview")
     args = parser.parse_args()
     cases = yaml.safe_load((HERE / "Dymola/regression_cases_openipsl_dymola.yaml").read_text())["cases"]
     rows = []
     for case in cases:
         name = case["name"]
-        ref_file, file = (HERE / d / f"{name}.npz" for d in ("ReferenceResults", "Impact/Overview"))
+        ref_file, file = (d / f"{name}.npz" for d in (args.dymola_dir, args.impact_dir))
         row = {"case": name, "outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": ""}
         rows.append(row)
         if not ref_file.exists() or not file.exists():

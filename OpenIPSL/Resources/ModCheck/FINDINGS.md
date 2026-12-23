@@ -24,6 +24,11 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | D13 | `Examples/PSATSystems/Discretization/package.mo:6` | Names `Modelica_Synchronous`; the models use `Modelica.Clocked` |
 | D15 | `Examples/Tutorial/Example_3/Example_3.mo:269-271` | Variables of interest `Gen1.gen.delta` to `Gen3.gen.delta`; the components are `gen1` to `gen3` |
 | D14 | 10 examples (first group in `case_overrides.yaml`) | No variables of interest in the documentation |
+| D16 | both `GenEventTest.mo:2` (`DAEMode/SMIB_Examples/Example_1/Generator`, `DAEMode/N44_Base_Case_Systems/Generators`) | The description names SCRX; the model uses EXST1 |
+| D17 | `Examples/OpenCPS/Network.mo:189,197` | "shows how the preparation for" is broken; the text describes the connection of G2, but the breaker never closes within the 10 s |
+| D18 | `Electrical/Events/Breaker.mo:70` | Stray `>` after "(i.e., Trigger=true)" |
+| D19 | `Examples/AKD/System/AKD.mo:441` | "represents small portion": "a" is missing |
+| D20 | `Electrical/Machines/PSSE/BaseClasses/baseMachine.mo:158` | The icon says XADIFD0; the connector is XADIFD |
 
 ## Upstream: models and annotations
 
@@ -33,15 +38,24 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | M2 | 46 examples | No `Tolerance` in the `experiment` annotation, so each tool uses its own default |
 | M3 | `TwoAreas.Two_Areas_PSSE`, `Two_Areas_PSSE_AVR`, `PSATSystems.Discretization.FourthOrder_AVRII_Discrete` | `Tolerance=1e-3` is loose for comparisons |
 | M4 | e.g. `Examples/KundurSMIB/SMIB_Partial.mo:10`, the DAEMode SMIB examples, N44 generators | Literals such as `Sn=2220000000` do not fit a 32-bit Integer; Impact warns and uses Real. `2220e6` avoids it |
-| M5 | `Examples/OpenCPS/Breakers/Breaker.mo:18-19` | `is = 0 + j*0` equates a Complex with an Integer (the constant folds). Impact refuses it; 3 OpenCPS examples do not compile. `Electrical/Events/Breaker.mo:3` already avoids it with `complexZero = Complex(0, 0)` |
-| M6 | `Electrical/Controls/PSSE/ES/AC7B.mo:82-85` | `EFD(start=VE0)`, where `VE0` is computed in the initial equations of the same block. Impact refuses it: "start value depends on variables which are computed in the same block". Fails `GUnitTest.CTG2` and `STG2` |
+| M5 | `Examples/OpenCPS/Breakers/Breaker.mo:18-19` | `is = 0 + j*0` equates a Complex with an Integer (the constant folds). *Candidate: `fix/opencps-breaker-complex-zero`.* Impact refuses it; 3 OpenCPS examples do not compile. `Electrical/Events/Breaker.mo:3` already avoids it with `complexZero = Complex(0, 0)` |
+| M6 | `Electrical/Controls/PSSE/ES/AC7B.mo:82-85` | `EFD(start=VE0)`, where `VE0` is computed in the initial equations of the same block. *Candidate: `fix/ac7b-exciter-start-values`; also needs M13 to run.* Impact refuses it: "start value depends on variables which are computed in the same block". Fails `GUnitTest.CTG2` and `STG2` |
 | M7 | `Examples/PSATSystems/Discretization/FourthOrder_AVRII_Discrete.mo`, `..._Discretized_Continuous.mo`, `DiscreteAVR/AVRTypeII_discrete.mo` | Use `Modelica.Clocked` and `previous()`. Impact does not support clocks. *No fix: skipped in Impact by decision of the owner, 2026-12-23* |
 | M8 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | No `inner Modelica.Blocks.Noise.GlobalSeed`; the tool adds a default one, so the seed is not set by the model |
 | M9 | `Examples/Microgrids/IEEEMicrogrid/IEEEMicrogrid.mo` | 945,779 steps and 126 s CPU in Impact (CVode), against 11,404 steps and 4.6 s in Dymola, both at 1e-4. Cause not yet known |
 | M10 | `Examples/AKD/System/AKD.mo` | Impact initializes to the trivial solution: `bus_58563.v` = 0 for the whole run (Dymola: 1.0024). The run reports success. Suspected cause: missing start values for the bus voltages |
 | M11 | `DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents` | Impact compiles and initializes it, then stops at the fault, t = 1.05 s: "Detected infinite loop in enhanced fixed point iteration in block 2". The log also lists many iteration variables without start values, e.g. `G2_bus7100.sTAB2A.transferFunction3.x_scaled[1]` |
 | M12 | `Electrical/Controls/PSSE/ES/EXST1.mo:59-65` | The limiter tests the output it has itself limited, so the condition has no consistent solution at the limit. Likely cause of M11 and of the same failure in `DAEMode.SMIB_Examples.Example_1.Network3` (t = 0.5 s). *Candidate: `fix/exst1-limiter-condition`. It changes Dymola results, accepted by the owner 2026-12-23; PSS/E is the final check* |
-| M13 | `NonElectrical/Continuous/PI_No_Windup.mo:26-29` | The integrator hold is switched by the rate that the hold sets to zero: the same defect as M12. *Candidate: `fix/pi-no-windup-reset-condition`; effect on Dymola results being measured* |
+| M13 | `NonElectrical/Continuous/PI_No_Windup.mo:26-29` | The integrator hold is switched by the rate that the hold sets to zero: the same defect as M12. *Candidate: `fix/pi-no-windup-reset-condition`; Dymola results do not change* |
+| M14 | `Examples/OpenCPS/Breakers/Breaker.mo:22` | Closed breaker: `ir = is` should be `is = -ir` (as in `Electrical/Events/Breaker.mo:45`); current is not conserved. Probably makes the results of `Network_Expanded` and `Network_Expanded_Noise` wrong in both tools. Not fixed |
+| M15 | `Examples/AKD`, `Electrical/Loads/PSSE/Load.mo:5-6` | Cause of M10: the load equations hold for any current at zero voltage, so v = 0 is a second solution. *Upstream PR 510 (open) rewrites the load and cures AKD in Impact. Tested here on AKD only* |
+| M16 | `Electrical/Branches/PSAT/ULTC_VoltageControl.mo:62` ff. | The limit condition uses `der(m)`, which the branch sets to zero: looks like the defect of M13. Not tested |
+| M17 | `Tests` ESURRY | Does not compile in Impact: 240 initial equations for 239 unknowns |
+| M18 | `DAEMode/N44_Base_Case_Systems/Nordic44_Base_Case_StateEvents2.mo:784,787`, `N44/Original/Nordic44_Original_Case.mo:650,653` | `V_b=135`, probably 135000 V |
+| M19 | `Electrical/Machines/PSSE/BaseClasses/baseMachine.mo:94-95` | `QELEC` is reactive power but starts from `p0` and is described as electrical power |
+| M20 | `Electrical/Controls/PSSE/ES/EXST1.mo:6` | Default `V_IMIN=0` prevents a negative regulator input. To check against PSS/E |
+| M21 | `NonElectrical/Nonlinear/FEX.mo` | `sqrt(0.75 - u^2)` is evaluated outside its range during event iteration: hundreds of warnings in CTG2 |
+| M22 | `AC7B.mo:164`, `AC8B.mo:117`, `ESAC1A.mo:74`, `ESAC2A.mo:109` | `Efd0` is declared again although the base class has it |
 
 ## Tools and harness
 
