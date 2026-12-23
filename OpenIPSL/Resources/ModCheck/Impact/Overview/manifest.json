@@ -89,6 +89,89 @@
     }
   },
   {
+    "name": "OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents3",
+    "model": "OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3",
+    "variables": [
+      "genEventTest.eXST1_1.EFD",
+      "genEventTest.gENSAL.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 5e-05,
+      "rtol": 5e-05,
+      "cpu_time": 1886.6406271340093,
+      "steps": 5009,
+      "rhs_evaluations": 5037,
+      "jacobian_evaluations": 87,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 6,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'openipsl-xtool'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 70922,
+    "record": {
+      "schema": 1,
+      "record_id": "74bc86b5e2e980dfebe9f5f71cc79685e3b498bf0cafd1acab0f985eb599c300",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T19:57:22",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "38d7acbc80f329562e1d30c5f5b0e895",
+        "impact_fmu_id": "_base_case_systems_nordic44_base_case_stateevents3_20261223_195634_91f7794",
+        "model_description_sha256": "4481036cdb92253200d71fcaa2afba535fb8bdf0f4ff0fafe2a31dc3102381f2"
+      },
+      "experiment": {
+        "case_entry_sha256": "aea30e5d287222e3e23f73d6abbda8406a2922650e45bd3c30a80d05c82dc86e",
+        "descriptor": "impact workspace 'openipsl-xtool'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_base_case_systems_nordic44_base_case_stateevents3_20261223_195634_bac8384",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "openipsl-xtool",
+        "definition_sha256": "e5e0946d272fac7eda55ca5a4db9ff5106f3278b84613bcb00fe82ffa27282d1"
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3",
+        "libraries": [
+          {
+            "git_commit": "bd1fd75885e5150b2557ce397b693eae1e9ac62c",
+            "git_dirty": true,
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 70922,
+        "file": "OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents3.npz",
+        "format": "npz",
+        "sha256": "27a6a0ff00b9b73007acc9f5482bb1e8f651b2a3fc0e3bed17f41d81bf9ff267"
+      },
+      "run": {
+        "utc": "2026-12-23T20:31:12+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Line_Opening",
     "model": "OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening",
     "variables": [

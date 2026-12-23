@@ -57,6 +57,7 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | M21 | `NonElectrical/Nonlinear/FEX.mo` | `sqrt(0.75 - u^2)` is evaluated outside its range during event iteration: hundreds of warnings in CTG2 |
 | M22 | `AC7B.mo:164`, `AC8B.mo:117`, `ESAC1A.mo:74`, `ESAC2A.mo:109` | `Efd0` is declared again although the base class has it |
 | M23 | `DAEMode.SMIB_Examples.Example_1Mod.Network` | The machine loses synchronism, so small solver errors grow: the tools end 13 % of the range apart in `G1.P` at `Tolerance=1e-6`, 0.15 % at 1e-8. The annotated tolerance is not loose; the example is sensitive |
+| M24 | `N44` examples, with and without DAEMode | Very slow in Impact: `StateEvents3` 1887 s CPU against 3 s in Dymola, `Bus_Fault` at 4.35 of 10 s after 2 h, the others 145 to 216 s against 2 to 3 s. Cause not yet known |
 
 M15, M17 and M21 come from the debugging session of 2026-12-23; its logs are not stored here.
 
