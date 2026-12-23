@@ -2,8 +2,9 @@
 
     python compare_overview.py [--csv FILE] [--dymola-dir DIR] [--impact-dir DIR]
 
-The deviation is the distance from the Impact value to the range Dymola covers within one
-output interval before and after, so an event sampled on either side is no difference. It is
+The deviation is the distance from the value of one tool to the range the other covers within
+one output interval before and after, the larger of both directions, so an event sampled on
+either side is no difference. It also hides part of a phase shift in a fast oscillation. It is
 a fraction of the variable's range in Dymola, but of no less than 1e-3 of its largest value
 or 1e-4, so that solver noise on a constant is no difference either.
 """
@@ -18,25 +19,37 @@ HERE = Path(__file__).resolve().parent
 BAND = 0.01
 
 
-def compare(t_ref, y_ref, t, y) -> dict:
-    """deviation (fraction), at (time of it), onset (first time outside BAND or None), end."""
-    t_ref, y_ref, t, y = (np.asarray(a, dtype=float) for a in (t_ref, y_ref, t, y))
-    inside = (t >= t_ref[0]) & (t <= t_ref[-1])
-    t, y = t[inside], y[inside]
-    dt = np.median(np.diff(np.unique(t_ref)))
-    first = np.searchsorted(t_ref, t - 1.001 * dt, side="left")
-    last = np.searchsorted(t_ref, t + 1.001 * dt, side="right")
+def _outside(t_ref, y_ref, t, y, slack) -> np.ndarray:
+    """Distance of each y from the range y_ref covers within slack of its time; inf at a NaN."""
+    first = np.searchsorted(t_ref, t - slack, side="left")
+    last = np.searchsorted(t_ref, t + slack, side="right")
     here = np.interp(t, t_ref, y_ref)
     low = np.array([y_ref[a:b].min() if b > a else h for a, b, h in zip(first, last, here)])
     high = np.array([y_ref[a:b].max() if b > a else h for a, b, h in zip(first, last, here)])
-    scale = max(np.ptp(y_ref), 1e-3 * np.abs(y_ref).max(), 1e-4)
-    d = np.maximum(np.maximum(low - y, y - high), 0.0) / scale
-    d = np.where(np.isfinite(y), d, np.inf)
-    outside = np.flatnonzero(d > BAND)
+    d = np.maximum(np.maximum(low - y, y - high), 0.0)
+    return np.where(np.isfinite(d), d, np.inf)
+
+
+def compare(t_ref, y_ref, t, y) -> dict:
+    """deviation (fraction), at (time of it), onset (first time outside BAND or None), end.
+
+    Both directions count: each signal has to stay within the range of the other.
+    """
+    t_ref, y_ref, t, y = (np.asarray(a, dtype=float) for a in (t_ref, y_ref, t, y))
+    inside = (t >= t_ref[0]) & (t <= t_ref[-1])
+    t, y = t[inside], y[inside]
+    slack = 1.001 * np.median(np.diff(np.unique(t_ref)))
+    good = y_ref[np.isfinite(y_ref)]
+    scale = max(np.ptp(good), 1e-3 * np.abs(good).max(), 1e-4) if good.size else 1.0
+    common = t_ref <= t[-1]
+    times = np.concatenate([t, t_ref[common]])
+    d = np.concatenate([_outside(t_ref, y_ref, t, y, slack),
+                        _outside(t, y, t_ref[common], y_ref[common], slack)]) / scale
+    outside = times[d > BAND]
     return {
         "deviation": float(d.max()),
-        "at": float(t[d.argmax()]),
-        "onset": float(t[outside[0]]) if outside.size else None,
+        "at": float(times[d.argmax()]),
+        "onset": float(outside.min()) if outside.size else None,
         "end": float(t[-1]),
     }
 
