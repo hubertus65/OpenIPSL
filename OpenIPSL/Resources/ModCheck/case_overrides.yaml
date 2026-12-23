@@ -46,3 +46,10 @@ OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB:
   variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
 OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIBVarLoad:
   variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
+# Names corrected: the documentation names variables that do not exist (FINDINGS.md D1, D15).
+OpenIPSL.Examples.IEEE9.IEEE_9_Buses:
+  variables: [B7.v, B8.v, B9.v]
+OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom:
+  variables: [B7.v, B8.v, B9.v]
+OpenIPSL.Examples.Tutorial.Example_3.Example_3:
+  variables: [B1.v, B2.v, B3.v, gen1.gen.delta, gen2.gen.delta, gen3.gen.delta]

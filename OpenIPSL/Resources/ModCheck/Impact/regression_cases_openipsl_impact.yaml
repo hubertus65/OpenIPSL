@@ -189,9 +189,9 @@ cases:
   modifiers: {}
   variables:
   - time
-  - Bus7.v
-  - Bus8.v
-  - Bus9.v
+  - B7.v
+  - B8.v
+  - B9.v
 - name: OIPSL_IEEE9_IEEE_9_Buses_Statcom
   enabled: true
   model: OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom
@@ -202,9 +202,9 @@ cases:
   modifiers: {}
   variables:
   - time
-  - Bus7.v
-  - Bus8.v
-  - Bus9.v
+  - B7.v
+  - B8.v
+  - B9.v
 - name: OIPSL_KundurSMIB_SMIB
   enabled: true
   model: OpenIPSL.Examples.KundurSMIB.SMIB
@@ -910,9 +910,9 @@ cases:
   - B1.v
   - B2.v
   - B3.v
-  - Gen1.gen.delta
-  - Gen2.gen.delta
-  - Gen3.gen.delta
+  - gen1.gen.delta
+  - gen2.gen.delta
+  - gen3.gen.delta
 - name: OIPSL_Tutorial_Example_4_Experiments_SMIB
   enabled: true
   model: OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB

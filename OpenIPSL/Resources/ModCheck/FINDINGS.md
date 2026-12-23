@@ -1,0 +1,47 @@
+# Findings to fix after the examples overview
+
+Everything noticed during round 1, small documentation errors included. Paths are relative to `OpenIPSL/`.
+Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others concern tools or this harness.
+
+## Upstream: documentation
+
+| # | Where | Finding |
+|---|---|---|
+| D1 | `Examples/IEEE9/IEEE_9_Buses.mo`, `IEEE_9_Buses_Statcom.mo` | Variables of interest `Bus7.v`, `Bus8.v`, `Bus9.v` do not exist; the buses are `B7`, `B8`, `B9` |
+| D2 | `Examples/DAEMode/N44_Base_Case_Systems/Nordic44_Base_Case_StateEvents.mo:3367`, `..._StateEvents2.mo:3370` | "a fault occurring at bus ,": the bus number is missing |
+| D3 | `..._StateEvents.mo:3374`, `..._StateEvents2.mo:3376` | Refer to `Nordic44_Base_Case_Bus_StateEvents2` and `Nordic44_Base_Case_Bus_StateEvents`; the classes have no `Bus_` |
+| D4 | `..._StateEvents2.mo:3376` | "Simulate Compare with": stray word |
+| D5 | `..._StateEvents.mo:3368` | "an fixed time-step solver" |
+| D6 | `Examples/DAEMode/SMIB_Examples/Example_1/Network1.mo:81`, `Network2.mo:60`, `Network3.mo:80`, `Example_2/Network.mo:62` | Refer to `Example_1Mode`; the package is `Example_1Mod` |
+| D7 | `package.mo:41-46` | Six links lack `UsersGuide.`: Overview, Conventions, GettingStarted, Testing, Publications, References |
+| D8 | `UsersGuide/GettingStarted.mo:19` | Link to `UsersGuide.LibraryTesting`, which does not exist (it is `Testing`) |
+| D9 | `package.mo:22` | "fork of of the" |
+| D10 | `UsersGuide/Testing.mo:23` | Mentions Travis CI; the repository uses GitHub Actions |
+| D11 | `Examples/TwoAreas/Data/package.mo:7` | Refers to `Two_Area_PSSE_AVR`; the class is `Two_Areas_PSSE_AVR` |
+| D12 | `Examples/Tutorial/Example_4/Instructions/PopulatingRecords.mo:8` | Link to `Resources/utils/pfRecordCreator/models/_new/SMIB`, which does not exist |
+| D13 | `Examples/PSATSystems/Discretization/package.mo:6` | Names `Modelica_Synchronous`; the models use `Modelica.Clocked` |
+| D15 | `Examples/Tutorial/Example_3/Example_3.mo:269-271` | Variables of interest `Gen1.gen.delta` to `Gen3.gen.delta`; the components are `gen1` to `gen3` |
+| D14 | 10 examples (first group in `case_overrides.yaml`) | No variables of interest in the documentation |
+
+## Upstream: models and annotations
+
+| # | Where | Finding |
+|---|---|---|
+| M1 | `package.mo` | `version="3.2.0-dev"`: Impact warns that it is not a valid version number |
+| M2 | 46 examples | No `Tolerance` in the `experiment` annotation, so each tool uses its own default |
+| M3 | `TwoAreas.Two_Areas_PSSE`, `Two_Areas_PSSE_AVR`, `PSATSystems.Discretization.FourthOrder_AVRII_Discrete` | `Tolerance=1e-3` is loose for comparisons |
+| M4 | e.g. `Examples/KundurSMIB/SMIB_Partial.mo:10`, the DAEMode SMIB examples, N44 generators | Literals such as `Sn=2220000000` do not fit a 32-bit Integer; Impact warns and uses Real. `2220e6` avoids it |
+| M5 | `Examples/OpenCPS/Breakers/Breaker.mo:18-19` | `is = 0 + j*0` equates a Complex with an Integer (the constant folds). Impact refuses it; 3 OpenCPS examples do not compile. `Electrical/Events/Breaker.mo:3` already avoids it with `complexZero = Complex(0, 0)` |
+| M6 | `Electrical/Controls/PSSE/ES/AC7B.mo:82-85` | `EFD(start=VE0)`, where `VE0` is computed in the initial equations of the same block. Impact refuses it: "start value depends on variables which are computed in the same block". Fails `GUnitTest.CTG2` and `STG2` |
+| M7 | `Examples/PSATSystems/Discretization/FourthOrder_AVRII_Discrete.mo`, `..._Discretized_Continuous.mo`, `DiscreteAVR/AVRTypeII_discrete.mo` | Use `Modelica.Clocked` and `previous()`. Impact finds neither, so clocked models do not compile there |
+| M8 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | No `inner Modelica.Blocks.Noise.GlobalSeed`; the tool adds a default one, so the seed is not set by the model |
+| M9 | `Examples/Microgrids/IEEEMicrogrid/IEEEMicrogrid.mo` | 945,779 steps and 126 s CPU in Impact (CVode), against 11,404 steps and 4.6 s in Dymola, both at 1e-4. Cause not yet known |
+
+## Tools and harness
+
+| # | Where | Finding |
+|---|---|---|
+| H1 | ModCheck `impact_ci_workspace.py` | Attached MSL 4.1.0 although the library's `uses` says 4.0.0. Every model then fails with hundreds of misleading errors. Attached 4.0.0 by hand |
+| H2 | ModCheck error log | Keeps only the tail of an Impact compile log, which is all warnings; the errors are at the top |
+| H3 | ModCheck check mode | A case without a stored reference ends the whole batch (`FileNotFoundError`) |
+| H4 | ModCheck store | A variable missing from the result is left out without a message (D1 was stored with `time` alone) |
