@@ -1,6 +1,8 @@
 # Findings to fix after the examples overview
 
 Everything noticed during round 1, small documentation errors included. Paths are relative to `OpenIPSL/`.
+**No example of this round is checked against PSS/E or PSAT. Dymola and Impact agreeing is not verification: both can be wrong.**
+
 Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others concern tools or this harness.
 
 ## Upstream: documentation
@@ -38,6 +40,8 @@ Status is *open* unless stated. "Upstream" items go to OpenIPSL; the others conc
 | M9 | `Examples/Microgrids/IEEEMicrogrid/IEEEMicrogrid.mo` | 945,779 steps and 126 s CPU in Impact (CVode), against 11,404 steps and 4.6 s in Dymola, both at 1e-4. Cause not yet known |
 | M10 | `Examples/AKD/System/AKD.mo` | Impact initializes to the trivial solution: `bus_58563.v` = 0 for the whole run (Dymola: 1.0024). The run reports success. Suspected cause: missing start values for the bus voltages |
 | M11 | `DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents` | Impact compiles and initializes it, then stops at the fault, t = 1.05 s: "Detected infinite loop in enhanced fixed point iteration in block 2". The log also lists many iteration variables without start values, e.g. `G2_bus7100.sTAB2A.transferFunction3.x_scaled[1]` |
+| M12 | `Electrical/Controls/PSSE/ES/EXST1.mo:59-65` | The limiter tests the output it has itself limited, so the condition has no consistent solution at the limit. Likely cause of M11 and of the same failure in `DAEMode.SMIB_Examples.Example_1.Network3` (t = 0.5 s). *Candidate: `fix/exst1-limiter-condition`. It changes Dymola results, accepted by the owner 2026-12-23; PSS/E is the final check* |
+| M13 | `NonElectrical/Continuous/PI_No_Windup.mo:26-29` | The integrator hold is switched by the rate that the hold sets to zero: the same defect as M12. *Candidate: `fix/pi-no-windup-reset-condition`; effect on Dymola results being measured* |
 
 ## Tools and harness
 
