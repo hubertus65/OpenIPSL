@@ -13,10 +13,11 @@ and PSS/E, the tools whose models the library implements. Until then Dymola is t
    of its own `experiment` annotation. Report the differences. No model is changed.
 2. **Round 2, fixes (planned from round 1's result).** Triage each difference: compilation, then initialization, then
    trajectory. Rerun a mismatch at tight tolerance in both tools before touching a model.
-3. **Library tests.** The same for the 229 models with an `experiment` annotation in `OpenIPSL.Tests`.
-4. **PSAT and PSS/E unit tests (deferred, deliberately not planned).** Sources:
+3. **PSAT and PSS/E unit tests (planned after round 2).** Sources:
    https://github.com/ALSETLab/PSAT-2-Modelica/tree/master/UnitTests/Modelica and
-   https://github.com/ALSETLab/PSSE-2-Modelica/tree/master/UnitTests. Both are still changing.
+   https://github.com/ALSETLab/PSSE-2-Modelica/tree/master/UnitTests. Both are still changing. They come before the
+   library tests because they are fully verified and the library tests are not (owner, 2026-12-23).
+4. **Library tests.** As round 1, for the 229 models with an `experiment` annotation in `OpenIPSL.Tests`.
 
 ## Scope of round 1
 
