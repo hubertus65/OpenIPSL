@@ -29,40 +29,40 @@ cases:
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents
   start_time: 0.0
   final_time: 5.0
-  ncp: 5000
+  ncp: 500
   rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
-  timeout_seconds: 1800
+  timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents2
   enabled: true
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2
   start_time: 0.0
   final_time: 5.0
-  ncp: 5000
+  ncp: 500
   rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
-  timeout_seconds: 1800
+  timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents3
   enabled: true
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3
   start_time: 60.0
   final_time: 65.0
-  ncp: 5000
+  ncp: 500
   rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
-  timeout_seconds: 1800
+  timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Bus_Fault
   enabled: true
   model: OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault

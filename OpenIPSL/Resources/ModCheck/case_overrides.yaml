@@ -1,10 +1,13 @@
 # Per model: longer time limits, and what Impact leaves out.
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents:
-  timeout_seconds: 1800
+  ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
+  timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2:
-  timeout_seconds: 1800
+  ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
+  timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3:
-  timeout_seconds: 1800
+  ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
+  timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening:
