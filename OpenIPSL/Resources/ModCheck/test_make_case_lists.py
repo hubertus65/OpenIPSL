@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from make_case_lists import build_cases, case_list, example_sources, parse_experiment, tolerance
+from make_case_lists import build_cases, case_list, model_sources, parse_experiment, tolerance
 
 ROOT = Path(__file__).resolve().parents[2]          # the OpenIPSL library folder
 CASES = {c["model"].removeprefix("OpenIPSL.Examples."): c for c in build_cases(ROOT, {})}
@@ -29,7 +29,7 @@ class Generator(unittest.TestCase):
             self.assertEqual(tolerance(text), value)
 
     def test_every_example_has_a_tight_tolerance(self):
-        loose = [m for m, text in example_sources(ROOT) if (tolerance(text) or 1.0) > 1e-6]
+        loose = [m for m, text in model_sources(ROOT, "Examples") if (tolerance(text) or 1.0) > 1e-6]
         self.assertEqual(loose, [])
 
     def test_defaults(self):
@@ -76,6 +76,65 @@ class Generator(unittest.TestCase):
         flag = {"dymola": {"Advanced.Define.DAEsolver": True}}
         self.assertEqual(sum(c.get("compiler_options") == flag for c in d["cases"]), 12)
         self.assertFalse(any("solver" in c or "compiler_options" in c for c in i["cases"]))
+
+
+class LibraryTests(unittest.TestCase):
+    """The second suite, OpenIPSL.Tests."""
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = {c["model"].removeprefix("OpenIPSL.Tests."): c for c in build_cases(ROOT, {}, "tests")}
+
+    def test_all_runnable_tests(self):
+        self.assertEqual(len(self.cases), 231)
+        self.assertNotIn("Controls.IEEE_CIGRE.GFM.package", self.cases)
+
+    def test_annotation_not_read_from_documentation(self):
+        text = 'annotation (Documentation(info="use \\"x\\" experiment(StopTime=3)"), experiment(StopTime=7));'
+        self.assertEqual(parse_experiment(text)["final_time"], 7)
+
+    def test_tolerance(self):
+        self.assertEqual(self.cases["Machines.PSSE.GENROU"]["rtol"], 1e-6)       # none annotated
+        self.assertEqual(max(c["rtol"] for c in self.cases.values()), 1e-6)      # 1e-5 and 1e-4 are tightened
+        self.assertEqual(min(c["rtol"] for c in self.cases.values()), 1e-12)
+
+    def test_fixed_step(self):
+        fixed = {m: c["fixed_step"] for m, c in self.cases.items() if c["fixed_step"]}
+        self.assertEqual((len(fixed), set(fixed.values())), (10, {1e-5}))
+        for tool in ("dymola", "impact", "openmodelica"):
+            c = self.listed("Controls.IEEE_CIGRE.GFM.GFL_Fault", tool)
+            self.assertEqual((c["solver"], c["fixed_step"]), ("explicit_euler", 1e-5))
+            self.assertNotIn("fixed_step", self.listed("Machines.PSSE.GENROU", tool))
+        self.assertNotIn("solver", self.listed("Controls.PSSE.UEL.MNLEX2", "dymola"))   # Rkfix2: Dassl instead
+
+    def listed(self, model, tool, overrides=None):
+        model = "OpenIPSL.Tests." + model
+        cases = case_list(build_cases(ROOT, overrides or {}, "tests"), tool, "tests")["cases"]
+        return next(c for c in cases if c["model"] == model)
+
+    def test_openmodelica(self):
+        lst = case_list(list(self.cases.values()), "openmodelica", "tests")
+        self.assertEqual(lst["sources"]["default"]["solver"], "dassl")
+        self.assertNotIn("compiler_options", self.listed("Machines.PSSE.GENROU", "openmodelica"))
+        m, o = "Machines.PSSE.GENROU", {"openmodelica_options": ["--tearingMethod=minimalTearing"]}
+        c = self.listed(m, "openmodelica", {"OpenIPSL.Tests." + m: o})
+        self.assertEqual(c["compiler_options"], ["--tearingMethod=minimalTearing"])
+        self.assertNotIn("compiler_options", self.listed(m, "impact", {"OpenIPSL.Tests." + m: o}))
+
+    def test_skip_per_tool(self):
+        m = "Machines.PSSE.GENROU"
+        for tool in ("dymola", "impact", "openmodelica"):
+            o = {"OpenIPSL.Tests." + m: {"skip_" + tool: "reason"}}
+            self.assertEqual([self.listed(m, t, o)["enabled"] for t in ("dymola", "impact", "openmodelica")],
+                             [t != tool for t in ("dymola", "impact", "openmodelica")])
+
+    def test_variables(self):
+        m = "OpenIPSL.Tests.Machines.PSSE.GENROU"
+        cs = build_cases(ROOT, {}, "tests", {m: ["GEN1.v"]})
+        self.assertEqual(next(c for c in cs if c["model"] == m)["variables"], ["time", "GEN1.v"])
+
+    def test_list_settings(self):
+        lst = case_list(list(self.cases.values()), "impact", "tests")
+        self.assertEqual((lst["reference_dir"], lst["timeout_seconds"]), ("../ReferenceResultsTests", 1200))
 
 
 if __name__ == "__main__":
