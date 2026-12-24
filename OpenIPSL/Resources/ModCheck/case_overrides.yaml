@@ -10,6 +10,7 @@ OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3:
   timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault:
   timeout_seconds: 1800
+  skip_impact: not finished after 2 h (M24)
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1:

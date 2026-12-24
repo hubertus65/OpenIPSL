@@ -63,7 +63,7 @@ class Generator(unittest.TestCase):
         off = {t: [c["model"].rsplit(".", 1)[1] for c in case_list(build_cases(ROOT, overrides), t)["cases"]
                    if not c["enabled"]] for t in ("dymola", "impact")}
         self.assertEqual(off, {"dymola": [], "impact": [
-            "AKD", "FourthOrder_AVRII_Discrete", "FourthOrder_AVRII_Discretized_Continuous",
+            "AKD", "Nordic44_Original_Case_Bus_Fault", "FourthOrder_AVRII_Discrete", "FourthOrder_AVRII_Discretized_Continuous",
             "Two_Areas_PSSE_AVR"]})
 
     def test_two_lists_same_cases(self):

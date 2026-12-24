@@ -64,7 +64,7 @@ cases:
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Bus_Fault
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault
   start_time: 0.0
   final_time: 10.0
