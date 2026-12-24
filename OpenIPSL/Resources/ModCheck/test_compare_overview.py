@@ -86,6 +86,19 @@ class Outcome(unittest.TestCase):
         self.assertEqual(self.outcome(self.result(), dead), "zero voltage in Dymola")
         self.assertEqual(self.outcome(dead, dead), "agrees")
 
+    def test_only_the_ends_of_an_event_count(self):
+        t = np.insert(T, 251, [T[250]] * 3)                     # OpenModelica stores its event iteration
+        y = np.insert(np.cos(T), 251, [np.cos(T[250]), 7.0, np.cos(T[250])])
+        self.assertEqual(self.outcome({"time": t, "B.v": np.insert(1 + 0.1 * np.sin(T), 251, [1 + 0.1 * np.sin(5)] * 3), "g.P": y}),
+                         "agrees")
+        start = {k: np.insert(v, 0, v[0]) for k, v in self.result().items()}
+        start["g.P"][0] = 0.0                                   # the row before the initial event
+        self.assertEqual(self.outcome(start), "agrees")
+        jump = np.where(T >= 5, 2.0, 1.0)                       # a jump keeps both sides
+        both = {"time": np.insert(T, 250, 5.0), "B.v": np.insert(self.result()["B.v"], 250, 1 + 0.1 * np.sin(5)),
+                "g.P": np.insert(jump, 250, 1.0)}
+        self.assertEqual(self.outcome(both, self.result(**{"g.P": jump})), "agrees")
+
     def test_constant_only(self):
         flat = {"time": T, "B.v": 1 + 0 * T, "g.P": 2 + 0 * T}
         self.assertEqual(self.outcome(flat, flat), "agrees, constant")

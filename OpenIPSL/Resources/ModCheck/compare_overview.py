@@ -59,6 +59,15 @@ def compare(t_ref, y_ref, t, y) -> dict:
     }
 
 
+def _settled(result: dict) -> dict:
+    """First and last row of every instant, and only the last at the start: the rows between are the event iteration."""
+    t = result["time"]
+    first = np.concatenate([[True], np.diff(t) > 0])
+    last = np.concatenate([np.diff(t) > 0, [True]])
+    keep = (first | last) & ((t > t[0]) | last)
+    return {k: v[keep] if len(v) == len(t) else v for k, v in result.items()}
+
+
 def _dead_buses(result: dict, names) -> set[str]:
     """Bus voltages that stay below 0.01 pu to the end."""
     return {n for n in names if n.endswith(".v") and np.all(np.abs(result[n][-max(len(result[n]) // 20, 2):]) < 0.01)}
@@ -66,6 +75,7 @@ def _dead_buses(result: dict, names) -> set[str]:
 
 def compare_case(case: dict, ref: dict, cur: dict) -> dict:
     names = case["variables"][1:]
+    ref, cur = _settled(ref), _settled(cur)
     row = {"outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": ""}
     missing = [v for v in names if v not in ref or v not in cur]
     if missing:

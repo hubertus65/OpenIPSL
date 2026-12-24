@@ -132,6 +132,8 @@ def case_list(cases: list[dict], tool: str, suite: str = "examples") -> dict:
             c["enabled"] = False
         if step and suite == "tests":
             c.update(solver="explicit_euler", fixed_step=step)
+        if tool == "impact" and suite == "tests":       # its result filter reads [11] as a set of characters
+            c["variables"] = [re.sub(r"[\[\]]", "?", v) for v in c["variables"]]
         if tool == "openmodelica" and options:
             c["compiler_options"] = options
         if tool == "dymola":

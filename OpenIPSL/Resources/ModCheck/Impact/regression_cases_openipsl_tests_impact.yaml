@@ -253,10 +253,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FaultPSCAD
@@ -269,10 +269,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FrequencyStep
@@ -285,10 +285,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[10]
-  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?10?
+  - gFM_GFL_IBR.out?8?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_POCFault
@@ -301,10 +301,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_PowerRamp
@@ -317,10 +317,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_VoltageStep
@@ -333,10 +333,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFM_EMTPFault
@@ -349,10 +349,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFM_EMTPFull
@@ -365,10 +365,10 @@ cases:
   modifiers: {}
   variables:
   - time
-  - gFM_GFL_IBR.out[11]
-  - gFM_GFL_IBR.out[12]
-  - gFM_GFL_IBR.out[8]
-  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_Generated_GFM_GFL_IBR_PWM_Model_Examples_OpenLoop
@@ -2507,14 +2507,14 @@ cases:
   - tf1
   - tf2
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_Fault05s
   enabled: true
@@ -2529,14 +2529,14 @@ cases:
   - tf1
   - tf2
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_Fault05sHI
   enabled: true
@@ -2551,14 +2551,14 @@ cases:
   - tf1
   - tf2
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_FreqStepDown
   enabled: true
@@ -2571,16 +2571,16 @@ cases:
   variables:
   - time
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
-  - reference.y[5]
+  - reference.y?5?
   - B401.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_FreqStepUp
   enabled: true
@@ -2593,16 +2593,16 @@ cases:
   variables:
   - time
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
-  - reference.y[5]
+  - reference.y?5?
   - B401.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_VoltStepDown
   enabled: true
@@ -2615,16 +2615,16 @@ cases:
   variables:
   - time
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
-  - reference.y[5]
+  - reference.y?5?
   - B601.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_VoltStepUp
   enabled: true
@@ -2637,16 +2637,16 @@ cases:
   variables:
   - time
   - GFC.P_meas
-  - reference.y[1]
+  - reference.y?1?
   - GFC.Q_meas
-  - reference.y[2]
+  - reference.y?2?
   - GFC.V
-  - reference.y[3]
+  - reference.y?3?
   - Imag.y
   - GFC.currentLimiter.I_mag
-  - reference.y[4]
+  - reference.y?4?
   - GFC.omega_dev
-  - reference.y[5]
+  - reference.y?5?
   - B601.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_Light_CombiningComponents
   enabled: true
