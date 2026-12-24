@@ -6,30 +6,34 @@ that ask for explicit Euler at 1e-5 s run with it in all three tools. The refere
 
 **Agreement is not verification.** The three tools read the same model, so they agree on its errors as well. 62 of the 231 tests use only
 component classes that a comparison with PSAT or PSS/E covers (a search by name); of the 184 classes the tests use, 50 are covered.
-In two tests the reference tool, or all tools, start from a solution that contradicts the model's own data (M48).
+Known cases of agreement on a wrong result: `GovHydroIEEE0_Test`, where the governor starts at -1.0 pu and the machine loses synchronism (M52),
+and `InductiveMotorV`, which starts away from its power flow (M48). Their references, and that of `WSIEG1` (M33), are provisional: a correct
+fix will show up as a regression.
 
 ## Result
 
 | | Dymola | OpenModelica | Impact |
 |---|---|---|---|
-| Result, compared with the reference | 225 references | 222 | 210 |
+| Result, compared with the reference | 224 references | 221 | 210 |
 | - agrees within 1 % of the range | | 198 | 188 |
-| - differs | | 22 | 18 |
+| - differs | | 21 | 18 |
 | - differs, and a bus stays at zero voltage | | 2 | 4 |
-| Runs, but there is no reference | | 2 | 1 |
-| No result | 6 | 7 | 20 |
+| Runs, but there is no reference | 2 | 3 | 1 |
+| No result | 5 | 7 | 20 |
 
-In 168 tests all three agree. Dymola's six are two models outside the library (M31), three that fail (M32, M45, M46) and
-`InductiveMotorI`, which runs, but from the wrong solution (M48).
+In 168 tests all three agree. Dymola's five are two models outside the library (M31) and three that fail (M32, M45, M46). It runs
+`InductiveMotorI` and `DIgSILENT_PV`, but starts them from a wrong solution (M48, M37), so their results are not kept as references.
 
-## Why OpenModelica differs, 24 tests
+## Why OpenModelica differs, 23 tests
 
 | Tests | Cause |
 |---|---|
-| 8 | Output grid. OpenModelica stores a peak after an event at other instants. With ten times the output points it agrees |
+| 4 | Output grid. OpenModelica stores a peak after an event at other instants. With ten times the output points it agrees |
+| 3 | `GGOV1` with a transport lag shorter than the output interval (M51). Agrees with ten times the output points |
 | 7 | Tolerance. Agrees at 1e-8 |
 | 5 | The fault with R = X = 2e-16 is never cleared (M41). Agrees with 1e-6 |
-| 4 | `WSIEG1` deadband (M33), `SimpleLagLim` state (M39), PV start value (M37), GE turbine start (M38) |
+| 2 | Hidden state of `SimpleLagLim`, in `MNLEX2` and `PSSTypeI` (M39) |
+| 2 | `WSIEG1` deadband (M33), GE turbine start (M38) |
 
 Three more agree only with `--tearingMethod=minimalTearing`, which the case list sets: `IEEE4`, `IEEE4_MonoTri`, `AVRTypeII_OEL_Test` (M50).
 
@@ -47,7 +51,7 @@ Three more agree only with `--tearingMethod=minimalTearing`, which the case list
 
 ## Sensitive to the tolerance in Dymola
 
-Four tests move by more than 1 % between 1e-6 and 1e-7: `TCSC_Test` 3.3 %, `LoadTestZipJimma` 2.8 %, `Order5Type2test2_AVR` 1.9 %, and the
+Four tests move by more than 1 % between 1e-6 and 1e-7, with the slack described below: `TCSC_Test` 3.3 %, `LoadTestZipJimma` 2.8 %, `Order5Type2test2_AVR` 1.9 %, and the
 hidden state in `MNLEX2_SimpleLagLim` (M39).
 
 The five tests annotated with Rkfix2 agree with Dassl within 0.02 % at the annotated step, with the same exception.
@@ -56,7 +60,8 @@ The five tests annotated with Rkfix2 agree with Dassl within 0.02 % at the annot
 
 Deviation: as in `OVERVIEW.md`, the largest distance from the reference over at most 12 variables per test, as a fraction of the range.
 The variables are chosen by `select_variables.py`. Two rules make it milder: one output interval of slack in time, and a floor on the
-range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
+range of a nearly constant variable. Without the slack, at the instants both results have, the only tests listed as agreeing that are more
+than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `compare_overview.py` has both figures. M numbers refer to `FINDINGS.md`.
 
 | Test | Dymola | OpenModelica | Impact | Cause |
 |---|---|---|---|---|
@@ -69,7 +74,7 @@ range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
 | Buses.PVBus_SMIBPSAT | reference | agrees 0.00% | differs 1500.05% | M29 |
 | Buses.PVBus_SMIBPSAT_SmoothFault | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.CGMES.ES.ExcSEXS | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.CGMES.TG.GovHydroIEEE0_Test | reference | agrees 0.04% | agrees 0.55% |  |
+| Controls.CGMES.TG.GovHydroIEEE0_Test | reference | agrees 0.04% | agrees 0.55% | M52: agreement on a result that makes no sense |
 | Controls.IEEE_CIGRE.GFM.Components.EMTPTransformerZeroSeq | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.IEEE_CIGRE.GFM.Components.SmoothShortFault | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.IEEE_CIGRE.GFM.GFL_Fault | reference | agrees 0.08% | differs 198.05% | M34 |
@@ -92,9 +97,9 @@ range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
 | Controls.PSAT.AVR.AVRTypeI_Test | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSAT.OEL.AVRTypeII_OEL_Test | reference | agrees 0.47% | differs 22.06% | M40, nothing happens in this test |
 | Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSAT.PSS.PSSTypeIII_SimpleLagLim | reference | agrees 0.01% | agrees 0.00% |  |
+| Controls.PSAT.PSS.PSSTypeIII_SimpleLagLim | reference | agrees 0.01% | agrees 0.00% | M39, hidden state 29 % off at single instants |
 | Controls.PSAT.PSS.PSSTypeI_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSAT.PSS.PSSTypeI_SimpleLagLim | reference | differs 8.77% | agrees 0.12% | OpenModelica, output grid: agrees with ten times the output points |
+| Controls.PSAT.PSS.PSSTypeI_SimpleLagLim | reference | differs 8.77% | agrees 0.12% | M39, hidden state only (Impact 40 % at single instants) |
 | Controls.PSAT.TG.TGTypeIII_test | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSAT.TG.TGTypeII_test | reference | agrees 0.01% | agrees 0.04% |  |
 | Controls.PSAT.TG.TGTypeIV_test | reference | agrees 0.01% | agrees 0.02% |  |
@@ -138,12 +143,12 @@ range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
 | Controls.PSSE.TG.GGOV1 | reference | agrees 0.07% | agrees 0.02% |  |
 | Controls.PSSE.TG.GGOV1DU | reference | agrees 0.02% | agrees 0.00% |  |
 | Controls.PSSE.TG.GGOV1DUDroopGovernorOutput | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.GGOV1DULoadLimit | reference | differs 1.44% | agrees 0.12% | OpenModelica, output grid: agrees with ten times the output points |
+| Controls.PSSE.TG.GGOV1DULoadLimit | reference | differs 1.44% | agrees 0.12% | M51 |
 | Controls.PSSE.TG.GGOV1DUPade | reference | agrees 0.02% | agrees 0.00% |  |
 | Controls.PSSE.TG.GGOV1DUTurbineRating | reference | agrees 0.09% | agrees 0.03% |  |
-| Controls.PSSE.TG.GGOV1Diesel | reference | differs 1.41% | agrees 0.06% | OpenModelica, output grid: agrees with ten times the output points |
+| Controls.PSSE.TG.GGOV1Diesel | reference | differs 1.41% | agrees 0.06% | M51 |
 | Controls.PSSE.TG.GGOV1DroopValveStroke | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.GGOV1LoadLimit | reference | differs 1.44% | agrees 0.12% | OpenModelica, output grid: agrees with ten times the output points |
+| Controls.PSSE.TG.GGOV1LoadLimit | reference | differs 1.44% | agrees 0.12% | M51 |
 | Controls.PSSE.TG.GGOV1Pade | reference | agrees 0.02% | agrees 0.00% |  |
 | Controls.PSSE.TG.GGOV1TurbineRating | reference | agrees 0.04% | agrees 0.03% |  |
 | Controls.PSSE.TG.HYGOV | reference | agrees 0.32% | agrees 0.26% |  |
@@ -153,7 +158,7 @@ range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
 | Controls.PSSE.TG.TGOV1 | reference | agrees 0.01% | agrees 0.00% |  |
 | Controls.PSSE.TG.WEHGOV | reference | agrees 0.09% | agrees 0.03% |  |
 | Controls.PSSE.TG.WPIDHY | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.WSIEG1 | reference | differs 130.25% | no result | M33 |
+| Controls.PSSE.TG.WSIEG1 | reference | differs 130.25% | no result | M33, reference of a governor that does not regulate |
 | Controls.PSSE.UEL.MNLEX2 | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.UEL.MNLEX2_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.UEL.MNLEX2_SimpleLagLim | reference | differs 60.21% | differs 60.21% | M39, hidden state only |
@@ -273,7 +278,7 @@ range of a nearly constant variable. M numbers refer to `FINDINGS.md`.
 | Renewable.PSSE.WindPlant | reference | agrees 0.02% | agrees 0.00% |  |
 | Solar.PSAT.SolarPQTest | reference | agrees 0.01% | agrees 0.10% |  |
 | Solar.PSAT.SolarPVTest | reference | agrees 0.13% | agrees 0.13% |  |
-| Solar.PowerFactory.DIgSILENT_PV | reference | differs 60.00% | no result | M36, M37 |
+| Solar.PowerFactory.DIgSILENT_PV | no result | runs | no result | M36, M37: Dymola starts wrong |
 | Solar.PowerFactory.PVD1 | reference | agrees 0.00% | no result | M36 |
 | Sources.SourcesBehindImpedance.VSource | reference | agrees 0.00% | agrees 0.00% |  |
 | Sources.SourcesBehindImpedance.VSourceIO | reference | agrees 0.00% | agrees 0.00% |  |

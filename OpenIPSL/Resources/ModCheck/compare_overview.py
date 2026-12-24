@@ -68,6 +68,24 @@ def _settled(result: dict) -> dict:
     return {k: v[keep] if len(v) == len(t) else v for k, v in result.items()}
 
 
+def _pointwise(t_ref, y_ref, t, y) -> float:
+    """Largest distance at the instants both results have once, without slack, on the scale of compare()."""
+    def single(time):
+        near = np.diff(time) <= 1e-8 * (time[-1] - time[0])
+        return ~(np.concatenate([[False], near]) | np.concatenate([near, [False]]))
+    good = y_ref[np.isfinite(y_ref)]
+    scale = max(np.ptp(good), 1e-3 * np.abs(good).max(), 1e-4) if good.size else 1.0
+    a, b = single(t_ref), single(t)
+    t_ref, y_ref, t, y = t_ref[a], y_ref[a], t[b], y[b]
+    if not len(t) or not len(t_ref):
+        return 0.0
+    j = np.clip(np.searchsorted(t_ref, t), 1, max(len(t_ref) - 1, 1))
+    j = np.where(np.abs(t - t_ref[j - 1]) <= np.abs(t_ref[np.minimum(j, len(t_ref) - 1)] - t), j - 1, np.minimum(j, len(t_ref) - 1))
+    same = np.abs(t_ref[j] - t) <= 1e-8 * (t_ref[-1] - t_ref[0])
+    d = np.abs(y[same] - y_ref[j[same]])
+    return float(np.where(np.isfinite(d), d, np.inf).max() / scale) if same.any() else 0.0
+
+
 def _dead_buses(result: dict, names) -> set[str]:
     """Bus voltages that stay below 0.01 pu to the end."""
     return {n for n in names if n.endswith(".v") and np.all(np.abs(result[n][-max(len(result[n]) // 20, 2):]) < 0.01)}
@@ -76,7 +94,7 @@ def _dead_buses(result: dict, names) -> set[str]:
 def compare_case(case: dict, ref: dict, cur: dict) -> dict:
     names = case["variables"][1:]
     ref, cur = _settled(ref), _settled(cur)
-    row = {"outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": ""}
+    row = {"outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": "", "pointwise": ""}
     missing = [v for v in names if v not in ref or v not in cur]
     if missing:
         return {**row, "outcome": "missing: " + " ".join(missing)}
@@ -85,6 +103,7 @@ def compare_case(case: dict, ref: dict, cur: dict) -> dict:
     onsets = [r["onset"] for r in results.values() if r["onset"] is not None]
     row.update(variable=worst, deviation=f"{results[worst]['deviation']:.2%}", at=f"{results[worst]['at']:.4g}",
                onset=f"{min(onsets):.4g}" if onsets else "", outside=f"{len(onsets)}/{len(results)}")
+    row["pointwise"] = f"{max(_pointwise(ref['time'], ref[v], cur['time'], cur[v]) for v in names):.2%}"
     dead, dead_ref = _dead_buses(cur, names), _dead_buses(ref, names)
     if ref["time"][-1] < case["final_time"] * 0.999:
         row["outcome"] = "stopped early in Dymola"
@@ -106,9 +125,9 @@ def suite_row(case: dict, ref: dict | None, others: dict) -> dict:
     row = {"case": case["name"], "dymola": "runs" if ref is not None else "no result"}
     for tool, cur in others.items():
         r = compare_case(case, ref, cur) if ref is not None and cur is not None else \
-            {"outcome": "no result" if cur is None else "runs", "variable": "", "deviation": "", "onset": ""}
+            {"outcome": "no result" if cur is None else "runs", "variable": "", "deviation": "", "pointwise": "", "onset": ""}
         row.update({tool: r["outcome"], tool + "_variable": r["variable"], tool + "_deviation": r["deviation"],
-                    tool + "_onset": r["onset"]})
+                    tool + "_pointwise": r["pointwise"], tool + "_onset": r["onset"]})
     row["om_impact"] = row["alone"] = ""
     if all(cur is not None for cur in others.values()):
         between = compare_case(case, others["openmodelica"], others["impact"])["outcome"]

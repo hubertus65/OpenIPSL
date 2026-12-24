@@ -4320,7 +4320,7 @@ cases:
   - GEN2.angle
   - FAULT.angle
 - name: OIPSLT_Solar_PowerFactory_DIgSILENT_PV
-  enabled: true
+  enabled: false
   model: OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV
   start_time: 0.0
   final_time: 10.0

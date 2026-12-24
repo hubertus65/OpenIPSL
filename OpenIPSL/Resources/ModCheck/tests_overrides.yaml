@@ -34,3 +34,6 @@ OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
 # Dymola starts from the high-slip solution, not from the model's power flow, so its result is no reference (M48).
 OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test:
   skip_dymola: starts from another solution than the power flow in the model
+# Dymola starts it off the operating point although the DC voltage is to start in steady state (M37).
+OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV:
+  skip_dymola: starts away from the steady state the model asks for

@@ -86,6 +86,18 @@ class Outcome(unittest.TestCase):
         self.assertEqual(self.outcome(self.result(), dead), "zero voltage in Dymola")
         self.assertEqual(self.outcome(dead, dead), "agrees")
 
+    def test_pointwise_deviation_has_no_slack(self):
+        """An offset on a steep curve stays within the slack; at the common instants it shows."""
+        y = np.tanh(10 * (T - 5))
+        late = np.tanh(10 * (T - 5.005))
+        r = compare_case({"variables": ["time", "x"], "final_time": T[-1]}, {"time": T, "x": y}, {"time": T, "x": late})
+        self.assertEqual(r["outcome"], "agrees")
+        self.assertEqual(r["pointwise"], f"{np.abs(y - late).max() / np.ptp(y):.2%}")
+        t = np.insert(T, 250, T[250])                       # both sides of an event: no common instant
+        r = compare_case({"variables": ["time", "x"], "final_time": T[-1]}, {"time": t, "x": np.insert(np.where(T >= 5, 2.0, 1.0), 250, 1.0)},
+                         {"time": T, "x": np.where(T > 5, 2.0, 1.0)})
+        self.assertEqual(r["pointwise"], "0.00%")
+
     def test_only_the_ends_of_an_event_count(self):
         t = np.insert(T, 251, T[250] + 1e-10 * np.arange(1, 4))  # OpenModelica stores its event iteration
         y = np.insert(np.cos(T), 251, [np.cos(T[250]), 7.0, np.cos(T[250])])

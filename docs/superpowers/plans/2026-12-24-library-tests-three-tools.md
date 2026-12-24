@@ -1,6 +1,6 @@
 # Library Tests in Dymola, OpenModelica and Impact: Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Run the 231 runnable models of `OpenIPSL.Tests` in Dymola, OpenModelica and Modelon Impact, and explain every difference.
 
@@ -74,7 +74,7 @@ All in `OpenIPSL/Resources/ModCheck/`.
 - `case_list(cases: list[dict], tool: str, suite: str = "examples") -> dict`, `tool` also `"openmodelica"`
 - override keys `skip_impact`, `skip_openmodelica`, `skip_dymola` (text: the reason), `openmodelica_options` (list)
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_all_runnable_tests(self):
@@ -96,10 +96,10 @@ def test_openmodelica_options(self):
     # ["--tearingMethod=minimalTearing"] where tests_overrides.yaml gives openmodelica_options
 ```
 
-- [ ] **Step 2:** `python -m unittest` in the folder. Expected: the new tests fail, the old ones pass.
-- [ ] **Step 3: Implement.** Blank out string literals before the search for `experiment(`. Case names `OIPSLT_<path with _>`. `python make_case_lists.py` writes both suites.
-- [ ] **Step 4:** `python -m unittest && git diff --exit-code -- '*/regression_cases_openipsl_dymola.yaml' '*/regression_cases_openipsl_impact.yaml'`. Expected: OK, and no change to the lists of the examples.
-- [ ] **Step 5: Commit.**
+- [x] **Step 2:** `python -m unittest` in the folder. Expected: the new tests fail, the old ones pass.
+- [x] **Step 3: Implement.** Blank out string literals before the search for `experiment(`. Case names `OIPSLT_<path with _>`. `python make_case_lists.py` writes both suites.
+- [x] **Step 4:** `python -m unittest && git diff --exit-code -- '*/regression_cases_openipsl_dymola.yaml' '*/regression_cases_openipsl_impact.yaml'`. Expected: OK, and no change to the lists of the examples.
+- [x] **Step 5: Commit.**
 
 ### Task 2: Choose the variables
 
@@ -115,28 +115,28 @@ The rule, first match first, at most 12 per test:
 
 Constants are left out unless the documentation names them. For the ten 1e-5 s tests: P, Q, frequency and terminal voltage, no phase quantities.
 
-- [ ] **Step 1: Write the failing tests:** a documented name comes first; a constant is left out; a documented constant stays; 40 candidates give 12; a result with constants only gives a non-empty list marked `# constant`.
-- [ ] **Step 2:** Run them. Expected: FAIL, no module `select_variables`.
-- [ ] **Step 3: Implement**, and run every test once in Dymola with all variables stored (scratch folder, not committed). Write `tests_variables.yaml`.
-- [ ] **Step 4: Check by hand** one test of each group: the component under test is represented. Correct through `variables` in `tests_overrides.yaml`. Expected: no test without a variable, except those that Dymola cannot run, listed with its message.
-- [ ] **Step 5: Commit.**
+- [x] **Step 1: Write the failing tests:** a documented name comes first; a constant is left out; a documented constant stays; 40 candidates give 12; a result with constants only gives a non-empty list marked `# constant`.
+- [x] **Step 2:** Run them. Expected: FAIL, no module `select_variables`.
+- [x] **Step 3: Implement**, and run every test once in Dymola with all variables stored (scratch folder, not committed). Write `tests_variables.yaml`.
+- [x] **Step 4: Check by hand** one test of each group: the component under test is represented. Correct through `variables` in `tests_overrides.yaml`. Expected: no test without a variable, except those that Dymola cannot run, listed with its message.
+- [x] **Step 5: Commit.**
 
 ### Task 3: Pilot in the three tools
 
 Ten tests: `Machines.PSSE.GENROU`, `Machines.PSAT.Order4test2`, `Controls.PSSE.ES.EXST1` (asks OpenModelica for `--daeMode`), `Controls.PSSE.ES.ESURRY` (known not to compile in Impact, M17), `Controls.PSSE.UEL.MNLEX2` (Rkfix2), `FACTS.PSAT.tcsc_alpha_4bus` (asks for minimalTearing), `Renewable.PSSE.PVPlantSolarIrradiance` (86400 s), `ThreePhase.IEEE13`, `Controls.IEEE_CIGRE.SCRX9.SCRX9` (compiled library, 5 ms), `Controls.IEEE_CIGRE.GFM.GFL_Fault` (compiled library, 1e-5 s).
 
-- [ ] **Step 1:** Run them in each tool. Expected: a result or a reason for each of the 30 runs.
-- [ ] **Step 2: Compiled library in Impact.** If `SCRX9` does not run, record Impact's message and set `skip_impact` for the 12 tests. No workaround in this round.
+- [x] **Step 1:** Run them in each tool. Expected: a result or a reason for each of the 30 runs.
+- [x] **Step 2: Compiled library in Impact.** If `SCRX9` does not run, record Impact's message and set `skip_impact` for the 12 tests. No workaround in this round.
 - [x] **Step 3: The 1e-5 s tests.** *Changed on 2026-12-24 at the owner's request:* ModCheck has a `fixed_step:` setting now, so all ten run with explicit Euler at the annotated step in the three tools.
-- [ ] **Step 4: The Rkfix2 tests** (WSIEG1, MNLEX2 and its two variants, EXBAS). Run Dassl and the annotated method in Dymola. Use Dassl for the reference; a difference above 1 % is a finding. *Result:* within 0.02 % at the annotated step, except the hidden state of `SimpleLagLim` (M39).
-- [ ] **Step 5: Commit** the overrides with their reasons.
+- [x] **Step 4: The Rkfix2 tests** (WSIEG1, MNLEX2 and its two variants, EXBAS). Run Dassl and the annotated method in Dymola. Use Dassl for the reference; a difference above 1 % is a finding. *Result:* within 0.02 % at the annotated step, except the hidden state of `SimpleLagLim` (M39).
+- [x] **Step 5: Commit** the overrides with their reasons.
 
 ### Task 4: Full runs
 
-- [ ] **Step 1: Dymola**, storing `ReferenceResultsTests/` at a tenth of the tolerance, then once at the tolerance itself. Expected: a reference or a listed failure for all 231. A test where the two Dymola runs differ by more than 1 % is sensitive to the tolerance, and marked so.
-- [ ] **Step 2: OpenModelica** on Windows. Repeat with minimalTearing only what stops at initialization.
-- [ ] **Step 3: Impact**, compile everything once with FMU caching off, then simulate.
-- [ ] **Step 4:** Compare file dates and library commit of all results. Expected: one commit for the three tools. Commit the references and case lists.
+- [x] **Step 1: Dymola**, storing `ReferenceResultsTests/` at a tenth of the tolerance, then once at the tolerance itself. Expected: a reference or a listed failure for all 231. A test where the two Dymola runs differ by more than 1 % is sensitive to the tolerance, and marked so.
+- [x] **Step 2: OpenModelica** on Windows. Repeat with minimalTearing only what stops at initialization.
+- [x] **Step 3: Impact**, compile everything once with FMU caching off, then simulate.
+- [x] **Step 4:** Compare file dates and library commit of all results. Expected: one commit for the three tools. Commit the references and case lists.
 
 Expected time, from the 186 unit tests (12, 17 and 38 minutes): about 15 minutes each for the two Dymola runs, 20 for OpenModelica, 50 for Impact without its queue, plus the slow cases.
 
@@ -146,16 +146,16 @@ Expected time, from the 186 unit tests (12, 17 and 38 minutes): about 15 minutes
 
 **Interfaces, produced:** `python compare_overview.py --suite tests [--csv FILE]`: one row per test with the outcome and the worst deviation of each tool.
 
-- [ ] **Step 1: Write the failing tests:** `--suite tests` reads the new lists; a run that ends early, a NaN and a missing variable are not "agrees"; a bus voltage below 0.01 pu to the end in one tool only gives "zero voltage"; the CSV of the examples stays identical.
-- [ ] **Step 2:** Run (FAIL), implement, run (PASS), commit.
-- [ ] **Step 3: Two against one.** For each difference note which two tools agree. That shows where to look first; it does not prove which is right.
-- [ ] **Step 4: Triage**, in this order: compilation, initialization, trajectory. Repeat a trajectory difference at 1e-8 in the tools concerned before looking at the model. Subagents may take one cause each.
-- [ ] **Step 5:** Write the causes to `FINDINGS.md`, each with a proposed fix or "no change planned". One line for a cause shared by several tests.
-- [ ] **Step 6:** Write `OVERVIEW_TESTS.md`: result per tool, classes, causes, what was skipped and why, all tests in a table. State at the top that agreement is not verification, and how many tests use a model that PSS/E or PSAT checks. Commit.
+- [x] **Step 1: Write the failing tests:** `--suite tests` reads the new lists; a run that ends early, a NaN and a missing variable are not "agrees"; a bus voltage below 0.01 pu to the end in one tool only gives "zero voltage"; the CSV of the examples stays identical.
+- [x] **Step 2:** Run (FAIL), implement, run (PASS), commit.
+- [x] **Step 3: Two against one.** For each difference note which two tools agree. That shows where to look first; it does not prove which is right.
+- [x] **Step 4: Triage**, in this order: compilation, initialization, trajectory. Repeat a trajectory difference at 1e-8 in the tools concerned before looking at the model. Subagents may take one cause each.
+- [x] **Step 5:** Write the causes to `FINDINGS.md`, each with a proposed fix or "no change planned". One line for a cause shared by several tests.
+- [x] **Step 6:** Write `OVERVIEW_TESTS.md`: result per tool, classes, causes, what was skipped and why, all tests in a table. State at the top that agreement is not verification, and how many tests use a model that PSS/E or PSAT checks. Commit.
 
 ### Task 6: Review and hand-over
 
-- [ ] **Step 1:** Independent review of scripts, overview and findings by a fresh subagent. Correct what it confirms.
-- [ ] **Step 2:** Report, with a proposed list of fixes for the next round, those for upstream marked. A fix goes upstream if the model then runs in the tools concerned and Dymola.
+- [x] **Step 1:** Independent review of scripts, overview and findings by a fresh subagent. Correct what it confirms.
+- [x] **Step 2:** Report, with a proposed list of fixes for the next round, those for upstream marked. A fix goes upstream if the model then runs in the tools concerned and Dymola.
 
 Known before the start: ESURRY (M17) and `PVBus_SMIBPSAT` (M29) fail in Impact. The stated tolerances for the 142 tests would be an upstream pull request like PR 520, once that one is accepted.
