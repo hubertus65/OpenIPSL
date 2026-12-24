@@ -1,15 +1,15 @@
-# Drafts of the upstream pull requests
+# Upstream pull requests of round 2
 
-Nothing here is submitted. Each file holds the title and the text for one branch. All branches start from `upstream/master` d8b341e6.
+State on 2026-12-24. All branches start from `upstream/master` d8b341e6.
 
-| Order | Branch | Draft | Remarks |
-|---|---|---|---|
-| 1 | `fix/pi-no-windup-reset-condition` | `pi-no-windup.md` | closes issue #483 |
-| 2 | `fix/ac7b-exciter-start-values` | `ac7b.md` | runs past the fault only with 1 |
-| 3 | `fix/opencps-breaker` | `opencps-breaker.md` | replaces the two separate breaker branches |
-| 4 | `fix/exst1-limiter-condition` | `exst1.md` | changes Dymola results; not checked against PSS/E |
-| 5 | `fix/examples-tolerance` | `examples-tolerance.md` | 54 files |
-| 6 | `docs/examples-corrections` | `examples-docs.md` | contains 5; open it after 5 is merged |
-| 7 | `fix/examples-parameters` | `examples-parameters.md` | independent |
+| Branch | Draft | State |
+|---|---|---|
+| `fix/opencps-breaker` | `opencps-breaker.md` | submitted, PR 519 |
+| `fix/examples-tolerance` | `examples-tolerance.md` | submitted, PR 520 |
+| `fix/examples-parameters` | `examples-parameters.md` | submitted, PR 521 |
+| `docs/examples-corrections` | `examples-docs.md` | held: contains the commit of PR 520; submit after 520 is merged |
+| `fix/exst1-limiter-condition` | `exst1.md` | not submitted: upstream PR 515 makes the same change, checked against PSS/E |
+| `fix/ac7b-exciter-start-values` | `ac7b.md` | not submitted: upstream PR 514 covers the start values; the unused `max_lim0` and the second `Efd0` remain |
+| `fix/pi-no-windup-reset-condition` | `pi-no-windup.md` | not submitted: upstream PR 517 replaces the switched hold, and reports that a corrected condition makes `AC7B2` stop advancing |
 
-The CLA has to be signed by the author of the pull request.
+`dev/Impact` still has our versions of the last three.
