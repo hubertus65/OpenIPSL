@@ -970,7 +970,7 @@ cases:
   - g3.gENSAL.SPEED
   - g4.gENSAL.SPEED
 - name: OIPSL_TwoAreas_Two_Areas_PSSE_AVR
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR
   start_time: 0.0
   final_time: 10.0

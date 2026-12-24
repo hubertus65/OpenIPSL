@@ -40,3 +40,5 @@ OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Conti
 # Impact finds the solution with zero voltage and reports success (FINDINGS.md M10, M15).
 OpenIPSL.Examples.AKD.System.AKD:
   skip_impact: zero-voltage solution until upstream PR 510 is merged
+OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR:
+  skip_impact: zero voltage at bus 9 from the fault on, until upstream PR 510 is merged
