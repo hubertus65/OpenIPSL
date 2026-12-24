@@ -61,7 +61,10 @@ Status is *open* unless stated. *Fixed on* a branch means a local branch with a 
 | M25 | `Examples/OpenCPS/Network_Expanded_Noise.mo`, noise block (upstream issue #459, open) | The equation for `P` lacks the conjugate of the current, as reported in the issue. Not changed here |
 | M26 | `Examples/OpenCPS/Network_Expanded_Noise.mo`, `T1` | `VB2=2400`, while `VNOM2` and `Network_Expanded` say 24000. No effect on the results with `CW=1`. *Fixed on `fix/examples-parameters`.* |
 | M27 | `Examples/N44/Base_Case/Generators/`: `Gen1_bus_3000.mo:77`, `Gen2_bus_3245.mo:54`, `Gen2_bus_3249.mo:54`, `Gen2_bus_5600.mo:54` | A connector is connected to itself. Impact warns and ignores it |
+| M28 | `Electrical/Events/PwFaultSmooth.mo` | The fault is cleared gradually but was applied with a jump. In `Tests.Buses.PVBus_SMIBPSAT_SmoothFault` Impact then lands on the second solution of the network equations (`GEN1` at 2.84 rad instead of 0.26 rad, `LOAD.v` 0.34 instead of 0.99 after the clearing), stays there and reports success. Dymola finds PSAT's solution. *Fixed on `fix/smooth-fault-application`: the fault also rises with the time constant `Tc`; both tools then agree with PSAT* |
+| M29 | `Tests/Buses/PVBus_SMIBPSAT.mo` | The same second solution in Impact with the abrupt `PwFault`. A property of the network, which has no states; the documentation of `PVBus` recommends `PwFaultSmooth`. No change planned |
 
+M28 and M29 were found on 2026-12-24 in the comparison with stored PSAT and PSS/E results, not with the examples.
 M15, M17 and M21 come from the debugging session of 2026-12-23; its logs are not stored here.
 
 ## Tools and harness
