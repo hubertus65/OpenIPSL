@@ -1,0 +1,27 @@
+# Per test: what select_variables.py cannot choose, and what a tool leaves out. Each with its reason.
+# No result in Dymola, so no variables were chosen from one.
+OpenIPSL.Tests.Events.TestBreaker:
+  variables: [infiniteBusExt.P, infiniteBusExt.Q, infiniteBusPara.P, infiniteBusPara.Q]
+OpenIPSL.Tests.Wind.PSAT.WT_Test:
+  variables: [infiniteBus.P, infiniteBus.Q, dfig_Turbine.Wind_Speed]
+OpenIPSL.Tests.ThreePhase.IEEE13:
+  variables: [InfBus.P, InfBus.Q, Bus632.Va, Bus671.Vb, Bus634.Vc]
+# A folder without package.mo: no tool finds these two models (FINDINGS.md, M31).
+OpenIPSL.Tests.GFCs.GFMs.Limiters.Plimiter:
+  skip_dymola: not in the library
+  skip_impact: not in the library
+  skip_openmodelica: not in the library
+OpenIPSL.Tests.GFCs.GFMs.Limiters.Qlimiter:
+  skip_dymola: not in the library
+  skip_impact: not in the library
+  skip_openmodelica: not in the library
+# Constant by design: a compiled library without inputs, and a power flow.
+OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Examples.OpenLoop:
+  variables: [dll.status, dll.EFD]
+OpenIPSL.Tests.ThreePhase.IEEE4:
+  variables: [InfiniteBus.P, InfiniteBus.Q, Bus1.Va, Bus1.Vb, Bus1.Vc]
+OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
+  variables: [infiniteBus.P, infiniteBus.Q, Bus3.Va, Bus3.Vb, Bus3.Vc]
+# The model asks for it: with its default tearing omc stops at initialization.
+OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
+  openmodelica_options: [--tearingMethod=minimalTearing]

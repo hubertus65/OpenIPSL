@@ -106,6 +106,20 @@ class LibraryTests(unittest.TestCase):
             self.assertNotIn("fixed_step", self.listed("Machines.PSSE.GENROU", tool))
         self.assertNotIn("solver", self.listed("Controls.PSSE.UEL.MNLEX2", "dymola"))   # Rkfix2: Dassl instead
 
+    def test_fixed_steps_fit_the_output_interval(self):
+        for c in self.cases.values():
+            if c["fixed_step"]:
+                n = (c["final_time"] - c["start_time"]) / c["ncp"] / c["fixed_step"]
+                self.assertAlmostEqual(n, round(n), 6, c["model"])
+
+    def test_every_enabled_test_has_variables(self):
+        here = Path(__file__).parent
+        chosen, overrides = (yaml.safe_load((here / f).read_text()) for f in ("tests_variables.yaml", "tests_overrides.yaml"))
+        cases = case_list(build_cases(ROOT, overrides, "tests", chosen), "dymola", "tests")["cases"]
+        self.assertEqual([c["model"] for c in cases if c["enabled"] and len(c["variables"]) < 2], [])
+        self.assertEqual([c["model"] for c in cases if len(c["variables"]) > 13], [])
+        self.assertEqual(sum(not c["enabled"] for c in cases), 2)
+
     def listed(self, model, tool, overrides=None):
         model = "OpenIPSL.Tests." + model
         cases = case_list(build_cases(ROOT, overrides or {}, "tests"), tool, "tests")["cases"]

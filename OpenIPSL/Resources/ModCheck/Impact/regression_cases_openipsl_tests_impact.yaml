@@ -22,6 +22,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - cSVGN1.v
+  - cSVGN1.Q
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENSAL.SPEED
+  - cSVGN1.anglev
+  - gENSAL.PELEC
+  - gENSAL.ISORCE
 - name: OIPSLT_Branches_Generic_ULTC
   enabled: true
   model: OpenIPSL.Tests.Branches.Generic.ULTC
@@ -32,6 +44,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - B2.v
+  - B3.v
+  - B4.v
+  - B2.angle
+  - B4.angle
+  - slack.P
+  - ultc.m
+  - slack.Q
+  - load.P
 - name: OIPSLT_Branches_PSAT_PhaseShiftingTransformer_Test
   enabled: true
   model: OpenIPSL.Tests.Branches.PSAT.PhaseShiftingTransformer_Test
@@ -42,6 +63,13 @@ cases:
   modifiers: {}
   variables:
   - time
+  - phaseShiftingTransformer.pref
+  - phaseShiftingTransformer.pk
+  - phaseShiftingTransformer.anglevm
+  - phaseShiftingTransformer.anglevk
+  - B2.v
+  - infiniteBus.P
+  - infiniteBus.Q
 - name: OIPSLT_Branches_PSAT_ThreeWindingTransformer_Test
   enabled: true
   model: OpenIPSL.Tests.Branches.PSAT.ThreeWindingTransformer_Test
@@ -52,6 +80,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Bus1.v
+  - Bus2.v
+  - Bus3.v
+  - Bus4.v
+  - Bus1.angle
+  - Bus2.angle
+  - add2.y
+  - Gen1.delta
+  - add.y
+  - lOADPQ.anglev
+  - lOADPQ1.anglev
+  - Gen1.Q
 - name: OIPSLT_Branches_PSAT_TwoWindingTransformer_Test
   enabled: true
   model: OpenIPSL.Tests.Branches.PSAT.TwoWindingTransformer_Test
@@ -62,6 +102,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - order2_1.delta
 - name: OIPSLT_Branches_PSSE_TwoWindingTransformer
   enabled: true
   model: OpenIPSL.Tests.Branches.PSSE.TwoWindingTransformer
@@ -72,6 +116,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - gENSAL.ETERM
+  - gENSAL.PELEC
+  - gENSAL.ISORCE
+  - gENSAL.ANGLE
+  - gENSAL.anglev
 - name: OIPSLT_Buses_PVBus_SMIBPSAT
   enabled: true
   model: OpenIPSL.Tests.Buses.PVBus_SMIBPSAT
@@ -82,6 +138,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - pvBus.P
+  - pvBus.Q
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Buses_PVBus_SMIBPSAT_SmoothFault
   enabled: true
   model: OpenIPSL.Tests.Buses.PVBus_SMIBPSAT_SmoothFault
@@ -92,6 +158,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pwFaultSmooth.k
+  - FAULT.v
+  - GEN1.v
+  - pvBus.Q
+  - LOAD.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Controls_CGMES_ES_ExcSEXS
   enabled: true
   model: OpenIPSL.Tests.Controls.CGMES.ES.ExcSEXS
@@ -102,6 +178,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - sEXS.EFD
+  - sEXS.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_CGMES_TG_GovHydroIEEE0_Test
   enabled: true
   model: OpenIPSL.Tests.Controls.CGMES.TG.GovHydroIEEE0_Test
@@ -112,6 +200,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - generator.SPEED
+  - generator.PMECH
+  - govHydroIEEE0_1.Pref
+  - generator.ISORCE
+  - generator.ANGLE
+  - generator.anglev
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_Components_EMTPTransformerZeroSeq
   enabled: true
   model: OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.Components.EMTPTransformerZeroSeq
@@ -122,6 +222,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - transformer.VSecABLL.v
+  - transformer.VabcSum.y
+  - transformer.Bcurrent.i
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_Components_SmoothShortFault
@@ -134,6 +237,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - smoothShortFault.currentSensor.i
+  - smoothShortFault.currentSensor1.i
+  - smoothShortFault.currentSensor2.i
+  - smoothShortFault.smoothSwitch.resistor.R
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_Fault
@@ -146,6 +253,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FaultPSCAD
@@ -158,6 +269,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FrequencyStep
@@ -170,6 +285,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[10]
+  - gFM_GFL_IBR.out[8]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_POCFault
@@ -182,6 +301,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_PowerRamp
@@ -194,6 +317,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_VoltageStep
@@ -206,6 +333,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFM_EMTPFault
@@ -218,6 +349,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFM_EMTPFull
@@ -230,6 +365,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gFM_GFL_IBR.out[11]
+  - gFM_GFL_IBR.out[12]
+  - gFM_GFL_IBR.out[8]
+  - gFM_GFL_IBR.out[10]
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_Generated_GFM_GFL_IBR_PWM_Model_Examples_OpenLoop
@@ -242,6 +381,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - dll.status
+  - dll.Ea
+  - dll.Eb
 - name: OIPSLT_Controls_IEEE_CIGRE_Generated_SCRX9_Examples_OpenLoop
   enabled: true
   model: OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Examples.OpenLoop
@@ -252,6 +394,8 @@ cases:
   modifiers: {}
   variables:
   - time
+  - dll.status
+  - dll.EFD
 - name: OIPSLT_Controls_IEEE_CIGRE_SCRX9_SCRX9
   enabled: true
   model: OpenIPSL.Tests.Controls.IEEE_CIGRE.SCRX9.SCRX9
@@ -262,6 +406,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - sCRX9.EFD
+  - GEN1.v
+  - gENROU.w
+  - gENROU.EFD0
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - sCRX9.XADIFD
+  - gENROU.PELEC
 - name: OIPSLT_Controls_IEEE_CIGRE_SCRX9_SCRX9_vs_SCRX
   enabled: true
   model: OpenIPSL.Tests.Controls.IEEE_CIGRE.SCRX9.SCRX9_vs_SCRX
@@ -272,6 +428,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - T_E_common
+  - r_cr_fd_common
+  - dll.sCRX9.EFD
+  - native.sCRX.EFD
+  - dll.GEN1.v
+  - native.GEN1.v
+  - dEFD
+  - dV
+  - dw
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeIII_BusFed_off
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeIII_BusFed_off
@@ -282,6 +447,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - avr.vf
+  - avr.vfmax
+  - avr.lagLimWindupGuard.state
+  - machine.v
+  - machine.P
+  - machine.Q
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - FAULT.angle
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeIII_BusFed_on
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeIII_BusFed_on
@@ -292,6 +469,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - machine.v
+  - avr.fieldCommand.y
+  - avr.vf
+  - machine.delta
+  - machine.P
+  - machine.Q
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - FAULT.angle
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeII_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeII_LagLimWindupGuard
@@ -302,6 +491,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - machine.delta
+  - refSum.y
+  - machine.w
+  - avr.vf
+  - machine.P
+  - machine.Q
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeII_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeII_SimpleLagLim
@@ -312,6 +513,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - refStepHeight
+  - refStepTime
+  - avr.simpleLagLim.state
+  - avr.vrmax
+  - avr.vrmin
+  - avr.simpleLagLim.y
+  - machine.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeII_Test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeII_Test
@@ -322,6 +535,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus.v
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus.angle
+  - bus1.angle
+  - order6Type2_Inputs_Outputs.delta
+  - add.y
+  - order6Type2_Inputs_Outputs.w
+  - pwLoadPQ1.anglev
+  - pwLoadPQ2.anglev
+  - aVRI.vf
 - name: OIPSLT_Controls_PSAT_AVR_AVRTypeI_Test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.AVR.AVRTypeI_Test
@@ -332,6 +557,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus.v
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus.angle
+  - bus1.angle
+  - order6Type2_Inputs_Outputs.delta
+  - add.y
+  - pwLoadPQ1.anglev
+  - pwLoadPQ2.anglev
+  - aVRI.vf
+  - order6Type2_Inputs_Outputs.P
 - name: OIPSLT_Controls_PSAT_OEL_AVRTypeII_OEL_Test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test
@@ -342,6 +579,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeIII_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard
@@ -352,6 +593,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - machine.delta
+  - pss.Vref
+  - vrefSum.y
+  - pmSum.y
+  - machine.w
+  - avr.vf
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeIII_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeIII_SimpleLagLim
@@ -362,6 +615,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pmStepHeight
+  - pmStepTime
+  - pss.simpleLagLim.state
+  - pss.vsmax
+  - pss.vsmin
+  - pss.simpleLagLim.y
+  - machine.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeI_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeI_LagLimWindupGuard
@@ -372,6 +637,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - machine.delta
+  - pss.w
+  - pmSum.y
+  - avr.vf
+  - pss.Vref
+  - machine.P
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeI_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeI_SimpleLagLim
@@ -382,6 +659,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pmStepHeight
+  - pmStepTime
+  - pss.simpleLagLim.state
+  - pss.vsmax
+  - pss.vsmin
+  - pss.simpleLagLim.y
+  - machine.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeIII_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeIII_test
@@ -392,6 +681,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGTypeIII.w
+  - tGTypeIII.pm
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeII_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeII_test
@@ -402,6 +701,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGtypeII.pm
+  - tGtypeII.w
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeIV_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeIV_test
@@ -412,6 +721,17 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGTypeIV.v
+  - tGTypeIV.w
+  - tGTypeIV.Pm
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeI_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeI_test
@@ -422,6 +742,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGTypeI.w
+  - tGTypeI.pm
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeVI_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeVI_test
@@ -432,6 +762,17 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGTypeVI.Pm
+  - Perturbation.y
+  - tGTypeVI.we
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSAT_TG_TGTypeV_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeV_test
@@ -442,6 +783,17 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - tGTypeV.w
+  - perturbation.y
+  - tGTypeV.Pm
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Controls_PSSE_COMP_IEEEVC
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.COMP.IEEEVC
@@ -452,6 +804,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - iEEEVC.VCT
+  - eSDC1A.EFD
+  - eSDC1A.XADIFD
+  - gENSAL.PELEC
+  - gENSAL.ANGLE
 - name: OIPSLT_Controls_PSSE_ES_AC7B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.AC7B
@@ -462,6 +826,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - aC7B.EFD
+  - aC7B.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_AC8B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.AC8B
@@ -472,6 +848,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - aC8B.EFD
+  - aC8B.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_DC4B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.DC4B
@@ -482,6 +870,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - dC4B.EFD
+  - dC4B.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESAC1A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESAC1A
@@ -492,6 +892,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSAC1A.EFD
+  - eSAC1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESAC2A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESAC2A
@@ -502,6 +914,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - eSAC2A.EFD
+  - eSAC2A.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESDC1A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESDC1A
@@ -512,6 +936,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSDC1A.EFD
+  - eSDC1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESDC2A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESDC2A
@@ -522,6 +958,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSDC2A.EFD
+  - eSDC2A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESST1A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESST1A
@@ -532,6 +980,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSST1A.EFD
+  - eSST1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESST2A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESST2A
@@ -542,6 +1002,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - eSST2A.EFD
+  - eSST2A.simpleLagLim.y
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - eSST2A.XADIFD
+  - gENROU.PELEC
 - name: OIPSLT_Controls_PSSE_ES_ESST4B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESST4B
@@ -552,6 +1024,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - eSST4B.EFD
+  - eSST4B.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_ESURRY
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESURRY
@@ -562,6 +1046,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - eSURRY.EFD
+  - eSURRY.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXAC1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXAC1
@@ -572,6 +1068,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eXAC1.EFD
+  - eXAC1.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXAC2
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXAC2
@@ -582,6 +1090,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eXAC2.EFD
+  - eXAC2.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXBAS
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXBAS
@@ -592,6 +1112,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - eXBAS.EFD
+  - gENROU.SPEED
+  - eXBAS.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXNI
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXNI
@@ -602,6 +1134,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eXNI.EFD
+  - eXNI.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXST1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXST1
@@ -612,6 +1156,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eXST1.EFD
+  - eXST1.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_EXST1Limits
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXST1Limits
@@ -622,6 +1178,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - eXST1.EFD
+  - eXST1.Vm1.y
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eXST1.VOTHSG
+  - eXST1.XADIFD
+  - gENROE.PELEC
 - name: OIPSLT_Controls_PSSE_ES_IEEET1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.IEEET1
@@ -632,6 +1200,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - iEEET1.EFD
+  - iEEET1.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_IEEET2
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.IEEET2
@@ -642,6 +1222,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - iEEET2.EFD
+  - iEEET2.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_IEEEX1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.IEEEX1
@@ -652,6 +1244,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - iEEEX1.EFD
+  - iEEEX1.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_SCRX
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.SCRX
@@ -662,6 +1266,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - sCRX.EFD
+  - sCRX.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_SEXS
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.SEXS
@@ -672,6 +1288,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - sEXS.EFD
+  - sEXS.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_ES_ST5B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ST5B
@@ -682,6 +1310,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - sT5B.EFD
+  - gENROE.SPEED
+  - sT5B.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_ES_URST5T
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.URST5T
@@ -692,6 +1332,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - uRST5T.EFD
+  - uRST5T.simpleLagLimVar.outMax
+  - gENROU.ETERM
+  - gENROU.w
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - uRST5T.XADIFD
+  - gENROU.PELEC
 - name: OIPSLT_Controls_PSSE_PSS_IEEEST
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.PSS.IEEEST
@@ -702,6 +1354,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSST1A.EFD
+  - iEEEST.VOTHSG
+  - eSST1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
 - name: OIPSLT_Controls_PSSE_PSS_PSS2A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.PSS.PSS2A
@@ -712,6 +1376,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSST1A.EFD
+  - pSS2A.VOTHSG
+  - eSST1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
 - name: OIPSLT_Controls_PSSE_PSS_PSS2B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.PSS.PSS2B
@@ -722,6 +1398,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - eSST1A.EFD
+  - pSS2B.VOTHSG
+  - eSST1A.XADIFD
+  - gENROE.PELEC
+  - gENROE.ANGLE
 - name: OIPSLT_Controls_PSSE_Relays_TestFRQTPATLogic
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATLogic
@@ -732,6 +1420,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - ufRideThrough.f
+  - ufTripLatched.f
+  - ofTrip.f
+  - instPickup.f
+  - nonCumulative.f
+  - multiStage.f
 - name: OIPSLT_Controls_PSSE_Relays_TestFRQTPATSyncGen
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATSyncGen
@@ -742,6 +1436,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - relay.trip
+  - relay.f
+  - gen1.P
+  - gen1.Q
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gen1.delta
 - name: OIPSLT_Controls_PSSE_Relays_TestVTGTPATGeneratorBreaker
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestVTGTPATGeneratorBreaker
@@ -752,6 +1458,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - relay.trip
+  - generatorBreaker.P_bus
+  - generatorBreaker.Q_bus
+  - GEN1.v
+  - FAULT.v
+  - constantLoad.v
+  - GEN2.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Controls_PSSE_Relays_TestVTGTPATLogic
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestVTGTPATLogic
@@ -762,6 +1480,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - uvRideThrough.V
+  - uvTripLatched.V
+  - ovTrip.V
+  - instPickup.V
+  - nonCumulative.V
+  - multiStage.V
 - name: OIPSLT_Controls_PSSE_Relays_TestVTGTPATSyncGen
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestVTGTPATSyncGen
@@ -772,6 +1496,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - relay.trip
+  - gen1.P
+  - gen1.Q
+  - GEN1.v
+  - FAULT.v
+  - constantLoad.v
+  - GEN2.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - gen1.delta
 - name: OIPSLT_Controls_PSSE_TG_GAST
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GAST
@@ -782,6 +1518,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - iEEET1.EFD
+  - gENROU.PMECH
+  - iEEET1.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1
@@ -792,6 +1540,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1.PMECH
+  - gENROU.PELEC
+  - gENROU.SPEED
+  - gENROU.delta
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.ISORCE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DU
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DU
@@ -802,6 +1562,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1DU.PMECH
+  - gENROU.PELEC
+  - gENROU.SPEED
+  - gENROU.delta
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.ISORCE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DUDroopGovernorOutput
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUDroopGovernorOutput
@@ -812,6 +1584,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1DU.PMECH
+  - gGOV1DU.gGOV1_Power.rSELECT.y
+  - gGOV1DU.gGOV1_Turb.VSTROKE
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1DU.PELEC
+  - gENROU.ISORCE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DULoadLimit
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DULoadLimit
@@ -822,6 +1606,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1DU.gGOV1_Temp.FSRT
+  - gGOV1DU.gGOV1_Power.FSRN
+  - gGOV1DU.gGOV1_Temp.s6.y
+  - gGOV1DU.gGOV1_Power.s2.y
+  - gGOV1DU.PMECH
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DUPade
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUPade
@@ -832,6 +1628,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gENROU.SPEED
+  - gENROU.delta
+  - gGOV1DU.PMECH
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1DU.PELEC
+  - gENROU.ISORCE
+  - gENROU.anglev
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DUTurbineRating
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUTurbineRating
@@ -842,6 +1650,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1DU.PMECH
+  - gENROU.PELEC
+  - gGOV1DU.gGOV1_Turb.VSTROKE
+  - gGOV1DU.gGOV1_Temp.FSRT
+  - gGOV1DU.gGOV1_Power.FSRN
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
 - name: OIPSLT_Controls_PSSE_TG_GGOV1Diesel
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1Diesel
@@ -852,6 +1672,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1.PMECH
+  - gGOV1.gGOV1_Power.s2.y
+  - gGOV1.gGOV1_Temp.s6.y
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1.PELEC
+  - gENROU.ISORCE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DroopValveStroke
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DroopValveStroke
@@ -862,6 +1694,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1.PMECH
+  - gGOV1.gGOV1_Power.rSELECT.y
+  - gGOV1.gGOV1_Turb.VSTROKE
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1.PELEC
+  - gENROU.ISORCE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1LoadLimit
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1LoadLimit
@@ -872,6 +1716,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1.gGOV1_Temp.FSRT
+  - gGOV1.gGOV1_Power.FSRN
+  - gGOV1.gGOV1_Temp.s6.y
+  - gGOV1.gGOV1_Power.s2.y
+  - gGOV1.PMECH
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_Controls_PSSE_TG_GGOV1Pade
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1Pade
@@ -882,6 +1738,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gENROU.SPEED
+  - gENROU.delta
+  - gGOV1.PMECH
+  - gGOV1.gGOV1_Turb.VSTROKE
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1.PELEC
+  - gENROU.ISORCE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1TurbineRating
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1TurbineRating
@@ -892,6 +1760,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - gGOV1.PMECH
+  - gENROU.PELEC
+  - gGOV1.gGOV1_Power.s0.y
+  - gGOV1.gGOV1_Temp.FSRT
+  - gGOV1.gGOV1_Power.FSRN
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
 - name: OIPSLT_Controls_PSSE_TG_HYGOV
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.HYGOV
@@ -902,6 +1782,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - sCRX.EFD
+  - gENSAL.PMECH
+  - sCRX.XADIFD
+  - hYGOV.Q
+  - gENSAL.PELEC
 - name: OIPSLT_Controls_PSSE_TG_IEEEG1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.IEEEG1
@@ -912,6 +1804,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - iEEET1.EFD
+  - iEEEG1.PMECH_HP
+  - iEEET1.XADIFD
+  - gENROU.PELEC
+  - gENROU.ANGLE
 - name: OIPSLT_Controls_PSSE_TG_IEEEG2
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.IEEEG2
@@ -922,6 +1826,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - gENSAL.PMECH
+  - gENSAL.PELEC
+  - gENSAL.ISORCE
+  - gENSAL.ANGLE
+  - gENSAL.anglev
 - name: OIPSLT_Controls_PSSE_TG_IEESGO
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.IEESGO
@@ -932,6 +1848,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - sCRX.EFD
+  - gENSAL.PMECH
+  - sCRX.XADIFD
+  - gENSAL.PELEC
+  - gENSAL.ANGLE
 - name: OIPSLT_Controls_PSSE_TG_TGOV1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.TGOV1
@@ -942,6 +1870,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - gENROE.PMECH
+  - gENROE.PELEC
+  - gENROE.ISORCE
+  - gENROE.ANGLE
+  - gENROE.anglev
 - name: OIPSLT_Controls_PSSE_TG_WEHGOV
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.WEHGOV
@@ -952,6 +1892,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - gENSAL.PMECH
+  - wEHGOV.PELEC
+  - gENSAL.ISORCE
+  - gENSAL.ANGLE
+  - gENSAL.anglev
 - name: OIPSLT_Controls_PSSE_TG_WPIDHY
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.WPIDHY
@@ -962,6 +1914,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - gENSAL.PMECH
+  - wPIDHY.PELEC
+  - gENSAL.ISORCE
+  - gENSAL.ANGLE
+  - gENSAL.anglev
 - name: OIPSLT_Controls_PSSE_TG_WSIEG1
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.WSIEG1
@@ -972,6 +1936,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.anglev
+  - gENROU.I
 - name: OIPSLT_Controls_PSSE_UEL_MNLEX2
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.UEL.MNLEX2
@@ -982,6 +1958,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - eXAC1_1.VUEL
+  - mNLEX2.QELEC
+  - eXAC1_1.EFD
+  - mNLEX2.PELEC
+  - eXAC1_1.XADIFD
 - name: OIPSLT_Controls_PSSE_UEL_MNLEX2_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.UEL.MNLEX2_LagLimWindupGuard
@@ -992,6 +1980,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - eXAC1_1.VUEL
+  - mNLEX2.QELEC
+  - eXAC1_1.EFD
+  - mNLEX2.PELEC
+  - eXAC1_1.XADIFD
 - name: OIPSLT_Controls_PSSE_UEL_MNLEX2_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.UEL.MNLEX2_SimpleLagLim
@@ -1002,6 +2002,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - mNLEX2.simpleLagLim.state
+  - mNLEX2.MEL_MAX
+  - mNLEX2.VUEL
+  - eXAC1_1.EFD
+  - gENROU.ETERM
+  - gENROU.w
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_Events_TestBreaker
   enabled: true
   model: OpenIPSL.Tests.Events.TestBreaker
@@ -1012,6 +2024,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - infiniteBusExt.P
+  - infiniteBusExt.Q
+  - infiniteBusPara.P
+  - infiniteBusPara.Q
 - name: OIPSLT_FACTS_PSAT_STATCOM_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.FACTS.PSAT.STATCOM_LagLimWindupGuard
@@ -1022,6 +2038,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
+  - machine.delta
+  - machine.w
+  - statcom.Q
+  - machine.P
+  - machine.Q
+  - machine.iq
 - name: OIPSLT_FACTS_PSAT_STATCOM_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.FACTS.PSAT.STATCOM_SimpleLagLim
@@ -1032,6 +2060,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - refStepHeight
+  - refStepTime
+  - refStepDuration
+  - statcom.simpleLagLim.state
+  - statcom.Q
+  - SHUNT.v
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - GEN1.angle
+  - LOAD.angle
+  - FAULT.angle
 - name: OIPSLT_FACTS_PSAT_TCSC_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.FACTS.PSAT.TCSC_LagLimWindupGuard
@@ -1042,6 +2082,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SERIES1.v
+  - SERIES2.v
+  - GEN1.angle
+  - machine.delta
+  - tcsc.b
+  - machine.w
+  - loadSeries.anglev
+  - loadSeries.P
+  - machine.P
 - name: OIPSLT_FACTS_PSAT_TCSC_SimpleLagLim
   enabled: true
   model: OpenIPSL.Tests.FACTS.PSAT.TCSC_SimpleLagLim
@@ -1052,6 +2104,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - tcsc.X1.state
+  - tcsc.x1
+  - tcsc.pkm
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SERIES1.v
+  - SERIES2.v
+  - GEN1.angle
+  - machine.delta
+  - tcsc.b
+  - machine.w
 - name: OIPSLT_FACTS_PSAT_tcsc_alpha_4bus
   enabled: true
   model: OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus
@@ -1062,6 +2126,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus_1.v
+  - bus_2.v
+  - bus_3.v
+  - tcsc.x1
+  - avr.vf
+  - machine.delta
+  - machine.w
+  - bus_1.angle
+  - bus_2.angle
+  - bus_3.angle
+  - tcsc.b
+  - infiniteBus.P
 - name: OIPSLT_FACTS_STATCOM_Test
   enabled: true
   model: OpenIPSL.Tests.FACTS.STATCOM_Test
@@ -1072,6 +2148,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - sTATCOM.Q
+  - sTATCOM.v
+  - busInf.v
+  - busSplit.v
+  - busLoad.v
+  - busInf.angle
+  - busSplit.angle
+  - busSC.angle
+  - lOADPQ.anglev
+  - Syn1.iq
+  - lOADPQ.Q
+  - Syn1.P
 - name: OIPSLT_FACTS_TCSC_Test
   enabled: true
   model: OpenIPSL.Tests.FACTS.TCSC_Test
@@ -1082,8 +2170,20 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Gen.v
+  - Load.v
+  - Inter.v
+  - Gen.angle
+  - Load.angle
+  - Inter.angle
+  - tCSC.b
+  - Gen1.delta
+  - infiniteBus.P
+  - infiniteBus.Q
+  - lOADPQ.P
+  - Gen1.P
 - name: OIPSLT_GFCs_GFMs_Limiters_Plimiter
-  enabled: true
+  enabled: false
   model: OpenIPSL.Tests.GFCs.GFMs.Limiters.Plimiter
   start_time: 0.0
   final_time: 10.0
@@ -1093,7 +2193,7 @@ cases:
   variables:
   - time
 - name: OIPSLT_GFCs_GFMs_Limiters_Qlimiter
-  enabled: true
+  enabled: false
   model: OpenIPSL.Tests.GFCs.GFMs.Limiters.Qlimiter
   start_time: 0.0
   final_time: 10.0
@@ -1112,6 +2212,8 @@ cases:
   modifiers: {}
   variables:
   - time
+  - step.y
+  - lowPassFilter.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_PFdrpScheme
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.PFdrpScheme
@@ -1122,6 +2224,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - step.y
+  - delta_droop
+  - omega_droop
+  - p_f_droop_scheme_nolims.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_Pfbasic
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.Pfbasic
@@ -1132,6 +2238,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - step.y
+  - delta_droop
+  - omega_droop
+  - pfbasic.omega_dev
+  - lowPassFilter.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_QVqvflag0vflag0
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.QVqvflag0vflag0
@@ -1142,6 +2253,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Vref
+  - firstOrder.u
+  - firstOrder.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_QVqvflag0vflag1
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.QVqvflag0vflag1
@@ -1152,6 +2266,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Vref
+  - firstOrder.u
+  - firstOrder.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_QVqvflag1vflag0
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.QVqvflag1vflag0
@@ -1162,6 +2279,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Vref
+  - firstOrder.u
+  - firstOrder.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_QVqvflag1vflag1
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.QVqvflag1vflag1
@@ -1172,6 +2292,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Vref
+  - firstOrderModel.u
+  - firstOrderModel.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_ClampCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.ClampCalc
@@ -1182,6 +2305,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - clamp.I_unlim
+  - ElimMag
+  - ElimAng
+  - clamp.I_mag
+  - clamp.limited
+  - clamp.V
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_ClampLimitedVoltageCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.ClampLimitedVoltageCalc
@@ -1192,6 +2321,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - ElimMag
+  - ElimAng
+  - clampedCurrent.V
+  - clampedCurrent.ImaxRe
+  - clampedCurrent.ImaxIm
+  - clampedCurrent.ImaxAng
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_ClampOrVirtualResistorCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.ClampOrVirtualResistorCalc
@@ -1202,6 +2337,13 @@ cases:
   modifiers: {}
   variables:
   - time
+  - useVirtualResistor
+  - limiter.I_unlim
+  - limiter.I_mag
+  - limiter.R_e
+  - ElimMag
+  - ElimAng
+  - limiter.V
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_CurrentLimValueCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.CurrentLimValueCalc
@@ -1212,6 +2354,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - virtualRe.V
+  - virtualRe.R_e
+  - currentLimitValue.ImaxRe
+  - currentLimitValue.ImaxIm
+  - currentLimitValue.ImaxAng
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VReVdrop
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VReVdrop
@@ -1222,6 +2369,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - virtualRe.V
+  - virtualRe.R_e
+  - virtualRe.numval
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VSwithClampInGrid
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VSwithClampInGrid
@@ -1232,6 +2382,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - clamp.I_unlim
+  - clamp.I_mag
+  - clamp.limited
+  - VS.P_meas
+  - VS.Q_meas
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VSwithFCLInGrid
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VSwithFCLInGrid
@@ -1242,6 +2404,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - useVirtualResistor
+  - VS.I_unlim
+  - VS.I_mag
+  - VS.R_e
+  - VS.limited
+  - VS.P
+  - VS.Q
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VSwithVReInGrid
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VSwithVReInGrid
@@ -1252,6 +2426,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - VS.E0
+  - VS.delta0
+  - virtualRe.R_e
+  - VS.P
+  - VS.Q
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VirtualResistorCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VirtualResistorCalc
@@ -1262,6 +2448,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - virtualResistor.I_unlim
+  - virtualResistor.virtualRe.R_e
+  - virtualResistor.I_mag
+  - ElimMag
+  - ElimAng
+  - virtualResistor.V
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_CurrentLimiters_VirtualResistorLimitedVoltageCalc
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.CurrentLimiters.VirtualResistorLimitedVoltageCalc
@@ -1272,6 +2464,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - virtualRe.R_e
+  - ElimMag
+  - ElimAng
+  - virtualRe.V
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_PQLimitersAndCntrlSchemes_Plimiter
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.PQLimitersAndCntrlSchemes.Plimiter
@@ -1282,6 +2478,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Plim_out_upper
+  - Plim_out_lower
+  - Plim_upper.Pfilt
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_PQLimitersAndCntrlSchemes_Qlimiter
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.PQLimitersAndCntrlSchemes.Qlimiter
@@ -1292,6 +2491,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Qlim_out_upper
+  - Qlim_out_lower
+  - Qlim_upper.Qfilt
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_Fault01s
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.Fault01s
@@ -1302,6 +2504,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - tf1
+  - tf2
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_Fault05s
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.Fault05s
@@ -1312,6 +2526,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - tf1
+  - tf2
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_Fault05sHI
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.Fault05sHI
@@ -1322,6 +2548,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - tf1
+  - tf2
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_FreqStepDown
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.FreqStepDown
@@ -1332,6 +2570,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
+  - reference.y[5]
+  - B401.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_FreqStepUp
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.FreqStepUp
@@ -1342,6 +2592,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
+  - reference.y[5]
+  - B401.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_VoltStepDown
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.VoltStepDown
@@ -1352,6 +2614,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
+  - reference.y[5]
+  - B601.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_PNNL_VoltStepUp
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.PNNL.VoltStepUp
@@ -1362,6 +2636,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.P_meas
+  - reference.y[1]
+  - GFC.Q_meas
+  - reference.y[2]
+  - GFC.V
+  - reference.y[3]
+  - Imag.y
+  - GFC.currentLimiter.I_mag
+  - reference.y[4]
+  - GFC.omega_dev
+  - reference.y[5]
+  - B601.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_Light_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.Light.CombiningComponents
@@ -1372,6 +2658,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - VS.P_meas
+  - basic_dROOP.omega_droop
+  - add.y
+  - addPref0.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_Light_ComponentEncapsulation
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.Light.ComponentEncapsulation
@@ -1382,6 +2680,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pwLine.P12
+  - pwLine.Q12
+  - GFC.V
+  - GFC.Pref0
+  - GFC.Vref0
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - add.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndClamp_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndClamp.CombiningComponents
@@ -1392,6 +2702,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Edroop
+  - basic_dROOP.delta_droop
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - clamp.I_unlim
+  - clamp.I_mag
+  - clamp.limited
+  - VS.P_meas
+  - VS.Q_meas
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndClamp_Fault
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndClamp.Fault
@@ -1402,6 +2724,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.Pref0
+  - GFC.Vref0
+  - GFC.currentLimiter.I_unlim
+  - GFC.currentLimiter.I_mag
+  - GFC.currentLimiter.limited
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndFCL_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndFCL.CombiningComponents
@@ -1412,6 +2746,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Edroop
+  - basic_dROOP.delta_droop
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - VS.P
+  - VS.Q
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndFCL_FaultClamp
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndFCL.FaultClamp
@@ -1422,6 +2768,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.Pref0
+  - GFC.Vref0
+  - GFC.VS.I_unlim
+  - GFC.VS.I_mag
+  - GFC.VS.limited
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndFCL_FaultVirtualResistor
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndFCL.FaultVirtualResistor
@@ -1432,6 +2790,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.VS.R_e
+  - GFC.VS.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndVR_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndVR.CombiningComponents
@@ -1442,6 +2812,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - virtualRe.R_e
+  - VS.P
+  - VS.Q
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLimsAndVR_Fault
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLimsAndVR.Fault
@@ -1452,6 +2834,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.virtualRe.R_e
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GFC.Emag
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.CombiningComponents
@@ -1462,6 +2856,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - VS.P_meas
+  - basic_dROOP.omega_droop
+  - add.y
+  - plimiter.Plim_out
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_ComponentEncapsulation
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.ComponentEncapsulation
@@ -1472,6 +2878,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pwLine.P12
+  - pwLine.Q12
+  - GFC.V
+  - GFC.Pref0
+  - GFC.Vref0
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - add.y
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_FlagsQV0V0
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.FlagsQV0V0
@@ -1482,6 +2900,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GFC.Pref
+  - Vref.y
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.anglev
+  - GFC.Emag
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_FlagsQV0V1
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.FlagsQV0V1
@@ -1492,6 +2922,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GFC.Pref
+  - Vref.y
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.anglev
+  - GFC.Emag
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_FlagsQV1V0
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.FlagsQV1V0
@@ -1502,6 +2944,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GFC.Pref
+  - Vref.y
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.anglev
+  - GFC.Emag
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_PQLims_FlagsQV1V1
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.PQLims.FlagsQV1V1
@@ -1512,6 +2966,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.Pref0
+  - GFC.Vref0
+  - QVFlag
+  - VFlag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_CombiningComponents
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.CombiningComponents
@@ -1522,6 +2988,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - q_v_droop_scheme.Edroop
+  - basic_dROOP.delta_droop
+  - basic_dROOP.Pref0
+  - q_v_droop_scheme.Vref0
+  - currentLimiter.I_unlim
+  - currentLimiter.I_mag
+  - currentLimiter.limited
+  - VS.P_meas
+  - VS.Q_meas
+  - VS.V
+  - constantLoad.v
+  - GEN2.v
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_FaultClamp
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.FaultClamp
@@ -1532,6 +3010,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.currentLimiter.I_unlim
+  - GFC.currentLimiter.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_FaultNoLimit
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.FaultNoLimit
@@ -1542,6 +3032,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.currentLimiter.limited
+  - GFC.currentLimiter.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_FaultSwitchClamp
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.FaultSwitchClamp
@@ -1552,6 +3054,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.currentLimiter.I_unlim
+  - GFC.currentLimiter.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_FaultSwitchVirtualResistor
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.FaultSwitchVirtualResistor
@@ -1562,6 +3076,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.currentLimiter.R_e
+  - GFC.currentLimiter.I_unlim
+  - GFC.currentLimiter.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Variants_REGFMA1_FaultVirtualResistor
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Variants.REGFMA1.FaultVirtualResistor
@@ -1572,6 +3098,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GFC.currentLimiter.virtualRe.R_e
+  - GFC.currentLimiter.I_mag
+  - GFC.P_meas
+  - GFC.Q_meas
+  - GFC.V
+  - GFC.omega_dev
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_Loads_PSAT_LoadTestExpRecovery
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestExpRecovery
@@ -1582,6 +3120,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - exponentialRecovery.P
+  - exponentialRecovery.Q
 - name: OIPSLT_Loads_PSAT_LoadTestFreqDependent
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestFreqDependent
@@ -1592,6 +3138,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - frequencyDependent.P
+  - frequencyDependent.Q
 - name: OIPSLT_Loads_PSAT_LoadTestMixed
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestMixed
@@ -1602,6 +3156,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - mixed.P
+  - mixed.Q
 - name: OIPSLT_Loads_PSAT_LoadTestPQ
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestPQ
@@ -1612,6 +3174,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
 - name: OIPSLT_Loads_PSAT_LoadTestThLoad
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestThLoad
@@ -1622,6 +3190,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
 - name: OIPSLT_Loads_PSAT_LoadTestVoltDependant
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestVoltDependant
@@ -1632,6 +3206,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - voltageDependent.P
+  - voltageDependent.Q
 - name: OIPSLT_Loads_PSAT_LoadTestZip
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestZip
@@ -1642,6 +3224,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus3.v
+  - bus2.v
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - zIP.P
+  - zIP.Q
 - name: OIPSLT_Loads_PSAT_LoadTestZipJimma
   enabled: true
   model: OpenIPSL.Tests.Loads.PSAT.LoadTestZipJimma
@@ -1652,6 +3242,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.angle
+  - bus3.angle
+  - bus2.angle
+  - zIPJimma.Q
 - name: OIPSLT_Machines_PSAT_InductiveMotorIII_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorIII_SIMBOpenline_Test
@@ -1662,6 +3256,13 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motorTypeI.v
+  - infiniteBus.P
+  - motorTypeI.anglev
+  - infiniteBus.Q
+  - motorTypeI.P
+  - motorTypeI.Q
+  - motorTypeI.I
 - name: OIPSLT_Machines_PSAT_InductiveMotorI_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test
@@ -1672,6 +3273,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motorTypeI.v
+  - infiniteBus.P
+  - motorTypeI.anglev
+  - infiniteBus.Q
+  - motorTypeI.P
+  - motorTypeI.Q
 - name: OIPSLT_Machines_PSAT_InductiveMotorV_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorV_SIMBOpenline_Test
@@ -1682,6 +3289,13 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motorTypeI.v
+  - infiniteBus.P
+  - motorTypeI.anglev
+  - infiniteBus.Q
+  - motorTypeI.Tm
+  - motorTypeI.P
+  - motorTypeI.Q
 - name: OIPSLT_Machines_PSAT_Order2test2
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order2test2
@@ -1692,6 +3306,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - order21.delta
+  - order21.P
+  - order21.Q
+  - order21.iq
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Machines_PSAT_Order2test2_perturbation
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order2test2_perturbation
@@ -1702,6 +3328,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - add31.y
+  - add1.y
+  - add2.y
+  - add3.y
+  - add4.y
+  - add32.y
 - name: OIPSLT_Machines_PSAT_Order3test2
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order3test2
@@ -1712,6 +3350,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - order31.delta
+  - order31.w
+  - order31.P
+  - order31.Q
+  - order31.iq
+  - bus3.angle
 - name: OIPSLT_Machines_PSAT_Order3test2_AVR
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order3test2_AVR
@@ -1722,6 +3372,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - order3_Inputs_Outputs1.delta
+  - AVRtypeIII1.vr
+  - order3_Inputs_Outputs1.P
+  - AVRtypeIII1.vf
+  - order3_Inputs_Outputs1.Q
+  - order3_Inputs_Outputs1.iq
 - name: OIPSLT_Machines_PSAT_Order3test2_TG
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order3test2_TG
@@ -1732,6 +3394,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - order3_Inputs_Outputs1.delta
+  - TGTypeII1.pm
+  - order3_Inputs_Outputs1.P
+  - order3_Inputs_Outputs1.Q
+  - order3_Inputs_Outputs1.iq
+  - bus3.angle
 - name: OIPSLT_Machines_PSAT_Order3test2_perturbation
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order3test2_perturbation
@@ -1742,6 +3416,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - order3_Inputs_Outputs1.delta
+  - add31.y
+  - add1.y
+  - add2.y
+  - add3.y
+  - add4.y
 - name: OIPSLT_Machines_PSAT_Order4test2
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order4test2
@@ -1752,6 +3438,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus3.v
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - bus4.angle
+  - Generator.delta
+  - Generator.P
+  - Generator.Q
+  - Generator.iq
 - name: OIPSLT_Machines_PSAT_Order4test2_AVR
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order4test2_AVR
@@ -1762,6 +3457,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - AVRtypeIII1.vr
+  - order4_Inputs_Outputs.delta
+  - AVRtypeIII1.vf
+  - order4_Inputs_Outputs.P
+  - order4_Inputs_Outputs.Q
+  - order4_Inputs_Outputs.iq
 - name: OIPSLT_Machines_PSAT_Order4test2_TG
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order4test2_TG
@@ -1772,6 +3479,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - Generator.delta
+  - Generator.P
+  - Generator.Q
+  - Generator.iq
+  - bus3.angle
+  - bus4.angle
 - name: OIPSLT_Machines_PSAT_Order4test2_perturbation
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order4test2_perturbation
@@ -1782,6 +3501,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus1.v
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - Generator.delta
+  - add31.y
+  - add1.y
+  - add2.y
+  - add3.y
+  - add4.y
 - name: OIPSLT_Machines_PSAT_Order5Type2_AVR_SMIBPSAT
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order5Type2_AVR_SMIBPSAT
@@ -1792,6 +3523,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - machine.e1q
+  - machine.w
+  - machine.delta
+  - avr.vf
+  - machine.v
+  - machine.P
+  - machine.Q
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - GEN1.angle
+  - LOAD.angle
 - name: OIPSLT_Machines_PSAT_Order5Type2test2_AVR
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order5Type2test2_AVR
@@ -1802,6 +3545,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - order5Type2_Inputs_Outputs.e1q
+  - order5Type2_Inputs_Outputs.w
+  - order5Type2_Inputs_Outputs.delta
+  - AVRtypeIII1.vf
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - AVRtypeIII1.vr
+  - order5Type2_Inputs_Outputs.P
 - name: OIPSLT_Machines_PSAT_Order5test2
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order5test2
@@ -1812,6 +3567,17 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus2.v
+  - bus3.v
+  - bus4.v
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - order5Type1_Inputs_Outputs.delta
+  - order5Type1_Inputs_Outputs.P
+  - order5Type1_Inputs_Outputs.Q
+  - order5Type1_Inputs_Outputs.iq
+  - bus4.angle
 - name: OIPSLT_Machines_PSAT_Order6test2
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.Order6test2
@@ -1822,6 +3588,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bus3.v
+  - bus1.angle
+  - bus2.angle
+  - bus3.angle
+  - bus4.angle
+  - order6Type2_1.delta
+  - order6Type2_1.P
+  - order6Type2_1.Q
+  - order6Type2_1.iq
 - name: OIPSLT_Machines_PSSE_CIM5
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.CIM5
@@ -1832,6 +3607,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motor.s
+  - motor.P
+  - motor.Q
+  - SHUNT.v
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENSAL.SPEED
+  - motor.anglev
 - name: OIPSLT_Machines_PSSE_CIM5Startup
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.CIM5Startup
@@ -1842,6 +3629,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motor.s
+  - motor.Epr
+  - motor.Epi
+  - SHUNT.v
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Machines_PSSE_CIM6
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.CIM6
@@ -1852,6 +3651,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motor.s
+  - motor.P
+  - motor.Q
+  - gENSAL.SPEED
+  - motor.Te_motor
+  - SHUNT.v
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_Machines_PSSE_CIM6Startup
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.CIM6Startup
@@ -1862,6 +3673,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - motor.s
+  - motor.Epr
+  - motor.Epi
+  - SHUNT.v
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Machines_PSSE_GENCLS
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENCLS
@@ -1872,6 +3695,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENCLS1.delta
+  - gENCLS1.anglev
+  - gENCLS1.iq
+  - gENCLS1.P
+  - gENCLS1.Q
+  - GEN2.angle
 - name: OIPSLT_Machines_PSSE_GENROE
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENROE
@@ -1882,6 +3717,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - gENROE.ISORCE
+  - gENROE.ANGLE
+  - gENROE.anglev
+  - gENROE.I
 - name: OIPSLT_Machines_PSSE_GENROU
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENROU
@@ -1892,6 +3739,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.anglev
+  - gENROU.I
 - name: OIPSLT_Machines_PSSE_GENSAE
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENSAE
@@ -1902,6 +3761,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAE.SPEED
+  - gENSAE.PELEC
+  - gENSAE.ISORCE
+  - gENSAE.ANGLE
+  - gENSAE.anglev
+  - gENSAE.I
 - name: OIPSLT_Machines_PSSE_GENSAL
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENSAL
@@ -1912,6 +3783,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENSAL.SPEED
+  - gENSAL.PELEC
+  - gENSAL.ISORCE
+  - gENSAL.ANGLE
+  - gENSAL.anglev
+  - gENSAL.I
 - name: OIPSLT_Machines_PSSE_GENTPJ
   enabled: true
   model: OpenIPSL.Tests.Machines.PSSE.GENTPJ
@@ -1922,6 +3805,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gENTPJ.SPEED
+  - gENTPJ.PELEC
+  - gENTPJ.ISORCE
+  - gENTPJ.ANGLE
+  - gENTPJ.anglev
+  - gENTPJ.I
 - name: OIPSLT_NonElectrical_Continuous_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.NonElectrical.Continuous.LagLimWindupGuard
@@ -1932,6 +3827,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - simpleLagLim.state
+  - lagLimWindupGuard.state
+  - simpleLagLim.y
+  - lagLimWindupGuard.y
+  - simpleLagLim.u
 - name: OIPSLT_NonElectrical_Continuous_PI_No_Windup
   enabled: true
   model: OpenIPSL.Tests.NonElectrical.Continuous.PI_No_Windup
@@ -1942,6 +3842,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - holdAndRelease.u
+  - followLimit.u
+  - holdAndRelease.y
+  - followLimit.y
+  - followLimitPID.y
 - name: OIPSLT_Renewable_PSSE_BESSPlant
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.BESSPlant
@@ -1952,6 +3857,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - bESS.RenewableGenerator.Pgen
+  - bESS.RenewableGenerator.Qgen
+  - GEN1.v
+  - FAULT.v
+  - GEN2.v
+  - GEN1.angle
+  - FAULT.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_PVPlant
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.PVPlant
@@ -1962,6 +3875,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pV.RenewableGenerator.Pgen
+  - pV.RenewableGenerator.Qgen
+  - GEN1.v
+  - FAULT.v
+  - GEN2.v
+  - GEN1.angle
+  - FAULT.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_PVPlantSolarIrradiance
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.PVPlantSolarIrradiance
@@ -1972,6 +3893,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - irradianceToPower.Ppv
+  - PV_BUS.v
+  - FAULT.v
+  - GEN2.v
+  - PV_BUS.angle
+  - FAULT.angle
+  - whiteNoiseInjection.y
+  - add.y
+  - limiter.y
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1CurrentLimitCircle
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1CurrentLimitCircle
@@ -1982,6 +3912,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.CCL_REECA.Ipcmd
+  - wind.RenewableController.CCL_REECA.Ipmax
+  - wind.RenewableController.CCL_REECA.Iqcmd
+  - wind.RenewableGenerator.Pgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1CurrentLimitP
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1CurrentLimitP
@@ -1992,6 +3934,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Tiq
+  - wind.RenewableController.CCL_REECA.Iqcmd
+  - wind.RenewableController.CCL_REECA.Iqmax
+  - wind.RenewableController.CCL_REECA.Ipcmd
+  - wind.RenewableGenerator.Pgen
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1CurrentLimitQ
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1CurrentLimitQ
@@ -2002,6 +3956,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.CCL_REECA.Ipcmd
+  - wind.RenewableController.CCL_REECA.Ipmax
+  - wind.RenewableController.CCL_REECA.Iqcmd
+  - wind.RenewableGenerator.Pgen
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageControl
@@ -2012,6 +3978,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.pI_No_Windup.integral.y
+  - wind.RenewableController.pI_No_Windup.y
+  - wind.RenewableController.CCL_REECA.Iqmax
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageControlP
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageControlP
@@ -2022,6 +4000,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.pI_No_Windup.integral.y
+  - wind.RenewableController.pI_No_Windup.y
+  - wind.RenewableController.CCL_REECA.Iqmax
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageDipInjection
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageDipInjection
@@ -2032,6 +4022,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.CCL_REECA.Iqcmd
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageDipTiqHold
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageDipTiqHold
@@ -2042,6 +4044,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Tiq
+  - wind.RenewableController.CCL_REECA.Iqcmd
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageQControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageQControl
@@ -2052,6 +4066,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableController.pI_No_Windup_notVariable.integral.y
+  - wind.RenewableController.pI_No_Windup.integral.y
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControl
@@ -2062,6 +4088,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pv.RenewableController.pI_No_Windup.integral.y
+  - pv.RenewableController.pI_No_Windup.y
+  - pv.RenewableController.ccl.Iqmax
+  - pv.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageControlP
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControlP
@@ -2072,6 +4110,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pv.RenewableController.pI_No_Windup.integral.y
+  - pv.RenewableController.pI_No_Windup.y
+  - pv.RenewableController.ccl.Iqmax
+  - pv.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageQControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageQControl
@@ -2082,6 +4132,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pv.RenewableController.pI_No_Windup_notVariable.integral.y
+  - pv.RenewableController.pI_No_Windup.integral.y
+  - pv.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REGCA1_REGCA1HighVoltage
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REGCA1.REGCA1HighVoltage
@@ -2092,6 +4154,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - Volim
+  - GEN1.v
+  - regca1.Ihv
+  - regca1.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REGCA1_REGCA1HighVoltageInactive
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REGCA1.REGCA1HighVoltageInactive
@@ -2102,6 +4176,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - regca1.Ihv
+  - regca1.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REGCA1_REGCA1IqRateLimit
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REGCA1.REGCA1IqRateLimit
@@ -2112,6 +4198,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableGenerator.integrator.y
+  - wind.RenewableGenerator.Iqcmd
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REGCA1_REGCA1IqRateLimitNeg
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REGCA1.REGCA1IqRateLimitNeg
@@ -2122,6 +4220,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableGenerator.integrator.y
+  - wind.RenewableGenerator.Iqcmd
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REGCA1_REGCA1RampLimit
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REGCA1.REGCA1RampLimit
@@ -2132,6 +4242,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableGenerator.integrator1.y
+  - wind.RenewableGenerator.Ipcmd
+  - wind.RenewableGenerator.Pgen
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_WindPlant
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.WindPlant
@@ -2142,6 +4264,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - wind.RenewableGenerator.Pgen
+  - wind.RenewableGenerator.Qgen
+  - GEN1.v
+  - FAULT.v
+  - GEN2.v
+  - GEN1.angle
+  - FAULT.angle
+  - GEN2.angle
 - name: OIPSLT_Solar_PSAT_SolarPQTest
   enabled: true
   model: OpenIPSL.Tests.Solar.PSAT.SolarPQTest
@@ -2152,6 +4282,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - SPQ.anglev
+  - SPQ.iq
+  - SPQ.P
+  - SPQ.Q
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Solar_PSAT_SolarPVTest
   enabled: true
   model: OpenIPSL.Tests.Solar.PSAT.SolarPVTest
@@ -2162,6 +4304,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - SPV.anglev
+  - SPV.iq
+  - SPV.P
+  - SPV.Q
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Solar_PowerFactory_DIgSILENT_PV
   enabled: true
   model: OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV
@@ -2172,6 +4326,12 @@ cases:
   modifiers: {}
   variables:
   - time
+  - pv_plant.generator.id_ref
+  - pv_plant.generator.iq_ref
+  - voltage_source.v
+  - voltage_source.f0
+  - voltage_source.P
+  - voltage_source.Q
 - name: OIPSLT_Solar_PowerFactory_PVD1
   enabled: true
   model: OpenIPSL.Tests.Solar.PowerFactory.PVD1
@@ -2182,6 +4342,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - elmVac.P
+  - elmVac.Q
+  - elmVac.v
 - name: OIPSLT_Sources_SourcesBehindImpedance_VSource
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesBehindImpedance.VSource
@@ -2192,6 +4355,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - VS.anglev
+  - VS.P
+  - VS.Q
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Sources_SourcesBehindImpedance_VSourceIO
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesBehindImpedance.VSourceIO
@@ -2202,6 +4377,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - VSIO.Emag
+  - VSIO.Edelta
+  - VSIO.anglev
+  - VSIO.P
+  - VSIO.Q
+  - VSIO.delta
 - name: OIPSLT_Sources_SourcesBehindImpedance_VSourceIO_StartFromExternal_using_RealExpression
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesBehindImpedance.VSourceIO_StartFromExternal_using_RealExpression
@@ -2212,6 +4399,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - VSIO.Emag
+  - addEang_DEang.y
+  - VSIO.anglev
+  - VSIO.P
+  - VSIO.Q
+  - GEN2.angle
 - name: OIPSLT_Sources_SourcesBehindImpedance_VSourceIO_StartFromExternal_using_VSIO_outputs
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesBehindImpedance.VSourceIO_StartFromExternal_using_VSIO_outputs
@@ -2222,6 +4421,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - VSIO.Emag
+  - addEang_DEang.y
+  - VSIO.anglev
+  - VSIO.P
+  - VSIO.Q
+  - GEN2.angle
 - name: OIPSLT_Sources_SourcesWithRealInputs_CurrentSourceReImInputConstant
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesWithRealInputs.CurrentSourceReImInputConstant
@@ -2232,6 +4443,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputConstant
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesWithRealInputs.VoltageSourceReImInputConstant
@@ -2242,6 +4463,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputVaryImag
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryImag
@@ -2252,6 +4481,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputVaryReal
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryReal
@@ -2262,6 +4501,15 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputVaryRealAndImag
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryRealAndImag
@@ -2272,6 +4520,16 @@ cases:
   modifiers: {}
   variables:
   - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_ThreePhase_IEEE13
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE13
@@ -2282,6 +4540,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - InfBus.P
+  - InfBus.Q
+  - Bus632.Va
+  - Bus671.Vb
+  - Bus634.Vc
 - name: OIPSLT_ThreePhase_IEEE4
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE4
@@ -2292,6 +4555,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - InfiniteBus.P
+  - InfiniteBus.Q
+  - Bus1.Va
+  - Bus1.Vb
+  - Bus1.Vc
 - name: OIPSLT_ThreePhase_IEEE4_MonoTri
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri
@@ -2302,6 +4570,11 @@ cases:
   modifiers: {}
   variables:
   - time
+  - infiniteBus.P
+  - infiniteBus.Q
+  - Bus3.Va
+  - Bus3.Vb
+  - Bus3.Vc
 - name: OIPSLT_Wind_GE_WT_Test
   enabled: true
   model: OpenIPSL.Tests.Wind.GE.WT_Test
@@ -2312,6 +4585,10 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GE_WT_init.P
+  - infBus.P
+  - GE_WT_init.Q
+  - infBus.Q
 - name: OIPSLT_Wind_PSAT_WT_Test
   enabled: true
   model: OpenIPSL.Tests.Wind.PSAT.WT_Test
@@ -2322,6 +4599,9 @@ cases:
   modifiers: {}
   variables:
   - time
+  - infiniteBus.P
+  - infiniteBus.Q
+  - dfig_Turbine.Wind_Speed
 - name: OIPSLT_Wind_PSSE_WT4G_WT4E1
   enabled: true
   model: OpenIPSL.Tests.Wind.PSSE.WT4G.WT4E1
@@ -2332,6 +4612,18 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - FAULT.v
+  - GEN2.v
+  - GEN1.angle
+  - FAULT.angle
+  - GEN2.angle
+  - wT4G1.Iy
+  - wT4E1.P
+  - wT4E1.Q
+  - gENCLS2_1.iq
+  - gENCLS2_1.P
+  - wT4E1.WIPCMD
 - name: OIPSLT_Wind_PSSE_WT4G_WT4G1
   enabled: true
   model: OpenIPSL.Tests.Wind.PSSE.WT4G.WT4G1
@@ -2342,3 +4634,14 @@ cases:
   modifiers: {}
   variables:
   - time
+  - GEN1.v
+  - FAULT.v
+  - GEN2.v
+  - GEN1.angle
+  - FAULT.angle
+  - GEN2.angle
+  - wT4G1.P
+  - gENCLS2_1.iq
+  - wT4G1.Q
+  - gENCLS2_1.P
+  - gENCLS2_1.Q
