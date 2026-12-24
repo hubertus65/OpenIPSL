@@ -62,9 +62,9 @@ def compare(t_ref, y_ref, t, y) -> dict:
 def _settled(result: dict) -> dict:
     """First and last row of every instant, and only the last at the start: the rows between are the event iteration."""
     t = result["time"]
-    first = np.concatenate([[True], np.diff(t) > 0])
-    last = np.concatenate([np.diff(t) > 0, [True]])
-    keep = (first | last) & ((t > t[0]) | last)
+    apart = np.diff(t) > 1e-8 * (t[-1] - t[0])
+    first, last = np.concatenate([[True], apart]), np.concatenate([apart, [True]])
+    keep = (first | last) & ((np.cumsum(first) > 1) | last)
     return {k: v[keep] if len(v) == len(t) else v for k, v in result.items()}
 
 

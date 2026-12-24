@@ -87,7 +87,7 @@ class Outcome(unittest.TestCase):
         self.assertEqual(self.outcome(dead, dead), "agrees")
 
     def test_only_the_ends_of_an_event_count(self):
-        t = np.insert(T, 251, [T[250]] * 3)                     # OpenModelica stores its event iteration
+        t = np.insert(T, 251, T[250] + 1e-10 * np.arange(1, 4))  # OpenModelica stores its event iteration
         y = np.insert(np.cos(T), 251, [np.cos(T[250]), 7.0, np.cos(T[250])])
         self.assertEqual(self.outcome({"time": t, "B.v": np.insert(1 + 0.1 * np.sin(T), 251, [1 + 0.1 * np.sin(5)] * 3), "g.P": y}),
                          "agrees")
