@@ -277,9 +277,9 @@ equation
 <p>This example is composed by the base IEEE (WSCC) 9-bus 3-machine system but with a STATCOM connected to bus 8. The system undergoes a three-phase-to-ground fault at 3s, lasting for 100ms. Simulate the system for 20 seconds.</p>
 <p>Variables of interest are </p>
 <ul>
-<li><code>Bus7.v</code></li>
-<li><code>Bus8.v</code></li>
-<li><code>Bus9.v</code></li>
+<li><code>B7.v</code></li>
+<li><code>B8.v</code></li>
+<li><code>B9.v</code></li>
 </ul>
 <p>Compare the results with the ones obtained when simulating <strong>IEEE_9_Buses</strong>.</p>
 </html>"),

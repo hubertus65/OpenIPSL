@@ -59,7 +59,7 @@ equation
 <li><code>G1.order6.w</code></li>
 </ul>
 <p>Note that this system is now stable due to the presence of the Stabilizer.
-Compare also with the results obtained from the simulating the systems in <strong>Example_1</strong> and <strong>Example_1Mode</strong>.</p>
+Compare also with the results obtained from the simulating the systems in <strong>Example_1</strong> and <strong>Example_1Mod</strong>.</p>
 </html>"), experiment(StopTime=10, Tolerance=1e-06),__Dymola_experimentFlags(
         Advanced(Define(DAEsolver=true))),
 __OpenModelica_commandLineOptions = "--daeMode");

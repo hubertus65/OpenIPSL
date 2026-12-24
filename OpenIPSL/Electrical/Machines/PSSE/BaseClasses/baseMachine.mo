@@ -155,7 +155,7 @@ equation
           textString="EFD0"),Text(
           extent={{56,-86},{92,-96}},
           textColor={0,0,255},
-          textString="XADIFD0"),Text(
+          textString="XADIFD"),Text(
           extent={{-90,70},{-50,50}},
           textColor={0,0,255},
           textString="PMECH"), Text(

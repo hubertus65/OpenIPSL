@@ -78,7 +78,7 @@ equation
 <li><code>G1.order6.w</code></li>
 </ul>
 <p>Compare these results with the ones obtained in the <strong>Network2</strong> and <strong>Network3</strong>.
-Compare also with the results obtained from the simulating the systems in <strong>Example_1Mode</strong> and <strong>Example_2</strong>.</p>
+Compare also with the results obtained from the simulating the systems in <strong>Example_1Mod</strong> and <strong>Example_2</strong>.</p>
 </html>"),__Dymola_experimentFlags(
         Advanced(Define(DAEsolver=true))),
 __OpenModelica_commandLineOptions = "--daeMode");

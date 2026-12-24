@@ -30,5 +30,13 @@ experiment(
       StopTime=15,
       Interval=0.001,
       Tolerance=1e-06,
-      __Dymola_Algorithm="Dassl"));
+      __Dymola_Algorithm="Dassl"), Documentation(info="<html>
+<p>Simulate the system for 15 seconds. Variables of interest are:</p>
+<ul>
+<li><code>GEN1.v</code></li>
+<li><code>FAULT.v</code></li>
+<li><code>genUnit.machine.SPEED</code></li>
+<li><code>genUnit.machine.EFD</code></li>
+</ul>
+</html>"));
 end STG2;

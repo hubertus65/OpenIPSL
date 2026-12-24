@@ -3364,14 +3364,14 @@ equation
             textString="bus
 5402")}),
       Documentation(info="<html>
-<p>Simulation of the Nordic 44 test system, in its base case scenario, with a fault occurring at bus , triggering several events.
-Try simulating the system with an fixed time-step solver, without a DAE mode, and with a time-step of 10ms.</p>
+<p>Simulation of the Nordic 44 test system, in its base case scenario, with a fault occurring at bus 5603, triggering several events.
+Try simulating the system with a fixed time-step solver, without a DAE mode, and with a time-step of 10ms.</p>
 <p>Simulate the system for 5 seconds. Variables of interest are:</p>
 <ul>
 <li><code>genEventTest.eXST1_1.EFD</code></li>
 <li><code>genEventTest.gENSAL.SPEED</code></li>
 </ul>
-<p>Compare with the results obtained in <strong>Nordic44_Base_Case_Bus_StateEvents2</strong>. Note that this test system takes a lot of time to simulate.</p>
+<p>Compare with the results obtained in <strong>Nordic44_Base_Case_StateEvents2</strong>. Note that this test system takes a lot of time to simulate.</p>
 </html>"),
     experiment(
       StopTime=5,

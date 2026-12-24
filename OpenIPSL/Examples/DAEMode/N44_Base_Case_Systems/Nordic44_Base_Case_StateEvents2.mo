@@ -3367,13 +3367,13 @@ equation
         __Dymola_experimentFlags(
         Advanced(Define(DAEsolver=true))),
       Documentation(info="<html>
-<p>Simulation of the Nordic 44 test system, in its base case scenario, with a fault occurring at bus , triggering several events. Try simulating the system in DAE mode when in Dymola.</p>
+<p>Simulation of the Nordic 44 test system, in its base case scenario, with a fault occurring at bus 5603, triggering several events. Try simulating the system in DAE mode when in Dymola.</p>
 <p>Simulate the system for 5 seconds. Variables of interest are:</p>
 <ul>
 <li><code>genEventTest.eXST1_1.EFD</code></li>
 <li><code>genEventTest.gENSAL.SPEED</code></li>
 </ul>
-<p>Simulate Compare with the results obtained in <strong>Nordic44_Base_Case_Bus_StateEvents</strong>. Note that it takes significantly less time to simulate this system.</p>
+<p>Compare with the results obtained in <strong>Nordic44_Base_Case_StateEvents</strong>. Note that it takes significantly less time to simulate this system.</p>
 </html>"),
 __OpenModelica_commandLineOptions = "--daeMode");
 end Nordic44_Base_Case_StateEvents2;

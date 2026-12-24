@@ -1,5 +1,5 @@
 within OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Generators;
-model GenEventTest "Configuration of synchronous generator with regulators: GENSAL, HYGOV, SCRX, STAB2A;
+model GenEventTest "Configuration of synchronous generator with regulators: GENSAL, HYGOV, EXST1, STAB2A;
   Nordic 44 model: Buses 3115, 5300, 6100, 6700, 7100"
   extends OpenIPSL.Electrical.Essentials.pfComponent;
   OpenIPSL.Electrical.Machines.PSSE.GENSAL gENSAL(
