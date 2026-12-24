@@ -160,7 +160,6 @@ parameter Real VFE0(fixed=false);
 parameter Real Ifd0(fixed=false);
 parameter Real VE0(fixed=false);
 parameter Real VT0(fixed=false);
-parameter Real Efd0(fixed=false);
 parameter Real y_start_int_PID(fixed=false);
 parameter Real y_start_int_PI(fixed=false);
 
