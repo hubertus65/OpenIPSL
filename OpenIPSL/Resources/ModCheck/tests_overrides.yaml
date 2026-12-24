@@ -27,9 +27,10 @@ OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
 # The model asks for it: with its default tearing omc stops at initialization.
 OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
   openmodelica_options: [--tearingMethod=minimalTearing]
-# With its default tearing OpenModelica starts these from another solution of the initial equations than Dymola and
+# With its default tearing OpenModelica starts this one and the two IEEE4 tests from another solution of the initial equations than Dymola and
 # Impact, without a message; with minimal tearing it finds theirs (FINDINGS.md, M30).
 OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
   openmodelica_options: [--tearingMethod=minimalTearing]
+# Dymola starts from the high-slip solution, not from the model's power flow, so its result is no reference (M48).
 OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test:
-  openmodelica_options: [--tearingMethod=minimalTearing]
+  skip_dymola: starts from another solution than the power flow in the model

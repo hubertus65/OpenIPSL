@@ -127,8 +127,8 @@ Ten tests: `Machines.PSSE.GENROU`, `Machines.PSAT.Order4test2`, `Controls.PSSE.E
 
 - [ ] **Step 1:** Run them in each tool. Expected: a result or a reason for each of the 30 runs.
 - [ ] **Step 2: Compiled library in Impact.** If `SCRX9` does not run, record Impact's message and set `skip_impact` for the 12 tests. No workaround in this round.
-- [ ] **Step 3: The 1e-5 s tests.** Run `GFL_Fault` with Dassl, which stops at every sample. Under 20 minutes: use Dassl for all ten in that tool. Over: skip them in that tool, and list a fixed-step option for ModCheck as a follow-up.
-- [ ] **Step 4: The Rkfix2 tests** (WSIEG1, MNLEX2 and its two variants, EXBAS). Run Dassl and the annotated method in Dymola. Use Dassl for the reference; a difference above 1 % is a finding.
+- [x] **Step 3: The 1e-5 s tests.** *Changed on 2026-12-24 at the owner's request:* ModCheck has a `fixed_step:` setting now, so all ten run with explicit Euler at the annotated step in the three tools.
+- [ ] **Step 4: The Rkfix2 tests** (WSIEG1, MNLEX2 and its two variants, EXBAS). Run Dassl and the annotated method in Dymola. Use Dassl for the reference; a difference above 1 % is a finding. *Result:* within 0.02 % at the annotated step, except the hidden state of `SimpleLagLim` (M39).
 - [ ] **Step 5: Commit** the overrides with their reasons.
 
 ### Task 4: Full runs

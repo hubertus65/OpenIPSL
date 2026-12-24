@@ -3287,8 +3287,6 @@ cases:
   - infiniteBus.Q
   - motorTypeI.P
   - motorTypeI.Q
-  compiler_options:
-  - --tearingMethod=minimalTearing
 - name: OIPSLT_Machines_PSAT_InductiveMotorV_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorV_SIMBOpenline_Test

@@ -118,7 +118,7 @@ class LibraryTests(unittest.TestCase):
         cases = case_list(build_cases(ROOT, overrides, "tests", chosen), "dymola", "tests")["cases"]
         self.assertEqual([c["model"] for c in cases if c["enabled"] and len(c["variables"]) < 2], [])
         self.assertEqual([c["model"] for c in cases if len(c["variables"]) > 13], [])
-        self.assertEqual(sum(not c["enabled"] for c in cases), 2)
+        self.assertEqual(sum(not c["enabled"] for c in cases), 3)      # Plimiter, Qlimiter, InductiveMotorI
 
     def listed(self, model, tool, overrides=None):
         model = "OpenIPSL.Tests." + model

@@ -81,9 +81,10 @@ Status is *open* unless stated. *Fixed on* a branch means a local branch with a 
 | M45 | `Tests/ThreePhase/IEEE13.mo` | Dymola stops at initialization with conflicting start values, Impact finds no solution, OpenModelica runs. Its result has nothing to be compared with |
 | M46 | `Tests/Wind/PSAT/WT_Test.mo` | The initialization fails in all three tools, in OpenModelica also with minimal tearing. Cause not yet known |
 | M47 | `Controls.PSSE.ES.ESURRY`, `Controls.PSSE.PSS.PSS2A`, `Wind.PSSE.WT4G.WT4E1` (tests) | OpenModelica: ESURRY fails at initialization (Impact: M17), PSS2A divides by zero in the initialization of a lead-lag with equal time constants, WT4E1 is not built (index reduction). Impact also has no result for WT4E1 |
+| M48 | `Tests/Machines/PSAT/InductiveMotorI_SIMBOpenline_Test.mo`, `Electrical/Machines/PSAT/MotorTypeI.mo` | Dymola starts from the high-slip solution of `der(s) = 0` (v 0.895, Q 2.73 pu). Impact and OpenModelica start from the power flow given in the model (v 1.0336, Q 0.286). **Dymola's result is wrong and is not kept as a reference.** `P_0=500000` and `Q_0=286000` are also 100 times smaller than the 0.5 and 0.286 pu the motor takes; correcting them does not change Dymola's solution (tested). Proposed: a start value or initial condition that selects the low-slip solution. `InductiveMotorIII` starts from its power flow. **`InductiveMotorV` starts from the high-slip side in all three tools** (v 0.824, Q 3.68 pu; the model states 1.0336 and, after the same factor of 100, 0.227): the tools agree and are probably all wrong |
 
 M28 to M30 were found on 2026-12-24 in the comparison with stored PSAT and PSS/E results, not with the examples.
-M31 to M47 were found on 2026-12-24 in `OpenIPSL.Tests`, run in three tools (`OVERVIEW_TESTS.md`). Nothing is fixed yet.
+M31 to M48 were found on 2026-12-24 in `OpenIPSL.Tests`, run in three tools (`OVERVIEW_TESTS.md`). Nothing is fixed yet.
 M15, M17 and M21 come from the debugging session of 2026-12-23; its logs are not stored here.
 
 ## Tools and harness
