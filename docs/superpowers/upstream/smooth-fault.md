@@ -1,6 +1,6 @@
 # Draft: fix: PwFaultSmooth: apply the fault as gradually as it is cleared
 
-Branch `fix/smooth-fault-application`, from `upstream/master` d8b341e6. Not submitted.
+Branch `fix/smooth-fault-application`, from `upstream/master` d8b341e6. Submitted 2026-12-24, PR 527.
 
 **Gist.** `PwFaultSmooth` now applies its fault gradually too, with the time constant `Tc` it already uses to clear it.
 
