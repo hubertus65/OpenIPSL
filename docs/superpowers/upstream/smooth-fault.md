@@ -23,11 +23,16 @@ Dymola gives PSAT's solution before and after this change.
 `der(k) = if time < t1 then 0 elseif time < t2 then (1 - k)/Tc else -k/Tc`; the `when` with `reinit` is gone. The
 fault admittance is within 1e-8 of its full value 2 ms after `t1` (`Tc = 0.1 ms`). The parameters are unchanged.
 
+**Checked against PSAT's source** (2.1.11, run in GNU Octave 11.1, the network of `PVBus_SMIBPSAT_SmoothFault`): PSAT switches the fault
+`1/(R + jX)` on in one step and starts from the point before the fault. Its result (GEN1 0.2578 rad, LOAD 0.5004 pu in the fault) is
+the one PSAT also reaches when this model's `k(t)` replaces its 0/1 switch, and the one Dymola, Impact and OpenModelica reach with this change. The
+other solution (2.843 rad, 0.075 pu) satisfies PSAT's equations as well, to 1e-14: the network has two solutions in the fault.
+
 **Behaviour change:** the fault reaches the fraction `1 - exp(-(t2 - t1)/Tc)` of its admittance, where it was 1 before. For a 0.15 s fault that is
 1 with the default `Tc`, 0.95 with `Tc = 0.05` and 0.63 with `Tc = 0.15`. The model warns when the fault is shorter than `10*Tc`.
 
 ## Checked
 
-- Dymola 2027x (Dassl) and Modelon Impact (CVode): the test above.
-- Not checked: OpenModelica and System Modeler; the cases `d_014_statcom` and `d_014_twt` named in the documentation.
+- Dymola 2027x (Dassl), Modelon Impact (CVode) and OpenModelica 1.27.1 (dassl, with and without `--tearingMethod=minimalTearing`): the test above.
+- Not checked: System Modeler; the cases `d_014_statcom` and `d_014_twt` named in the documentation.
 - `PVBus_SMIBPSAT`, with the abrupt `PwFault`, still reaches the second solution in Impact.
