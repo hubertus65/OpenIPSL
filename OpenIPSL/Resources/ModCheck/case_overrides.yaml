@@ -1,10 +1,9 @@
-# Per model: variables where the documentation names none, and longer time limits.
+# Per model: longer time limits, and what Impact leaves out.
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3:
-  variables: [genEventTest.eXST1_1.EFD, genEventTest.gENSAL.SPEED]
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault:
   timeout_seconds: 1800
@@ -20,21 +19,9 @@ OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network:
   timeout_seconds: 1800
-OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid:
-  variables: [Bus1.v, Bus4.v, Diesel.gENROE.SPEED, Diesel.gENROE.EFD, Motor1.s]
 OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA:
-  variables: [AENB.v, W1W.v, CTA.machine.SPEED, CTA.machine.EFD, STGA.machine.SPEED, STGA.machine.EFD]
   timeout_seconds: 1800
-OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG1:
-  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
-OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.CTG2:
-  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
-OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG1:
-  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
-OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.GUnitTest.STG2:
-  variables: [GEN1.v, FAULT.v, genUnit.machine.SPEED, genUnit.machine.EFD]
 OpenIPSL.Examples.Microgrids.UniversityCampus.CampusB.CampusGridB:
-  variables: [B1L1.v, B1L4.v, GT1.machine.SPEED, GT1.machine.EFD, ST.baseMachine.SPEED, ST.baseMachine.EFD]
   timeout_seconds: 1800
 OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case:
   timeout_seconds: 1800
@@ -42,19 +29,11 @@ OpenIPSL.Examples.N44.Original.Nordic44_Original_Case:
   timeout_seconds: 1800
 OpenIPSL.Examples.NamsskoganGrid.Grid_Model:
   timeout_seconds: 1800
-OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIB:
-  variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
-OpenIPSL.Examples.Tutorial.Example_4.Experiments.SMIBVarLoad:
-  variables: [B01.v, B03.v, genunit.gENROE.SPEED, genunit.gENROE.EFD]
-# Names corrected: the documentation names variables that do not exist (FINDINGS.md D1, D15).
-OpenIPSL.Examples.IEEE9.IEEE_9_Buses:
-  variables: [B7.v, B8.v, B9.v]
-OpenIPSL.Examples.IEEE9.IEEE_9_Buses_Statcom:
-  variables: [B7.v, B8.v, B9.v]
-OpenIPSL.Examples.Tutorial.Example_3.Example_3:
-  variables: [B1.v, B2.v, B3.v, gen1.gen.delta, gen2.gen.delta, gen3.gen.delta]
 # Impact does not support clocks (owner, 2026-12-23).
 OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discrete:
   skip_impact: Modelica.Clocked is not supported
 OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Continuous:
   skip_impact: Modelica.Clocked is not supported
+# Impact finds the solution with zero voltage and reports success (FINDINGS.md M10, M15).
+OpenIPSL.Examples.AKD.System.AKD:
+  skip_impact: zero-voltage solution until upstream PR 510 is merged

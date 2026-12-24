@@ -2,7 +2,9 @@
 import unittest
 from pathlib import Path
 
-from make_case_lists import build_cases, case_list
+import yaml
+
+from make_case_lists import build_cases, case_list, example_sources, parse_experiment, tolerance
 
 ROOT = Path(__file__).resolve().parents[2]          # the OpenIPSL library folder
 CASES = {c["model"].removeprefix("OpenIPSL.Examples."): c for c in build_cases(ROOT, {})}
@@ -16,12 +18,22 @@ class Generator(unittest.TestCase):
         c = CASES["Tutorial.Example_1.Example_1"]
         self.assertEqual((c["final_time"], c["rtol"], c["ncp"]), (10.0, 1e-6, 5000))
         self.assertEqual(CASES["KundurSMIB.SMIB"]["rtol"], 1e-6)            # written 1e-006
-        self.assertEqual(CASES["TwoAreas.Two_Areas_PSSE"]["rtol"], 1e-3)
+        self.assertEqual(CASES["DAEMode.SMIB_Examples.Example_1Mod.Network"]["rtol"], 1e-8)
         c = CASES["Microgrids.UniversityCampus.CampusA.CampusGridA"]
         self.assertEqual((c["ncp"], c["solver"]), (1000, "Dassl"))
 
+    def test_tolerance_spellings(self):
+        for text, value in (("experiment(StopTime=1, Tolerance=1e-006)", 1e-6),
+                            ("experiment(StopTime = 1, Tolerance = 1e-6)", 1e-6),
+                            ("experiment(StopTime=1)", None), ("Real Tolerance=1;", None)):
+            self.assertEqual(tolerance(text), value)
+
+    def test_every_example_has_a_tight_tolerance(self):
+        loose = [m for m, text in example_sources(ROOT) if (tolerance(text) or 1.0) > 1e-6]
+        self.assertEqual(loose, [])
+
     def test_defaults(self):
-        c = CASES["AKD.System.AKD"]
+        c = parse_experiment("annotation(experiment(StopTime=10));")
         self.assertEqual((c["rtol"], c["ncp"]), (1e-4, 500))
 
     def test_dae_mode(self):
@@ -30,7 +42,7 @@ class Generator(unittest.TestCase):
     def test_variables(self):
         self.assertEqual(CASES["Tutorial.Example_1.Example_1"]["variables"],
                          ["time", "B1.v", "B2.v", "G1.machine.delta"])
-        self.assertEqual(sum(c["variables"] == ["time"] for c in CASES.values()), 10)
+        self.assertEqual([m for m, c in CASES.items() if c["variables"] == ["time"]], [])
 
     def test_overrides(self):
         m = "OpenIPSL.Examples.AKD.System.AKD"
@@ -45,6 +57,13 @@ class Generator(unittest.TestCase):
                    for t in ("dymola", "impact")}
         self.assertEqual(enabled, {"dymola": True, "impact": False})
         self.assertFalse(any("skip_impact" in c for t in enabled for c in case_list(cs, t)["cases"]))
+
+    def test_cases_left_out(self):
+        overrides = yaml.safe_load((Path(__file__).parent / "case_overrides.yaml").read_text())
+        off = {t: [c["model"].rsplit(".", 1)[1] for c in case_list(build_cases(ROOT, overrides), t)["cases"]
+                   if not c["enabled"]] for t in ("dymola", "impact")}
+        self.assertEqual(off, {"dymola": [], "impact": [
+            "AKD", "FourthOrder_AVRII_Discrete", "FourthOrder_AVRII_Discretized_Continuous"]})
 
     def test_two_lists_same_cases(self):
         cs = build_cases(ROOT, {})

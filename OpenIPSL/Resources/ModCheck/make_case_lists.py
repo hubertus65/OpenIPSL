@@ -33,19 +33,26 @@ def _experiment(text: str) -> str | None:
     raise ValueError("experiment annotation is not closed")
 
 
+def _number(args: str, key: str) -> float | None:
+    m = re.search(r"\b" + key + NUMBER, args)
+    return float(m.group(1)) if m else None
+
+
+def tolerance(text: str) -> float | None:
+    """The annotated Tolerance, or None where the model leaves it to the tool."""
+    args = _experiment(text)
+    return None if args is None else _number(args, "Tolerance")
+
+
 def parse_experiment(text: str) -> dict:
     args = _experiment(text)
     if args is None:
         raise ValueError("no experiment annotation")
 
-    def number(key):
-        m = re.search(r"\b" + key + NUMBER, args)
-        return float(m.group(1)) if m else None
-
-    start = number("StartTime") or 0.0
-    stop = number("StopTime")
+    start = _number(args, "StartTime") or 0.0
+    stop = _number(args, "StopTime")
     stop = 1.0 if stop is None else stop
-    interval, count = number("Interval"), number("(?:__Dymola_)?NumberOfIntervals")
+    interval, count = _number(args, "Interval"), _number(args, "(?:__Dymola_)?NumberOfIntervals")
     if interval:
         ncp = round((stop - start) / interval)
     else:
@@ -55,7 +62,7 @@ def parse_experiment(text: str) -> dict:
         "start_time": start,
         "final_time": stop,
         "ncp": min(ncp, MAX_NCP),
-        "rtol": number("Tolerance") or DEFAULT_RTOL,
+        "rtol": tolerance(text) or DEFAULT_RTOL,
         "solver": solver.group(1) if solver else None,
         "dae": bool(re.search(r"\bDAEsolver\s*=\s*true", text)),
     }
@@ -66,13 +73,17 @@ def variables_of_interest(text: str) -> list[str]:
     return re.findall(r"<code>\s*(.*?)\s*</code>", m.group(0)) if m else []
 
 
+def example_sources(library_root: Path):
+    """Model name and text of every runnable example."""
+    for path in sorted((library_root / "Examples").rglob("*.mo")):
+        text = path.read_text(encoding="utf-8")
+        if _experiment(text) is not None and not re.search(r"^\s*partial\s+model\b", text, re.M):
+            yield ".".join(("OpenIPSL", *path.relative_to(library_root).with_suffix("").parts)), text
+
+
 def build_cases(library_root: Path, overrides: dict) -> list[dict]:
     cases = []
-    for path in (library_root / "Examples").rglob("*.mo"):
-        text = path.read_text(encoding="utf-8")
-        if _experiment(text) is None or re.search(r"^\s*partial\s+model\b", text, re.M):
-            continue
-        model = ".".join(("OpenIPSL", *path.relative_to(library_root).with_suffix("").parts))
+    for model, text in example_sources(library_root):
         case = {
             "name": "OIPSL_" + model.removeprefix("OpenIPSL.Examples.").replace(".", "_"),
             "enabled": True,

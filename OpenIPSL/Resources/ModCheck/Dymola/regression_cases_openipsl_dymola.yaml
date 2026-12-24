@@ -21,7 +21,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -33,7 +33,7 @@ cases:
   start_time: 0.0
   final_time: 5.0
   ncp: 5000
-  rtol: 5.000000e-05
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -49,7 +49,7 @@ cases:
   start_time: 0.0
   final_time: 5.0
   ncp: 5000
-  rtol: 5.000000e-05
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -65,7 +65,7 @@ cases:
   start_time: 60.0
   final_time: 65.0
   ncp: 5000
-  rtol: 5.000000e-05
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -81,7 +81,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -113,7 +113,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 5000
-  rtol: 1.000000e-06
+  rtol: 1.000000e-08
   modifiers: {}
   variables:
   - time
@@ -185,7 +185,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -280,7 +280,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 1000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -313,7 +313,7 @@ cases:
   start_time: 0.0
   final_time: 15.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -328,7 +328,7 @@ cases:
   start_time: 0.0
   final_time: 15.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -343,7 +343,7 @@ cases:
   start_time: 0.0
   final_time: 15.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -358,7 +358,7 @@ cases:
   start_time: 0.0
   final_time: 15.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -373,7 +373,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -391,7 +391,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -407,7 +407,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -437,7 +437,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -451,7 +451,7 @@ cases:
   start_time: 0.0
   final_time: 50.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -465,7 +465,7 @@ cases:
   start_time: 0.0
   final_time: 50.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -479,7 +479,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -490,7 +490,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 2000
-  rtol: 0.001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -501,7 +501,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 2000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -512,7 +512,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -525,7 +525,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -538,7 +538,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -551,7 +551,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -564,7 +564,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -577,7 +577,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -590,7 +590,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 5000
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -603,7 +603,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -616,7 +616,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -629,7 +629,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -642,7 +642,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -655,7 +655,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -668,7 +668,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -680,7 +680,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -692,7 +692,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -704,7 +704,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -716,7 +716,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -728,7 +728,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -740,7 +740,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -752,7 +752,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -764,7 +764,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -776,7 +776,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -788,7 +788,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -800,7 +800,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -812,7 +812,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -824,7 +824,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -836,7 +836,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -848,7 +848,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -860,7 +860,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -872,7 +872,7 @@ cases:
   start_time: 0.0
   final_time: 20.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -909,7 +909,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.0001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -1006,7 +1006,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
@@ -1020,7 +1020,7 @@ cases:
   start_time: 0.0
   final_time: 10.0
   ncp: 500
-  rtol: 0.001
+  rtol: 1.000000e-06
   modifiers: {}
   variables:
   - time
