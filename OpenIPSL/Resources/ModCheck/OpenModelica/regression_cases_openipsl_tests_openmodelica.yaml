@@ -587,6 +587,8 @@ cases:
   - bus2.angle
   - bus3.angle
   - bus4.angle
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeIII_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard
@@ -3285,6 +3287,8 @@ cases:
   - infiniteBus.Q
   - motorTypeI.P
   - motorTypeI.Q
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSLT_Machines_PSAT_InductiveMotorV_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorV_SIMBOpenline_Test
@@ -4566,6 +4570,8 @@ cases:
   - Bus1.Va
   - Bus1.Vb
   - Bus1.Vc
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSLT_ThreePhase_IEEE4_MonoTri
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri
@@ -4581,6 +4587,8 @@ cases:
   - Bus3.Va
   - Bus3.Vb
   - Bus3.Vc
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSLT_Wind_GE_WT_Test
   enabled: true
   model: OpenIPSL.Tests.Wind.GE.WT_Test

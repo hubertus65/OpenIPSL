@@ -20,8 +20,16 @@ OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Examples.OpenLoop:
   variables: [dll.status, dll.EFD]
 OpenIPSL.Tests.ThreePhase.IEEE4:
   variables: [InfiniteBus.P, InfiniteBus.Q, Bus1.Va, Bus1.Vb, Bus1.Vc]
+  openmodelica_options: [--tearingMethod=minimalTearing]      # M30
 OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
   variables: [infiniteBus.P, infiniteBus.Q, Bus3.Va, Bus3.Vb, Bus3.Vc]
+  openmodelica_options: [--tearingMethod=minimalTearing]      # M30
 # The model asks for it: with its default tearing omc stops at initialization.
 OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
+  openmodelica_options: [--tearingMethod=minimalTearing]
+# With its default tearing OpenModelica starts these from another solution of the initial equations than Dymola and
+# Impact, without a message; with minimal tearing it finds theirs (FINDINGS.md, M30).
+OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
+  openmodelica_options: [--tearingMethod=minimalTearing]
+OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test:
   openmodelica_options: [--tearingMethod=minimalTearing]
