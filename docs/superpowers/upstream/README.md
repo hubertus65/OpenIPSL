@@ -12,4 +12,4 @@ State on 2026-12-24. All branches start from `upstream/master` d8b341e6.
 | `fix/ac7b-exciter-start-values` | `ac7b.md` | not submitted: upstream PR 514 covers the start values; the unused `max_lim0` and the second `Efd0` remain |
 | `fix/pi-no-windup-reset-condition` | `pi-no-windup.md` | not submitted: upstream PR 517 replaces the switched hold, and reports that a corrected condition makes `AC7B2` stop advancing |
 
-`dev/Impact` still has our versions of the last three.
+`dev/Impact` has the three upstream pull requests 514, 515 and 517, not our versions of these fixes.

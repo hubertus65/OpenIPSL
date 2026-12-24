@@ -10,7 +10,7 @@ At 1e-4, Dymola's default, many results are not converged. 17 examples move by m
 
 ## Verification
 
-Dymola 2027x, all 74 examples: the new results are within 0.48 % of a run at a tenth of the tolerance. The CPU time together is 261 s, before 293 s; IEEEMicrogrid takes 23 s instead of 5 s.
+Dymola 2027x, all 74 examples: the new results are within 0.48 % of a run at a tenth of the tolerance. The CPU time together rises from 231 s to 261 s; IEEEMicrogrid takes 23 s instead of 5 s.
 
 ## Limits
 

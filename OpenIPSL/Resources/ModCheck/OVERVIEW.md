@@ -25,7 +25,7 @@ Dymola runs all 74. Impact gives the same result for 69.
 
 | Change | Upstream | Effect on the Dymola results |
 |---|---|---|
-| Solver tolerance 1e-6 in the examples | PR 520 | 16 examples move by 1 to 9.3 % |
+| Solver tolerance 1e-6 in the examples | PR 520 | 16 examples move by 1 to 9.3 % (references, at a tenth of the tolerance; at 1e-6 itself 17, at most 9.2 %) |
 | OpenCPS breaker: current sign, Complex constant | PR 519 | up to 120 % in the two examples whose breakers close |
 | EXST1 limiter tests its input | PR 515, by the maintainers | up to 19 % in `StateEvents` and `StateEvents2` |
 | AC7B, AC8B, ESST2A start values | PR 514, by the maintainers | none above 0.01 % |
@@ -34,7 +34,7 @@ Dymola runs all 74. Impact gives the same result for 69.
 | Documentation | not submitted, waits for PR 520 | none |
 
 The three PRs by the maintainers replace our own versions since the references were stored. The nine examples that use those models
-were run again in both tools: Dymola stays within 0.001 % of the stored references. The tests of AC7B, AC8B, DC4B, ESST2A, EXST1,
+were run again in both tools, the other 60 results predate the replacement: Dymola stays within 0.001 % of the stored references. The tests of AC7B, AC8B, DC4B, ESST2A, EXST1,
 EXST1Limits and PI_No_Windup agree between the tools within 0.01 %.
 
 ## Speed
