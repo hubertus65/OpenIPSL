@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from compare_overview import compare
+from compare_overview import compare, compare_case, suite_row
 
 T = np.linspace(0.0, 10.0, 501)
 
@@ -54,6 +54,53 @@ class Compare(unittest.TestCase):
     def test_short_run_is_reported(self):
         r = compare(T, np.sin(T), T[:250], np.sin(T[:250]))
         self.assertLess(r["end"], 5.0)
+
+
+class Outcome(unittest.TestCase):
+    CASE = {"name": "c", "final_time": 10.0, "variables": ["time", "B.v", "g.P"], "enabled": True}
+
+    def result(self, **changes):
+        return {"time": T, "B.v": 1 + 0.1 * np.sin(T), "g.P": np.cos(T), **changes}
+
+    def outcome(self, cur, ref=None):
+        return compare_case(self.CASE, ref or self.result(), cur)["outcome"]
+
+    def test_agrees_and_differs(self):
+        self.assertEqual(self.outcome(self.result()), "agrees")
+        row = compare_case(self.CASE, self.result(), self.result(**{"g.P": 1.1 * np.cos(T)}))
+        self.assertEqual((row["outcome"], row["variable"], row["outside"]), ("differs", "g.P", "1/2"))
+
+    def test_short_nan_missing(self):
+        short = {k: v[:250] for k, v in self.result().items()}
+        self.assertEqual(self.outcome(short), "stopped early")
+        self.assertEqual(self.outcome(self.result(), short), "stopped early in Dymola")
+        self.assertEqual(self.outcome(self.result(**{"g.P": np.full_like(T, np.nan)})), "differs")
+        gone = self.result()
+        del gone["g.P"]
+        self.assertEqual(self.outcome(gone), "missing: g.P")
+        self.assertEqual(self.outcome(self.result(), gone), "missing: g.P")
+
+    def test_zero_voltage_in_one_tool(self):
+        dead = self.result(**{"B.v": np.where(T > 3, 0.0, 1.0)})
+        self.assertEqual(self.outcome(dead), "zero voltage")
+        self.assertEqual(self.outcome(self.result(), dead), "zero voltage in Dymola")
+        self.assertEqual(self.outcome(dead, dead), "agrees")
+
+    def test_constant_only(self):
+        flat = {"time": T, "B.v": 1 + 0 * T, "g.P": 2 + 0 * T}
+        self.assertEqual(self.outcome(flat, flat), "agrees, constant")
+
+    def test_two_against_one(self):
+        other = self.result(**{"g.P": 1.1 * np.cos(T)})
+        row = suite_row(self.CASE, self.result(), {"openmodelica": other, "impact": other})
+        self.assertEqual((row["openmodelica"], row["impact"], row["alone"]), ("differs", "differs", "dymola"))
+        row = suite_row(self.CASE, self.result(), {"openmodelica": self.result(), "impact": other})
+        self.assertEqual(row["alone"], "impact")
+        row = suite_row(self.CASE, self.result(), {"openmodelica": self.result(), "impact": None})
+        self.assertEqual((row["impact"], row["alone"]), ("no result", ""))
+        row = suite_row(self.CASE, None, {"openmodelica": other, "impact": other})
+        self.assertEqual((row["dymola"], row["openmodelica"], row["alone"]), ("no result", "runs", ""))
+        self.assertEqual(row["om_impact"], "agrees")
 
 
 if __name__ == "__main__":

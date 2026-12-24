@@ -1,6 +1,11 @@
-"""Compare the stored Dymola and Impact trajectories of the examples, one line per case.
+"""Compare the stored trajectories of the tools, one line per case.
 
     python compare_overview.py [--csv FILE] [--dymola-dir DIR] [--impact-dir DIR]
+    python compare_overview.py --suite tests [--openmodelica-dir DIR] ...
+
+The examples: Impact against Dymola. The library tests: OpenModelica and Impact against Dymola and
+against each other; "alone" names the tool that differs from two that agree, which shows where to
+look first and not which one is right.
 
 The deviation is the distance from the value of one tool to the range the other covers within
 one output interval before and after, the larger of both directions, so an event sampled on
@@ -54,17 +59,80 @@ def compare(t_ref, y_ref, t, y) -> dict:
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", type=Path)
-    parser.add_argument("--dymola-dir", type=Path, default=HERE / "ReferenceResults")
-    parser.add_argument("--impact-dir", type=Path, default=HERE / "Impact/Overview")
-    args = parser.parse_args()
+def _dead_buses(result: dict, names) -> set[str]:
+    """Bus voltages that stay below 0.01 pu to the end."""
+    return {n for n in names if n.endswith(".v") and np.all(np.abs(result[n][-max(len(result[n]) // 20, 2):]) < 0.01)}
+
+
+def compare_case(case: dict, ref: dict, cur: dict) -> dict:
+    names = case["variables"][1:]
+    row = {"outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": ""}
+    missing = [v for v in names if v not in ref or v not in cur]
+    if missing:
+        return {**row, "outcome": "missing: " + " ".join(missing)}
+    results = {v: compare(ref["time"], ref[v], cur["time"], cur[v]) for v in names}
+    worst = max(results, key=lambda v: results[v]["deviation"])
+    onsets = [r["onset"] for r in results.values() if r["onset"] is not None]
+    row.update(variable=worst, deviation=f"{results[worst]['deviation']:.2%}", at=f"{results[worst]['at']:.4g}",
+               onset=f"{min(onsets):.4g}" if onsets else "", outside=f"{len(onsets)}/{len(results)}")
+    dead, dead_ref = _dead_buses(cur, names), _dead_buses(ref, names)
+    if ref["time"][-1] < case["final_time"] * 0.999:
+        row["outcome"] = "stopped early in Dymola"
+    elif cur["time"][-1] < case["final_time"] * 0.999:
+        row["outcome"] = "stopped early"
+    elif dead - dead_ref:
+        row["outcome"] = "zero voltage"
+    elif dead_ref - dead:
+        row["outcome"] = "zero voltage in Dymola"
+    elif onsets:
+        row["outcome"] = "differs"
+    else:
+        flat = all(np.ptp(ref[v]) <= max(1e-4 * np.abs(ref[v]).max(), 1e-6) for v in names)
+        row["outcome"] = "agrees, constant" if flat else "agrees"
+    return row
+
+
+def suite_row(case: dict, ref: dict | None, others: dict) -> dict:
+    row = {"case": case["name"], "dymola": "runs" if ref is not None else "no result"}
+    for tool, cur in others.items():
+        r = compare_case(case, ref, cur) if ref is not None and cur is not None else \
+            {"outcome": "no result" if cur is None else "runs", "variable": "", "deviation": "", "onset": ""}
+        row.update({tool: r["outcome"], tool + "_variable": r["variable"], tool + "_deviation": r["deviation"],
+                    tool + "_onset": r["onset"]})
+    row["om_impact"] = row["alone"] = ""
+    if all(cur is not None for cur in others.values()):
+        between = compare_case(case, others["openmodelica"], others["impact"])["outcome"]
+        row["om_impact"] = between
+        if ref is not None:
+            good = [row[t].startswith("agrees") for t in ("openmodelica", "impact")] + [between.startswith("agrees")]
+            row["alone"] = {(True, False, False): "impact", (False, True, False): "openmodelica",
+                            (False, False, True): "dymola"}.get(tuple(good), "all differ" if not any(good) else "")
+    return row
+
+
+def _load(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    with np.load(path) as data:
+        return {k: data[k] for k in data.files}
+
+
+def tests_rows(args) -> list[dict]:
+    cases = yaml.safe_load((HERE / "Dymola/regression_cases_openipsl_tests_dymola.yaml").read_text())["cases"]
+    dirs = {"openmodelica": args.openmodelica_dir or HERE / "logs/tests_openmodelica",
+            "impact": args.impact_dir or HERE / "logs/tests_impact"}
+    dymola = args.dymola_dir or HERE / "ReferenceResultsTests"
+    return [suite_row(c, _load(dymola / f"{c['name']}.npz"), {t: _load(d / f"{c['name']}.npz") for t, d in dirs.items()})
+            for c in cases]
+
+
+def examples_rows(args) -> list[dict]:
     cases = yaml.safe_load((HERE / "Dymola/regression_cases_openipsl_dymola.yaml").read_text())["cases"]
     rows = []
     for case in cases:
         name = case["name"]
-        ref_file, file = (d / f"{name}.npz" for d in (args.dymola_dir, args.impact_dir))
+        ref_file, file = (d / f"{name}.npz" for d in (args.dymola_dir or HERE / "ReferenceResults",
+                                                         args.impact_dir or HERE / "Impact/Overview"))
         row = {"case": name, "outcome": "", "variable": "", "deviation": "", "at": "", "onset": "", "outside": ""}
         rows.append(row)
         if not ref_file.exists() or not file.exists():
@@ -86,6 +154,18 @@ def main() -> None:
                    outcome="differs" if onsets else "agrees")
         if min(r["end"] for r in results.values()) < case["final_time"] * 0.999:
             row["outcome"] = "stopped early"
+    return rows
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--suite", choices=("examples", "tests"), default="examples")
+    parser.add_argument("--csv", type=Path)
+    parser.add_argument("--dymola-dir", type=Path)
+    parser.add_argument("--impact-dir", type=Path)
+    parser.add_argument("--openmodelica-dir", type=Path)
+    args = parser.parse_args()
+    rows = tests_rows(args) if args.suite == "tests" else examples_rows(args)
     for r in rows:
         print(" | ".join(str(v) for v in r.values()))
     if args.csv:
