@@ -622,6 +622,15 @@ The microgrid also contains a 4.16kV portion in bus B15, stepped down from 12kV 
 The university campus microgrid is powered by two combustion turbo generators (CTs) and four steam turbo generators (STs). The two oldest steam turbine generation units rarely operate, typically online for a few days a year in extreme load conditions.
 For that reason, the model contains two CTs and two STs, producing power at 12kV each.
 The maximum amount of power that the combined generation units can produce is approximately 127MW. </p>
+<p>Simulate the system for 15 seconds. Variables of interest are:</p>
+<ul>
+<li><code>AENB.v</code></li>
+<li><code>W1W.v</code></li>
+<li><code>CTA.machine.SPEED</code></li>
+<li><code>CTA.machine.EFD</code></li>
+<li><code>STGA.machine.SPEED</code></li>
+<li><code>STGA.machine.EFD</code></li>
+</ul>
 <p>For OpenModelica settings, see <a href=\"modelica://OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.OpenModelicaInstructions\">OpenModelica Instructions</a>.</p>
 </html>"));
 end CampusGridA;

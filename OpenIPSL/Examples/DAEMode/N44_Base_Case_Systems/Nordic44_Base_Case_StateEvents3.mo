@@ -281,5 +281,13 @@ model Nordic44_Base_Case_StateEvents3
         Tolerance=1e-06),
         __Dymola_experimentFlags(
         Advanced(Define(DAEsolver=true))),
-__OpenModelica_commandLineOptions = "--daeMode");
+__OpenModelica_commandLineOptions = "--daeMode",
+    Documentation(info="<html>
+<p>Simulation of <strong>Nordic44_Base_Case_StateEvents</strong> from 60 to 65 seconds, with start values taken at the end of a run from 0 to 60 seconds.</p>
+<p>Variables of interest are:</p>
+<ul>
+<li><code>genEventTest.eXST1_1.EFD</code></li>
+<li><code>genEventTest.gENSAL.SPEED</code></li>
+</ul>
+</html>"));
 end Nordic44_Base_Case_StateEvents3;

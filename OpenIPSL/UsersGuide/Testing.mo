@@ -20,7 +20,7 @@ in the <a href=\"https://alsetlab.github.io/NYPAModelTransformation/reports\">NY
 reports</a>.
 The entire result verification procedure is done using <a href=\"https://github.com/modelica-tools/csv-compare\">CSV-Compare</a>.</p>
 
-<p>Automatic regression testing is not yet configured in our Travis CI routine.</p>
+<p>Automatic regression testing is not yet configured in our GitHub Actions workflows.</p>
 
 </html>"));
 end Testing;

@@ -5,7 +5,7 @@ model PopulatingRecords "Populating PF Records"
   <h5>Populating Power Flows with GridCal</h5>
   <p>The next step is to populate our model with power flow results generated from GridCal. For simplicity, we will create a power flow model from an accompanying PSS/E <font color=\"blue\"><code>.raw</code></font>. However, it is possible to run the power flows from a native GridCal model. </p>
   <ol>
-    <li>Create a new <a href=\"modelica://OpenIPSL/Resources/utils/pfRecordCreator/models/_new/SMIB\">PSSE_Files</a> folder within <font color=\"blue\"><code>SMIB_Example/models/SMIB</code></font> folder.
+    <li>Create a new <font color=\"blue\"><code>PSSE_Files</code></font> folder within <font color=\"blue\"><code>SMIB_Example/models/SMIB</code></font> folder.
     <p>
       <img src=\"modelica://OpenIPSL/Resources/images/example_4/PopulatingRecords/PSSEFilesFolder.png\" alt=\"PSSEFilesFolder\" />
     </p>

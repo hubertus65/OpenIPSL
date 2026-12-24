@@ -399,6 +399,13 @@ each having a capacity of 20 kW. The static load follows a ZIP load model with a
 power, and impedance load. The VSD motor load represents a pump while the static load represents common building electrical loads.
 The microgrid operates in grid-connected mode without exchanging active power with the main grid. The solar PV system generates 35 kW, the diesel generator produces 20 kW,
  and the battery energy storage system injects 5.5 kW to maintain power balance within the microgrid.</p>
-
+<p>Simulate the system for 20 seconds. Variables of interest are:</p>
+<ul>
+<li><code>Bus1.v</code></li>
+<li><code>Bus4.v</code></li>
+<li><code>Diesel.gENROE.SPEED</code></li>
+<li><code>Diesel.gENROE.EFD</code></li>
+<li><code>Motor1.s</code></li>
+</ul>
 </html>"));
 end IEEEMicrogrid;

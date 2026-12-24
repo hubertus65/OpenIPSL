@@ -19,7 +19,7 @@ annotation (preferredView="info",
   Documentation(info="<html>
 <p>
 The <strong><code>OpenIPSL</code></strong> or Open-Instance Power System Library is a
-<a href=\"https://www.modelica.org\">Modelica</a> library, fork of of the
+<a href=\"https://www.modelica.org\">Modelica</a> library, fork of the
 <a href=\"https://github.com/itesla/ipsl\">iTesla Power System Library</a>
 developed and maintained by the <a href=\"https://alsetlab.github.io/\">ALSETLab</a> research group,
 collaborators and friends (contributions are welcome!).
@@ -38,12 +38,12 @@ If you are looking for an introduction to the library, have especially a look at
 <li><a href=\"modelica://OpenIPSL.UsersGuide\">User's Guide</a>
   and all its dependencies for general information about the library.
 <ul>
-<li><a href=\"modelica://OpenIPSL.Overview\">Overview</a></li>
-<li><a href=\"modelica://OpenIPSL.Conventions\">Conventions</a></li>
-<li><a href=\"modelica://OpenIPSL.GettingStarted\">Getting Started</a></li>
-<li><a href=\"modelica://OpenIPSL.Testing\">Testing and Verification</a></li>
-<li><a href=\"modelica://OpenIPSL.Publications\">Publications</a></li>
-<li><a href=\"modelica://OpenIPSL.References\">References</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.Overview\">Overview</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.Conventions\">Conventions</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.GettingStarted\">Getting Started</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.Testing\">Testing and Verification</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.Publications\">Publications</a></li>
+<li><a href=\"modelica://OpenIPSL.UsersGuide.References\">References</a></li>
 <li><a href=\"modelica://OpenIPSL.UsersGuide.ReleaseNotes\">Release Notes</a>
  for a summary of changes in the versions of the <strong><code>OpenIPSL</code></strong>.</li>
 <li> <a href=\"modelica://OpenIPSL.UsersGuide.Contact\">Contact</a>

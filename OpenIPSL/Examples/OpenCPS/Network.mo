@@ -186,7 +186,7 @@ equation
   annotation ( Diagram(coordinateSystem(preserveAspectRatio=false,
           extent={{-140,-120},{140,120}})),
     Documentation(info="<html>
-<p>This example system shows how the preparation for resynchronization of Generator 2 to the grid. Note that at 2 seconds, a signal is triggered so voltages between buses 3 and 4 should be equal.</p>
+<p>This example system shows the preparation for resynchronization of Generator 2 to the grid. Note that at 2 seconds, a signal is triggered so voltages between buses 3 and 4 should be equal.</p>
 <p>Simulate the system for 10 seconds. Variables of interest are:</p>
 <ul>
 <li><code>B3.v</code></li>
@@ -194,7 +194,7 @@ equation
 <li><code>G1.gen.SPEED</code></li>
 <li><code>G2.gen.SPEED</code></li>
 </ul>
-<p>Note the behavior of those variables before and after the connection of generator G2 to the main grid.</p>
+<p>The breaker stays open during these 10 seconds. The connection of generator G2 to the main grid is shown in <a href=\"modelica://OpenIPSL.Examples.OpenCPS.Network_Expanded\">Network_Expanded</a>.</p>
 </html>"),
     experiment(StopTime=10, Tolerance=1e-06));
 end Network;

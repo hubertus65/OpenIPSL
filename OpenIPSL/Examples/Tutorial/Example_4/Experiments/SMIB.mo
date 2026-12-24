@@ -16,5 +16,13 @@ equation
   annotation (experiment(
       StopTime=10,
       Interval=0.0001,
-      Tolerance=1e-06));
+      Tolerance=1e-06), Documentation(info="<html>
+<p>Simulate the system for 10 seconds. Variables of interest are:</p>
+<ul>
+<li><code>B01.v</code></li>
+<li><code>B03.v</code></li>
+<li><code>genunit.gENROE.SPEED</code></li>
+<li><code>genunit.gENROE.EFD</code></li>
+</ul>
+</html>"));
 end SMIB;

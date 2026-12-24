@@ -266,9 +266,9 @@ equation
 <li><code>B1.v</code></li>
 <li><code>B2.v</code></li>
 <li><code>B3.v</code></li>
-<li><code>Gen1.gen.delta</code></li>
-<li><code>Gen2.gen.delta</code></li>
-<li><code>Gen3.gen.delta</code></li>
+<li><code>gen1.gen.delta</code></li>
+<li><code>gen2.gen.delta</code></li>
+<li><code>gen3.gen.delta</code></li>
 </ul>
 <p>Note that the voltage curves present different acting modes. Also note that disturbances in the AVR reference voltage can be added to each generation unit.</p>
 </html>"),

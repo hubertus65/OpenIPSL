@@ -1,5 +1,5 @@
 within OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Generator;
-model GenEventTest "Configuration of synchronous generator with regulators: GENSAL, HYGOV, SCRX, STAB2A"
+model GenEventTest "Configuration of synchronous generator with regulators: GENSAL, HYGOV, EXST1, STAB2A"
     extends OpenIPSL.Electrical.Essentials.pfComponent;
     OpenIPSL.Electrical.Machines.PSSE.GENSAL gENSAL(
           Tppd0=0.05,
