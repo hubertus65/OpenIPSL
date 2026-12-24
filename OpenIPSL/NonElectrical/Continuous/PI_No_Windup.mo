@@ -25,8 +25,8 @@ model PI_No_Windup "PI controller with no wind-up"
         origin={-70,80})));
 equation
   reset_switch.u2 =
-  if (abs(V_RMAX - y) <= Modelica.Constants.eps and K_I*u>0) then true
-  else if (abs(V_RMIN - y) <= Modelica.Constants.eps and K_I*u<0) then true
+  if (abs(V_RMAX - y) <= Modelica.Constants.eps and der(integral.y)>0) then true
+  else if (abs(V_RMIN - y) <= Modelica.Constants.eps and der(integral.y)<0) then true
   else false;
   connect(add.y, limiter.u) annotation (Line(points={{59.7,0},{66,0}}, color={0,0,127}));
   connect(reset_switch.u1, zero.y) annotation (Line(points={{-82,58},{-88,58},{-88,80},{-81,80}}, color={0,0,127}));

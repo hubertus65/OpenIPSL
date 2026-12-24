@@ -57,9 +57,9 @@ protected
 initial equation
   V_REF = Efd0/K_A + ECOMP0;
 equation
-  if EFD1 > ECOMP*V_RMAX - K_C*XADIFD then
+  if EFD > ECOMP*V_RMAX - K_C*XADIFD then
     EFD = ECOMP*V_RMAX - K_C*XADIFD;
-  elseif EFD1 < ECOMP*V_RMIN - K_C*XADIFD then
+  elseif EFD < ECOMP*V_RMIN - K_C*XADIFD then
     EFD = ECOMP*V_RMIN - K_C*XADIFD;
   else
     EFD = EFD1;

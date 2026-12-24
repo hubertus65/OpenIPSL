@@ -81,7 +81,8 @@ reactances";
     S_EE_2=S_EE_2,
     Efd0=VE0,
     K_D=K_D,
-    EFD(start=Efd0))
+    EFD(start=VE0),
+    outMax(start=max_lim0))
              annotation (Placement(transformation(extent={{52,-50},{82,-20}})));
   Modelica.Blocks.Sources.Constant lowLim(k=VE_MIN)
     annotation (Placement(transformation(extent={{116,-16},{96,4}})));
@@ -160,6 +161,8 @@ parameter Real VFE0(fixed=false);
 parameter Real Ifd0(fixed=false);
 parameter Real VE0(fixed=false);
 parameter Real VT0(fixed=false);
+parameter Real Efd0(fixed=false);
+parameter Real max_lim0(fixed=false);
 parameter Real y_start_int_PID(fixed=false);
 parameter Real y_start_int_PI(fixed=false);
 
@@ -181,6 +184,7 @@ initial equation
   V_REF = ECOMP0;
   VT0 = VT;
   Ifd0 = XADIFD;
+  max_lim0 = (VFE_MAX - K_D*Ifd0)/(K_E + SE(VE0,S_EE_1,S_EE_2,E_1,E_2));
   y_start_int_PID = VR0;
   y_start_int_PI = VA0;
 
