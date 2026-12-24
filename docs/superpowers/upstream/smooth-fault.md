@@ -21,7 +21,10 @@ Dymola gives PSAT's solution before and after this change.
 ## The change
 
 `der(k) = if time < t1 then 0 elseif time < t2 then (1 - k)/Tc else -k/Tc`; the `when` with `reinit` is gone. The
-fault admittance is within 1e-8 of its full value 2 ms after `t1` (`Tc = 0.1 ms`). Parameters and their checks are unchanged.
+fault admittance is within 1e-8 of its full value 2 ms after `t1` (`Tc = 0.1 ms`). The parameters are unchanged.
+
+**Behaviour change:** the fault reaches the fraction `1 - exp(-(t2 - t1)/Tc)` of its admittance, where it was 1 before. For a 0.15 s fault that is
+1 with the default `Tc`, 0.95 with `Tc = 0.05` and 0.63 with `Tc = 0.15`. The model warns when the fault is shorter than `10*Tc`.
 
 ## Checked
 
