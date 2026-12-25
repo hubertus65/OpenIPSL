@@ -25,5 +25,18 @@ output moves again. With <code>db = 0</code> the output equals the input.
 The output is a continuous state: outside the deadband it approaches the input with the time constant <code>Tf</code>, so
 that it lags the input by <code>Tf</code> (10 ms by default) while it moves. It starts at the value of the input.
 </p>
+</html>", revisions="<html>
+<table cellspacing=\"1\" cellpadding=\"1\" border=\"1\">
+<tr>
+<td><p>Last update</p></td>
+<td><p>2026-12-25 by <a href=\"https://github.com/hubertus65\">@hubertus65</a>, see Revisions</p></td>
+</tr>
+<tr>
+<td><p>Revisions</p></td>
+<td><p>2026-12-25: the output follows the input outside the deadband, as described here. Before, it was assigned only at
+the instant the input crossed the edge of the band, where the new value equals the old one, so that with <code>db > 0</code> it never moved. The output is now a state, with the new parameter
+<code>Tf</code>.</p></td>
+</tr>
+</table>
 </html>"));
 end Deadband2;

@@ -32,7 +32,7 @@ model WSIEG1 "WECC Modified IEEE Type 1 Speed-Governing Model [PSSE-MODELS]"
     "Fraction of power from low pressure turbine (second LP, lower branch)";
   parameter Types.PerUnit db1=0.0006 "Speed deadband";
   parameter Types.PerUnit err=0 "Error deadband";
-  parameter Types.PerUnit db2=0 "Gate valve deadband";
+  parameter Types.PerUnit db2=0 "Gate valve deadband (half width)";
   parameter Types.PerUnit GV1=0 "Gate valve position 1 ";
   parameter Types.PerUnit GV2=0.25 "Gate valve position 2 ";
   parameter Types.PerUnit GV3=0.5 "Gate valve position 3 ";
@@ -309,14 +309,33 @@ equation
           extent={{-56,-56},{-10,-84}},
           textColor={28,108,200},
           textString="PMECH0")}),
-                Documentation(revisions="<html>
+                Documentation(info="<html>
+<p>
+Speed governor and steam turbine of up to four stages, with the shaft outputs <code>PMECH_HP</code> and
+<code>PMECH_LP</code>.
+</p>
+<p>
+The gate position passes a deadband of half width <code>db2</code> on its way to the turbine: a
+<a href=\"modelica://OpenIPSL.NonElectrical.Nonlinear.Deadband2\">backlash</a>. The turbine follows the gate only after
+the gate has moved by <code>db2</code>, and after a reversal only when it has come back by <code>2*db2</code>. With
+<code>db2 > 0</code> the model has one state more, the output of that deadband, which lags by 10 ms. With
+<code>db2 = 0</code>, the default, the gate position passes unchanged. The kind of deadband and the meaning of
+<code>db2</code> as its half width have not been compared with PSS/E.
+</p>
+</html>", revisions="<html>
 <table cellspacing=\"1\" cellpadding=\"1\" border=\"1\"><tr>
 <td><p>Reference</p></td>
 <td><p>WECC Modified IEEE Type 1 Speed-Governing Model (PSS/E Manual)</p></td>
 </tr>
 <tr>
 <td><p>Last update</p></td>
-<td><p>2024-10-05</p></td>
+<td><p>2026-12-25 by <a href=\"https://github.com/hubertus65\">@hubertus65</a>, see Revisions (before: 2024-10-05)</p></td>
+</tr>
+<tr>
+<td><p>Revisions</p></td>
+<td><p>2026-12-25: the turbine follows the gate through the deadband <code>db2</code>. Before, the deadband
+(<code>Deadband2</code>) held its start value when <code>db2 > 0</code>, and the mechanical power stayed constant whatever the
+speed did.</p></td>
 </tr>
 <tr>
 <td><p>Author</p></td>
