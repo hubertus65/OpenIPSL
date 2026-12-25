@@ -275,6 +275,22 @@ cases:
   - gFM_GFL_IBR.out?10?
   solver: explicit_euler
   fixed_step: 1.000000e-05
+- name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FaultRestart
+  enabled: true
+  model: OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FaultRestart
+  start_time: 1.5
+  final_time: 5.8
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
+  solver: explicit_euler
+  fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FrequencyStep
   enabled: true
   model: OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FrequencyStep
@@ -321,6 +337,22 @@ cases:
   - gFM_GFL_IBR.out?12?
   - gFM_GFL_IBR.out?8?
   - gFM_GFL_IBR.out?10?
+  solver: explicit_euler
+  fixed_step: 1.000000e-05
+- name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_SteadyStart
+  enabled: true
+  model: OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_SteadyStart
+  start_time: 0.0
+  final_time: 5.8
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - gFM_GFL_IBR.out?8?
+  - gFM_GFL_IBR.out?10?
+  - gFM_GFL_IBR.out?11?
+  - gFM_GFL_IBR.out?12?
   solver: explicit_euler
   fixed_step: 1.000000e-05
 - name: OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_VoltageStep
@@ -579,10 +611,11 @@ cases:
   modifiers: {}
   variables:
   - time
-  - bus1.angle
-  - bus2.angle
-  - bus3.angle
-  - bus4.angle
+  - bus1.v
+  - bus4.v
+  - generator.vf
+  - oXL.v_ref
+  - oXL.field_current.ifield
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeIII_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard
@@ -2024,6 +2057,8 @@ cases:
   modifiers: {}
   variables:
   - time
+  - loadExt.v
+  - loadPara.v
   - infiniteBusExt.P
   - infiniteBusExt.Q
   - infiniteBusPara.P
@@ -2182,26 +2217,6 @@ cases:
   - infiniteBus.Q
   - lOADPQ.P
   - Gen1.P
-- name: OIPSLT_GFCs_GFMs_Limiters_Plimiter
-  enabled: false
-  model: OpenIPSL.Tests.GFCs.GFMs.Limiters.Plimiter
-  start_time: 0.0
-  final_time: 10.0
-  ncp: 500
-  rtol: 1.000000e-06
-  modifiers: {}
-  variables:
-  - time
-- name: OIPSLT_GFCs_GFMs_Limiters_Qlimiter
-  enabled: false
-  model: OpenIPSL.Tests.GFCs.GFMs.Limiters.Qlimiter
-  start_time: 0.0
-  final_time: 10.0
-  ncp: 500
-  rtol: 1.000000e-06
-  modifiers: {}
-  variables:
-  - time
 - name: OIPSLT_GFCs_GFMs_REGFMA1_Components_BasicComponentsAndCntrlSchemes_LPFilt
   enabled: true
   model: OpenIPSL.Tests.GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.LPFilt
@@ -3847,6 +3862,20 @@ cases:
   - holdAndRelease.y
   - followLimit.y
   - followLimitPID.y
+- name: OIPSLT_NonElectrical_Nonlinear_Deadband2
+  enabled: true
+  model: OpenIPSL.Tests.NonElectrical.Nonlinear.Deadband2
+  start_time: 0.0
+  final_time: 40.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - u.y
+  - none.y
+  - small.y
+  - wide.y
 - name: OIPSLT_Renewable_PSSE_BESSPlant
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.BESSPlant

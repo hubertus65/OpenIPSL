@@ -243,16 +243,16 @@
     ],
     "metrics": {
       "cpu_time": 0.009,
-      "steps": 60,
-      "function_evaluations": 83,
-      "jacobian_evaluations": 48,
+      "steps": 63,
+      "function_evaluations": 91,
+      "jacobian_evaluations": 47,
       "state_events": 0,
       "time_events": 2,
       "result_points": 504,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 4.254386299988255,
+      "wall_time": 6.331737899919972,
       "samples": 504,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
@@ -263,10 +263,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 33584,
+    "bytes": 33288,
     "record": {
       "schema": 1,
-      "record_id": "6563a0bca96dfe507955441d944533b46b99e932e5480cc24a289bdc64bdfed7",
+      "record_id": "85744541d9d883d299b2b528c2dadc00058ad44bf0af61df680186c3c2913320",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "bb36d805033ba8db6b4d95c31f4079e9b00b233a9598a3dfc7eac9d72f3a7a8f",
@@ -287,13 +287,13 @@
         ]
       },
       "result": {
-        "bytes": 33584,
+        "bytes": 33288,
         "file": "OIPSLT_Branches_PSAT_ThreeWindingTransformer_Test.npz",
         "format": "npz",
-        "sha256": "c9ad5087ba2fd024fd08125485676526e044a3981e05343639748a96cddea740"
+        "sha256": "10563c0401819a912552527602dd60895ad489d74be3a6f2ba0e49cdb27d28ff"
       },
       "run": {
-        "utc": "2026-12-24T20:15:20+00:00",
+        "utc": "2026-12-25T00:59:48+00:00",
         "modcheck": {
           "api": 1
         }
@@ -694,18 +694,18 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.444,
-      "steps": 1293,
-      "function_evaluations": 2344,
-      "jacobian_evaluations": 415,
-      "state_events": 21,
+      "cpu_time": 0.043,
+      "steps": 297,
+      "function_evaluations": 559,
+      "jacobian_evaluations": 54,
+      "state_events": 0,
       "time_events": 2,
-      "result_points": 546,
+      "result_points": 504,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 6.812496599974111,
-      "samples": 546,
+      "wall_time": 4.614485000027344,
+      "samples": 504,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -715,10 +715,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 52065,
+    "bytes": 37437,
     "record": {
       "schema": 1,
-      "record_id": "16b9ca42a85670706695cafa48cffc4045668a9bd7b05a876e75004e14f085dd",
+      "record_id": "b632339a5988211d164651be127bfd31080bdb2bd3853d6255573af4df7a7d7d",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "10ccd5b74b6899d763e3668b44480a7a429dea5eb9c695ffdab10d9ba3c3a686",
@@ -739,13 +739,13 @@
         ]
       },
       "result": {
-        "bytes": 52065,
+        "bytes": 37437,
         "file": "OIPSLT_Controls_CGMES_TG_GovHydroIEEE0_Test.npz",
         "format": "npz",
-        "sha256": "1faef9bcff15642963b96a077981289058ebaaddd78272439cf4a769614e43df"
+        "sha256": "8e61f83ca9316888f48f07ea303470e170d8144b7fb65a8444bccb7ca9dbe1d5"
       },
       "run": {
-        "utc": "2026-12-24T20:15:51+00:00",
+        "utc": "2026-12-25T00:59:53+00:00",
         "modcheck": {
           "api": 1
         }
@@ -1028,6 +1028,75 @@
     }
   },
   {
+    "name": "OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FaultRestart",
+    "model": "OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FaultRestart",
+    "variables": [
+      "gFM_GFL_IBR.out[10]",
+      "gFM_GFL_IBR.out[11]",
+      "gFM_GFL_IBR.out[12]",
+      "gFM_GFL_IBR.out[8]",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 3.66,
+      "steps": 430000,
+      "function_evaluations": 430000,
+      "jacobian_evaluations": 0,
+      "state_events": 0,
+      "time_events": 430000,
+      "result_points": 860001,
+      "kind": "dynamic",
+      "solver": "explicit Euler, step 1e-05 s",
+      "wall_time": 8.297387400176376,
+      "samples": 5001,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": false,
+      "step": 1e-05
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 151058,
+    "record": {
+      "schema": 1,
+      "record_id": "b336de19741ac93e3489c9c61eda9fd91d0e9133c19d7151d9274cf75e698e3d",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "01f0fd01954af666420f1f9ed5e0cffcf3d5e4ae0796a1cf109faa8a9ae1c0a9",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FaultRestart",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 151058,
+        "file": "OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FaultRestart.npz",
+        "format": "npz",
+        "sha256": "3a373e555f4068166411d0592d4ec9ba65b07f5c17ecbbd5de0c2e139aa96a62"
+      },
+      "run": {
+        "utc": "2026-12-25T01:00:03+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
     "name": "OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_FrequencyStep",
     "model": "OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FrequencyStep",
     "variables": [
@@ -1228,6 +1297,75 @@
       },
       "run": {
         "utc": "2026-12-24T20:17:45+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_SteadyStart",
+    "model": "OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_SteadyStart",
+    "variables": [
+      "gFM_GFL_IBR.out[10]",
+      "gFM_GFL_IBR.out[11]",
+      "gFM_GFL_IBR.out[12]",
+      "gFM_GFL_IBR.out[8]",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 6.51,
+      "steps": 580000,
+      "function_evaluations": 580000,
+      "jacobian_evaluations": 0,
+      "state_events": 0,
+      "time_events": 580000,
+      "result_points": 1160001,
+      "kind": "dynamic",
+      "solver": "explicit Euler, step 1e-05 s",
+      "wall_time": 10.637842199997976,
+      "samples": 5001,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": false,
+      "step": 1e-05
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 141718,
+    "record": {
+      "schema": 1,
+      "record_id": "d6213c5c6255477d3cd6981ee99e009b3a626fb76a7da1e69499eff04dd1c75a",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "7b866b13248f54c843fc73e42ca787dc95f8143c1028c3376eed699dd412d7a7",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_SteadyStart",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 141718,
+        "file": "OIPSLT_Controls_IEEE_CIGRE_GFM_GFL_SteadyStart.npz",
+        "format": "npz",
+        "sha256": "714b6232fbf473b49f4d7930d1dc8567d8d9a175accb1875c060241c40741f2e"
+      },
+      "run": {
+        "utc": "2026-12-25T01:00:15+00:00",
         "modcheck": {
           "api": 1
         }
@@ -2197,25 +2335,26 @@
     "name": "OIPSLT_Controls_PSAT_OEL_AVRTypeII_OEL_Test",
     "model": "OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test",
     "variables": [
-      "bus1.angle",
-      "bus2.angle",
-      "bus3.angle",
-      "bus4.angle",
+      "bus1.v",
+      "bus4.v",
+      "generator.vf",
+      "oXL.field_current.ifield",
+      "oXL.v_ref",
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.033,
-      "steps": 141,
-      "function_evaluations": 277,
-      "jacobian_evaluations": 74,
-      "state_events": 0,
+      "cpu_time": 1.04,
+      "steps": 3793,
+      "function_evaluations": 7708,
+      "jacobian_evaluations": 670,
+      "state_events": 25,
       "time_events": 2,
-      "result_points": 504,
+      "result_points": 554,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.8544389999005944,
-      "samples": 504,
+      "wall_time": 6.093578399857506,
+      "samples": 554,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -2225,13 +2364,13 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 14794,
+    "bytes": 18538,
     "record": {
       "schema": 1,
-      "record_id": "b298ffff9236b036bf36228dd56e4a049bed6920752f7ae2c558ec3467ab3b79",
+      "record_id": "0a1b14db6cab0f68cd5fe399555d4d5d1edcc04217883c360e92ee10aa2359ec",
       "executable": {},
       "experiment": {
-        "case_entry_sha256": "6dae8ca670324a2a1db5f44a08e7dbd46eecdf6c77038133b784adcd43a14865",
+        "case_entry_sha256": "40e5f15e2197380dbcba39b1baed619bcc19c0f55b1b31be46f6c3f79db517f3",
         "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
         "rtol_factor": 0.1
       },
@@ -2249,13 +2388,13 @@
         ]
       },
       "result": {
-        "bytes": 14794,
+        "bytes": 18538,
         "file": "OIPSLT_Controls_PSAT_OEL_AVRTypeII_OEL_Test.npz",
         "format": "npz",
-        "sha256": "4a3de189bafa39cee3489b650c21ea16c8c09db1aed971b9b6b8e127b58c8b44"
+        "sha256": "c71c888c7c16053e03ffdbe20a3f16ba3b2637bda92f103240ad35eece73b2e6"
       },
       "run": {
-        "utc": "2026-12-24T20:20:32+00:00",
+        "utc": "2026-12-25T01:00:22+00:00",
         "modcheck": {
           "api": 1
         }
@@ -7040,18 +7179,18 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.266,
-      "steps": 945,
-      "function_evaluations": 1584,
-      "jacobian_evaluations": 391,
-      "state_events": 30,
+      "cpu_time": 0.447,
+      "steps": 1404,
+      "function_evaluations": 2909,
+      "jacobian_evaluations": 525,
+      "state_events": 16,
       "time_events": 2,
-      "result_points": 5061,
+      "result_points": 5032,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.9243343002162874,
-      "samples": 5061,
+      "wall_time": 7.688134600175545,
+      "samples": 5032,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -7061,10 +7200,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 404229,
+    "bytes": 405933,
     "record": {
       "schema": 1,
-      "record_id": "7834286eda1171a8ea1e3327e593a1c2be90c883f954d5fa44be19cc34a2cad5",
+      "record_id": "487c7b5c2e37e3f35687e764106492bcc0f103884930c0845e395d1b98dc49cc",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "71ae7c924cef8c2019e206348894afbf12ea1788011589fa6a25ceb345fed204",
@@ -7085,13 +7224,13 @@
         ]
       },
       "result": {
-        "bytes": 404229,
+        "bytes": 405933,
         "file": "OIPSLT_Controls_PSSE_TG_WSIEG1.npz",
         "format": "npz",
-        "sha256": "5ea3899c5faa5dcdf295538b697cba4924451d6279685784f751b21a84008ca2"
+        "sha256": "73182e5333a39f8828cfddcaf20c12d91dcaa5968312abd9dad5da98d75cb693"
       },
       "run": {
-        "utc": "2026-12-24T20:29:34+00:00",
+        "utc": "2026-12-25T01:00:30+00:00",
         "modcheck": {
           "api": 1
         }
@@ -7323,6 +7462,77 @@
       },
       "run": {
         "utc": "2026-12-24T20:30:33+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSLT_Events_TestBreaker",
+    "model": "OpenIPSL.Tests.Events.TestBreaker",
+    "variables": [
+      "infiniteBusExt.P",
+      "infiniteBusExt.Q",
+      "infiniteBusPara.P",
+      "infiniteBusPara.Q",
+      "loadExt.v",
+      "loadPara.v",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.027,
+      "steps": 286,
+      "function_evaluations": 286,
+      "jacobian_evaluations": 248,
+      "state_events": 0,
+      "time_events": 19,
+      "result_points": 520,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 6.804317499976605,
+      "samples": 520,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 3606,
+    "record": {
+      "schema": 1,
+      "record_id": "c6746c1948b75cb1e2470760f2dd55f0e6a547f2be58e713f9470d1a8c03a765",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "8d3e4dc5e85eec2a0ef3521e499267fef31fa1d1cd9b9c735d5685f5fe5d06aa",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Tests.Events.TestBreaker",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3606,
+        "file": "OIPSLT_Events_TestBreaker.npz",
+        "format": "npz",
+        "sha256": "c248566fceaf4a183d03085d213fc5bc056dfd5a583e594276c1e381635a8f98"
+      },
+      "run": {
+        "utc": "2026-12-25T01:00:37+00:00",
         "modcheck": {
           "api": 1
         }
@@ -12018,6 +12228,77 @@
     }
   },
   {
+    "name": "OIPSLT_Machines_PSAT_InductiveMotorI_SIMBOpenline_Test",
+    "model": "OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test",
+    "variables": [
+      "infiniteBus.P",
+      "infiniteBus.Q",
+      "motorTypeI.P",
+      "motorTypeI.Q",
+      "motorTypeI.anglev",
+      "motorTypeI.v",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.005,
+      "steps": 106,
+      "function_evaluations": 178,
+      "jacobian_evaluations": 42,
+      "state_events": 0,
+      "time_events": 2,
+      "result_points": 504,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 5.5103833000175655,
+      "samples": 504,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 14828,
+    "record": {
+      "schema": 1,
+      "record_id": "57f01fdb11b0536aca4e7199f03e250b9f4cf6374a6876494cbe262f22032bcf",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "2d8e8f8ed3c4549c6902af0033ce5ae9af151b32a5356fb200c131d31ef24d7b",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Tests.Machines.PSAT.InductiveMotorI_SIMBOpenline_Test",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 14828,
+        "file": "OIPSLT_Machines_PSAT_InductiveMotorI_SIMBOpenline_Test.npz",
+        "format": "npz",
+        "sha256": "b05f76460ec9149c79bc92a335439e4138cb3a8ffc412f942d0f014bb7ceb32a"
+      },
+      "run": {
+        "utc": "2026-12-25T01:00:42+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
     "name": "OIPSLT_Machines_PSAT_InductiveMotorV_SIMBOpenline_Test",
     "model": "OpenIPSL.Tests.Machines.PSAT.InductiveMotorV_SIMBOpenline_Test",
     "variables": [
@@ -12031,17 +12312,17 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.013,
-      "steps": 3925,
-      "function_evaluations": 7817,
-      "jacobian_evaluations": 63,
+      "cpu_time": 0.007,
+      "steps": 207,
+      "function_evaluations": 382,
+      "jacobian_evaluations": 60,
       "state_events": 0,
       "time_events": 2,
       "result_points": 504,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.0731136999092996,
+      "wall_time": 4.588737600017339,
       "samples": 504,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
@@ -12052,10 +12333,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 21375,
+    "bytes": 16027,
     "record": {
       "schema": 1,
-      "record_id": "158ba35a24450b9cbd588f4698b9672ef6166fcf3ffbd08b67611e2ede986426",
+      "record_id": "a7881d8bf6bfe6a2cf0237ad1be83f702902294b9c02b0a8cdbdd855e8dd2ef1",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "6ba11eecab604f75879b63ad28c6d3168a859ef746508a9e092617790c919e39",
@@ -12076,13 +12357,13 @@
         ]
       },
       "result": {
-        "bytes": 21375,
+        "bytes": 16027,
         "file": "OIPSLT_Machines_PSAT_InductiveMotorV_SIMBOpenline_Test.npz",
         "format": "npz",
-        "sha256": "d7db6ab2e74605827d89f8460c4075a6f8173672ea38fc16f08e1fb8a811a64f"
+        "sha256": "c35f848ce24d2a374d5494587079c44d17abf9b76a341b54a78a4e5aab45c589"
       },
       "run": {
-        "utc": "2026-12-24T20:39:19+00:00",
+        "utc": "2026-12-25T01:00:47+00:00",
         "modcheck": {
           "api": 1
         }
@@ -14072,6 +14353,75 @@
     }
   },
   {
+    "name": "OIPSLT_NonElectrical_Nonlinear_Deadband2",
+    "model": "OpenIPSL.Tests.NonElectrical.Nonlinear.Deadband2",
+    "variables": [
+      "none.y",
+      "small.y",
+      "time",
+      "u.y",
+      "wide.y"
+    ],
+    "metrics": {
+      "cpu_time": 0.005,
+      "steps": 524,
+      "function_evaluations": 1139,
+      "jacobian_evaluations": 237,
+      "state_events": 0,
+      "time_events": 0,
+      "result_points": 502,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 6.363495199941099,
+      "samples": 502,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7928,
+    "record": {
+      "schema": 1,
+      "record_id": "dfd9cfb0f2550510ec8a76f02b6f2eff30498977e5746e243dad6302bf2134fb",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "3368f08a274db9c8f2d4b4e01d77f48835628d85b5d247f72cc315c05b778b50",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Tests.NonElectrical.Nonlinear.Deadband2",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7928,
+        "file": "OIPSLT_NonElectrical_Nonlinear_Deadband2.npz",
+        "format": "npz",
+        "sha256": "0f0ffd58f989c9ef113ac7b31fe7e67d4906d2a160cd0ef6adab35c1581d16f6"
+      },
+      "run": {
+        "utc": "2026-12-25T01:00:54+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
     "name": "OIPSLT_Renewable_PSSE_BESSPlant",
     "model": "OpenIPSL.Tests.Renewable.PSSE.BESSPlant",
     "variables": [
@@ -15751,27 +16101,30 @@
     }
   },
   {
-    "name": "OIPSLT_Solar_PowerFactory_PVD1",
-    "model": "OpenIPSL.Tests.Solar.PowerFactory.PVD1",
+    "name": "OIPSLT_Solar_PowerFactory_DIgSILENT_PV",
+    "model": "OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV",
     "variables": [
-      "elmVac.P",
-      "elmVac.Q",
-      "elmVac.v",
-      "time"
+      "pv_plant.generator.id_ref",
+      "pv_plant.generator.iq_ref",
+      "time",
+      "voltage_source.P",
+      "voltage_source.Q",
+      "voltage_source.f0",
+      "voltage_source.v"
     ],
     "metrics": {
-      "cpu_time": 0.008,
-      "steps": 691,
-      "function_evaluations": 1230,
-      "jacobian_evaluations": 260,
-      "state_events": 11,
+      "cpu_time": 0.01,
+      "steps": 746,
+      "function_evaluations": 1592,
+      "jacobian_evaluations": 187,
+      "state_events": 2,
       "time_events": 2,
-      "result_points": 2025,
+      "result_points": 508,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.0623935000039637,
-      "samples": 2025,
+      "wall_time": 6.368132800096646,
+      "samples": 508,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -15781,18 +16134,18 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 26919,
+    "bytes": 5525,
     "record": {
       "schema": 1,
-      "record_id": "27cdc8299b1949c7f26c6f3baeb83b4ff2e8f64e275e5ed09ea93189a2e16d66",
+      "record_id": "90ffddb3124fc09eb5cc75de4a72dac0ea87b74ea611678820fb319241e86913",
       "executable": {},
       "experiment": {
-        "case_entry_sha256": "f727c9f4d471f7af7a777fac792f0401dd733c079a665f478f0293ecda2527ad",
+        "case_entry_sha256": "aa53fb58358dec410cb6e78d8b103a671ee47a83623262186e9c2c5d8d8de2a4",
         "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
         "rtol_factor": 0.1
       },
       "model": {
-        "class": "OpenIPSL.Tests.Solar.PowerFactory.PVD1",
+        "class": "OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV",
         "libraries": [
           {
             "name": "OpenIPSL",
@@ -15805,13 +16158,13 @@
         ]
       },
       "result": {
-        "bytes": 26919,
-        "file": "OIPSLT_Solar_PowerFactory_PVD1.npz",
+        "bytes": 5525,
+        "file": "OIPSLT_Solar_PowerFactory_DIgSILENT_PV.npz",
         "format": "npz",
-        "sha256": "6e3d44f03344641006801fa4bb97942ecd180f2fba9fef5681952855800461dc"
+        "sha256": "acbb50fca1b0a02c27487a485b2fe006c5a548f19affe6cb830e48bf78cf3745"
       },
       "run": {
-        "utc": "2026-12-24T20:46:21+00:00",
+        "utc": "2026-12-25T01:01:00+00:00",
         "modcheck": {
           "api": 1
         }
@@ -16216,7 +16569,7 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.014,
+      "cpu_time": 0.016,
       "steps": 50,
       "function_evaluations": 50,
       "jacobian_evaluations": 44,
@@ -16226,7 +16579,7 @@
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 4.998716099886224,
+      "wall_time": 6.145703699905425,
       "samples": 505,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
@@ -16237,10 +16590,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 3409,
+    "bytes": 3407,
     "record": {
       "schema": 1,
-      "record_id": "9426eff2876c86fd0c75e1789c651fc60a32deac28afcf7df5ac73452900d555",
+      "record_id": "0cc857093b23c2d65287f79d47a6952890150cca881b81c38766caaaf147268c",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "94db055ef30fbc1a30d69b55445242b18ccaeb3bcd556b011405ff5a235416c2",
@@ -16261,13 +16614,13 @@
         ]
       },
       "result": {
-        "bytes": 3409,
+        "bytes": 3407,
         "file": "OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputConstant.npz",
         "format": "npz",
-        "sha256": "2a6ae0d7d06072d25bd9697eb0bcb60ec8c51e9093da8c439b4decfd04c0ce68"
+        "sha256": "e5ded876868d0f5752611812b4712ab8bc7f455be8a5266f5878fdb99e27d7c4"
       },
       "run": {
-        "utc": "2026-12-24T20:47:34+00:00",
+        "utc": "2026-12-25T01:01:06+00:00",
         "modcheck": {
           "api": 1
         }
@@ -16375,7 +16728,7 @@
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.235646199900657,
+      "wall_time": 3.432487200014293,
       "samples": 506,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
@@ -16386,10 +16739,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 12174,
+    "bytes": 12171,
     "record": {
       "schema": 1,
-      "record_id": "cfe0437613569fbc3d2874782f492630bd750022f4656a28d720b60504a5b1ab",
+      "record_id": "550b0fc19abd3b78ab397a01c5b1b40408ed8dc103b77f23cf716f38156a7d88",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "f95790e00df1241d31fd8ae48b8607d9380cf1e40a7c24e30e35b1001e1fce74",
@@ -16410,13 +16763,13 @@
         ]
       },
       "result": {
-        "bytes": 12174,
+        "bytes": 12171,
         "file": "OIPSLT_Sources_SourcesWithRealInputs_VoltageSourceReImInputVaryReal.npz",
         "format": "npz",
-        "sha256": "f1fa68d63d2568c3ec7faed89c3fdddfb6d54866a675f9e72899df9def4447de"
+        "sha256": "253ed44209c627ef304e9117d09e4d16eae158fd69df07b1fef6c5aa7bf615c2"
       },
       "run": {
-        "utc": "2026-12-24T20:47:43+00:00",
+        "utc": "2026-12-25T01:01:55+00:00",
         "modcheck": {
           "api": 1
         }
