@@ -179,8 +179,9 @@ macOS.</li>
 <h4>The fixed-step contract</h4>
 <p>
 An IEEE/CIGRE DLL is a discrete controller with a fixed base sample time (SCRX9: 0.005 s, GFM_GFL_IBR: 1e-5 s) that
-advances its states by exactly one sample per call of <code>Model_Outputs</code>. The wrappers therefore call the DLL
-once per sample in <code>when sample(0, Ts)</code>, with <code>Ts</code> read from the library: inputs are sampled at
+advances its states by exactly one sample per call of <code>Model_Outputs</code>. The wrappers therefore advance
+the DLL by one step per sample in <code>when sample(0, Ts)</code>, with <code>Ts</code> read from the library. Each step starts from the
+states the previous sample left, so a tool may evaluate a sample more than once. Inputs are sampled at
 the sample instants and outputs are held in between. Every sample is a time event, so variable-step solvers (DASSL,
 CVODE) step the DLL at exactly the same instants as a fixed-step solver; only the accuracy of the network solution
 between samples depends on the solver. Explicit Euler with step <code>Ts</code> is the cheapest choice for the EMT

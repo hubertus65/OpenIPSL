@@ -60,6 +60,8 @@ reference 0.03 pu, voltage reference 1 pu.</li>
 <code>gFM_GFL_IBR.out[11]</code> (P, MW) and <code>gFM_GFL_IBR.out[12]</code> (Q, Mvar).</li>
 <li>Look at 1.98-2.3 s for the waveforms and a wider window for P and Q. This is the point-of-connection voltage step
 case of the 2026 studies of Chang and Vanfretti.</li>
+<li>Start: the capacitors <code>c_a</code>, <code>c_b</code> and <code>c_c</code> of the converter's filter start at 0 V. The transformer
+does not determine their voltage, and tools would choose different values.</li>
 </ul>
 <p>
 Ported from <code>GFM.DYMOLA_GFL_Vstep</code> of <a href=\"https://github.com/OpenIPSL/OpenIPSL/pull/362\">OpenIPSL pull request #362</a>; StopTime 3 s as in

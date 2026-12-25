@@ -107,7 +107,7 @@ equation
         Text(extent={{-100,140},{100,100}}, textColor={0,0,255}, textString="%name")}),
     Documentation(info="<html>
 <p>
-The IEEE/CIGRE DLL model <strong>GFM-GFL-IBR-PWM-Model</strong> 1.1.0.0 as a sampled block. The inputs are handed to the DLL once per base sample in <code>when sample(0, Ts)</code> with the simulation time, <code>Ts</code> being read from the library, and the outputs are held between samples (zero-order hold), as in the host loop of the standard. Every sample is a time event, so every solver steps the DLL at the same instants; explicit Euler with the step <code>Ts</code> is the cheapest setting.
+The IEEE/CIGRE DLL model <strong>GFM-GFL-IBR-PWM-Model</strong> 1.1.0.0 as a sampled block. The DLL advances by one base sample in <code>when sample(0, Ts)</code> with the simulation time, <code>Ts</code> being read from the library, and the outputs are held between samples (zero-order hold), as in the host loop of the standard. Every sample is a time event, so every solver steps the DLL at the same instants; explicit Euler with the step <code>Ts</code> is the cheapest setting. Each call starts from the states the previous sample left (<code>pre(x_k)</code>), so a tool may evaluate a sample more than once.
 </p>
 <h4>Ports</h4>
 <p>
