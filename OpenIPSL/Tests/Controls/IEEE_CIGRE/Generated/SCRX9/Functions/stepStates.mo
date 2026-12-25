@@ -1,0 +1,31 @@
+within OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Functions;
+impure function stepStates "Advance the DLL by one base sample from given states, and read the states after it"
+  input Instance dll "DLL instance";
+  input Modelica.Units.SI.Time t "Simulation time handed to the DLL";
+  input Real u[:] "The 7 scalar inputs in the DLL's order and units, as for step";
+  input Integer ny "Number of scalar outputs to read (1)";
+  input Real xBefore[:] "The 6 states the step starts from";
+  output Real y[ny] "The 1 scalar outputs in the DLL's order and units, as for step";
+  output Integer status "Status of step, or that of setStates or getStates if one of them fails";
+  output Real x[size(xBefore, 1)] "States after the step: the states the next step starts from";
+protected
+  Integer statusStates "Status of setStates, then of getStates";
+algorithm
+  statusStates := setStates(dll, xBefore, size(xBefore, 1));
+  (y, status) := step(dll, t, u, ny);
+  if statusStates <> 0 then
+    status := statusStates;
+  end if;
+  (x, statusStates) := getStates(dll, size(xBefore, 1));
+  if statusStates <> 0 and (status == 0 or status == 1) then
+    status := statusStates;
+  end if;
+  annotation (Documentation(info="<html>
+<p>
+<a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Functions.setStates\">setStates</a>, <a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Functions.step\">step</a>, then <a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Functions.getStates\">getStates</a>, in this order.
+</p>
+<p>
+The result depends on the inputs only, so a call may be repeated. A tool is free to evaluate a <code>when</code>-equation more than once at one event, and Modelon Impact does; with <code>step</code> alone every evaluation would advance the DLL by one more base sample. Call it with <code>pre(x)</code> as <code>xBefore</code>. A model that keeps state outside the state arrays of the standard cannot be repeated this way.
+</p>
+</html>"));
+end stepStates;

@@ -20,7 +20,7 @@ provides the three-phase electromagnetic-transient (EMT) network pieces needed t
 <p>
 The DLL integrates its own discrete states with a fixed base sample time of 1e-5 s
 (<code>Model_Info.FixedStepBaseSampleTime</code>). The converter model reads that value through
-<code>Functions.sampleTime()</code> and calls <code>Functions.step()</code> once per sample in a
+<code>Functions.sampleTime()</code> and calls <code>Functions.stepStates()</code> in a
 <code>when sample(0, Ts)</code> clause; the outputs are held between samples. Any solver therefore sees one time event
 every 10 microseconds. Fixed-step explicit Euler with a 1e-5 s step is the cheapest setting and the one written in the
 experiment annotations of the tests in

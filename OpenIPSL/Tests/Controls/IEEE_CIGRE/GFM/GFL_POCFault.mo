@@ -1,7 +1,10 @@
 within OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM;
 model GFL_POCFault "Converter through the wye-delta transformer to the 230 kV grid: three-phase fault at the point of connection at 3 s"
   extends Modelica.Icons.Example;
-  OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.GFM_GFL_IBR gFM_GFL_IBR annotation (Placement(transformation(rotation=0,
+  OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.GFM_GFL_IBR gFM_GFL_IBR(
+    c_a(v(fixed=true)),
+    c_b(v(fixed=true)),
+    c_c(v(fixed=true))) annotation (Placement(transformation(rotation=0,
           extent={{-86,-20},{-46,20}})));
   Modelica.Blocks.Sources.Constant Qref(k=0.07)
     annotation (Placement(transformation(extent={{-132,-6},{-120,6}})));
