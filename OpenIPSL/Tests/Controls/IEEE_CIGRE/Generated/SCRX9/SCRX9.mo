@@ -32,7 +32,7 @@ block SCRX9 "SCRX9 - Bus fed or Solid Fed Static Exciter (SCRX9 1.1.0.0): one DL
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
   Real u[7](unit={"1", "1", "1", "1", "1", "1", "1"}) "The 7 scalar inputs handed to the DLL at the last call, in its order and units";
   Integer status(start=0, fixed=true) "Return code of the last DLL step: 0 ok, 1 message, 2 error, -1 no instance, -2 size mismatch";
-  discrete Real x[if statesOutput then 6 else 0] "DLL states after the latest DLL call: the states the next call starts from (double, then float, then int states; only with statesOutput = true)";
+  Real x[if statesOutput then 6 else 0] "DLL states after the latest DLL call: the states the next call starts from (double, then float, then int states; only with statesOutput = true)";
 protected
   Instance dll=Instance(parameterVector, u_start, y_start, simToolMode, x_start) "One DLL instance";
   discrete Real y_k[1](start=y_start, each fixed=true, unit={"1"}) "Scalar outputs of the last DLL call, DLL order";

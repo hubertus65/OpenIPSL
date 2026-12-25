@@ -24,7 +24,7 @@ model GFM_GFL_IBR "Three-phase EMT inverter driven by the EPRI GFM-GFL-IBR-PWM r
   Instance dll=Instance(dllParameterVector, initialInputs, initialOutputs, 1, x_start) "DLL instance (SimTool_EMT_RMS_Mode = 1, EMT)";
   discrete Real out[12](start=initialOutputs, each fixed=true) "DLL outputs held between samples: Ea, Eb, Ec (kV), Idref, Id, Iqref, Iq, Vd, Vq (pu), Freq_pll (Hz), Pout (MW), Qout (Mvar)";
   Integer status(start=0, fixed=true) "Return code of the last DLL step: 0 ok, 1 message, 2 error, -1 no instance, -2 size mismatch";
-  discrete Real x[if statesOutput then 36 else 0] "DLL states after the latest DLL call, i.e. the states the next call starts from (only with statesOutput = true)";
+  Real x[if statesOutput then 36 else 0] "DLL states after the latest DLL call, i.e. the states the next call starts from (only with statesOutput = true)";
 protected
   discrete Real xDLL[36] "DLL states after the latest DLL call; the next call starts from them, so a repeated evaluation of a sample gives the same result";
 public
