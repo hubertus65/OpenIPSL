@@ -1,53 +1,52 @@
 # Library tests in Dymola, OpenModelica and Modelon Impact: overview
 
-2026-12-24. All 231 runnable models of `OpenIPSL.Tests` on `dev/Impact`, with no change to a model in this round. Dymola 2027x (Dassl),
-OpenModelica 1.27.1 (dassl) and Modelon Impact (CVode), MSL 4.0.0, relative tolerance 1e-6 or the model's own if tighter. The ten tests
-that ask for explicit Euler at 1e-5 s run with it in all three tools. The reference is Dymola at a tenth of the tolerance.
+2026-12-25, after the fixes of round 4. All 232 runnable models of `OpenIPSL.Tests` on `dev/Impact`. Dymola 2027x (Dassl),
+OpenModelica 1.27.1 (dassl) and Modelon Impact (CVode), MSL 4.0.0, relative tolerance 1e-6 or the model's own if tighter. The twelve
+tests that ask for explicit Euler at 1e-5 s run with it in all three tools. The reference is Dymola at a tenth of the tolerance.
 
-**Agreement is not verification.** The three tools read the same model, so they agree on its errors as well. 62 of the 231 tests use only
-component classes that a comparison with PSAT or PSS/E covers (a search by name); of the 184 classes the tests use, 50 are covered.
-Known cases of agreement on a wrong result: `GovHydroIEEE0_Test`, where the governor starts at -1.0 pu and the machine loses synchronism (M52),
-and `InductiveMotorV`, which starts away from its power flow (M48). Their references, and that of `WSIEG1` (M33), are provisional: a correct
-fix will show up as a regression.
+**Agreement is not verification.** The three tools read the same model, so they agree on its errors as well. 62 of the 231 tests of
+2026-12-24 use only component classes that a comparison with PSAT or PSS/E covers (a search by name); of the 184 classes the tests use, 50 are covered.
 
 ## Result
 
-| | Dymola | OpenModelica | Impact |
-|---|---|---|---|
-| Result, compared with the reference | 224 references | 221 | 210 |
-| - agrees within 1 % of the range | | 198 | 188 |
-| - differs | | 21 | 18 |
-| - differs, and a bus stays at zero voltage | | 2 | 4 |
-| Runs, but there is no reference | 2 | 3 | 1 |
-| No result | 5 | 7 | 20 |
+| | Dymola | OpenModelica | Impact | Impact before the fixes |
+|---|---|---|---|---|
+| Result, compared with the reference | 229 references | 226 | 217 | 210 |
+| - agrees within 1 % of the range | | 209 | 207 | 188 |
+| - differs | | 17 | 6 | 18 |
+| - differs, and a bus stays at zero voltage | | 0 | 4 | 4 |
+| Runs, but there is no reference | 1 | 2 | 1 | 1 |
+| No result | 2 | 4 | 14 | 20 |
 
-In 168 tests all three agree. Dymola's five are two models outside the library (M31) and three that fail (M32, M45, M46). It runs
-`InductiveMotorI` and `DIgSILENT_PV`, but starts them from a wrong solution (M48, M37), so their results are not kept as references.
+In 191 tests all three agree; before the fixes it was 168 of 231. Dymola has no result for `IEEE13` (M45) and `WT_Test` of PSAT (M46).
+It runs `PVD1` but trips the plant late (M54), so that result is not kept as a reference.
 
-## Why OpenModelica differs, 23 tests
+What the fixes changed: the compiled IEEE/CIGRE models (M34), the `WSIEG1` deadband (M33), the start of `GovHydroIEEE0` (M52), of the PSAT
+motors (M48) and of the PowerFactory PV plant (M36, M37), the tap changer (M35), and the data of four tests or test bases (M31, M32, M40, M41).
+
+## Why OpenModelica differs, 17 tests
 
 | Tests | Cause |
 |---|---|
 | 4 | Output grid. OpenModelica stores a peak after an event at other instants. With ten times the output points it agrees |
 | 3 | `GGOV1` with a transport lag shorter than the output interval (M51). Agrees with ten times the output points |
 | 7 | Tolerance. Agrees at 1e-8 |
-| 5 | The fault with R = X = 2e-16 is never cleared (M41). Agrees with 1e-6 |
 | 2 | Hidden state of `SimpleLagLim`, in `MNLEX2` and `PSSTypeI` (M39) |
-| 2 | `WSIEG1` deadband (M33), GE turbine start (M38) |
+| 1 | GE turbine start (M38) |
 
 Three more agree only with `--tearingMethod=minimalTearing`, which the case list sets: `IEEE4`, `IEEE4_MonoTri`, `AVRTypeII_OEL_Test` (M50).
+The checks with more output points and at 1e-8 are those of 2026-12-24; these tests did not change since.
 
-## Why Impact differs, 22 tests, or has no result, 20 tests
+## Why Impact differs, 10 tests, or has no result, 14 tests
 
 | Tests | Cause |
 |---|---|
-| 11 | Compiled IEEE/CIGRE models are called many times per sample (M34; shown for `SCRX9`, likely for the others) |
 | 11 | Second solution of the network after a fault, or no solution found there (M29, M42) |
-| 4 | Does not compile: `ESURRY` (M17), `DIgSILENT_PV` and `PVD1` (M36), `WT4E1` (M47) |
-| 3 | `REECA1` stops during the voltage dip (M43) |
-| 3 | Tolerance: `TCSC_Test`, `Order3test2_TG`, `AVRTypeII_OEL_Test`. Agree at 1e-8 |
-| 2 | A `when` with `reinit` that depends on the event iteration: ULTC (M35), bus frequency (M49) |
-| 8 | Others: M31 (two tests), M32, M33, M39, M44, M45, M46 |
+| 3 | `REECA1` and a relay test stop during the voltage dip (M43) |
+| 2 | Does not compile: `ESURRY` (M17), `WT4E1` (M47) |
+| 3 | Tolerance: `TCSC_Test`, `Order3test2_TG`, and `SCRX9_vs_SCRX` in the difference of two bus voltages (range 0.003 pu). Agree at 1e-8 |
+| 1 | A `when` with `reinit` that depends on the event iteration: bus frequency (M49) |
+| 4 | Others: M39, M44, M45, M46 |
 
 ## Sensitive to the tolerance in Dymola
 
@@ -65,39 +64,41 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 
 | Test | Dymola | OpenModelica | Impact | Cause |
 |---|---|---|---|---|
-| Banks.PSSE.CSVGN1 | reference | agrees 0.01% | agrees 0.00% |  |
-| Branches.Generic.ULTC | reference | agrees 0.00% | differs 60.00% | M35 |
+| Banks.PSSE.CSVGN1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Branches.Generic.ULTC | reference | agrees 0.00% | agrees 0.00% |  |
 | Branches.PSAT.PhaseShiftingTransformer_Test | reference | differs 1.51% | agrees 0.00% | OpenModelica, tolerance: agrees at 1e-8 |
-| Branches.PSAT.ThreeWindingTransformer_Test | reference | agrees 0.06% | agrees 0.01% |  |
+| Branches.PSAT.ThreeWindingTransformer_Test | reference | agrees 0.46% | agrees 0.07% |  |
 | Branches.PSAT.TwoWindingTransformer_Test | reference | agrees 0.00% | agrees 0.00% |  |
-| Branches.PSSE.TwoWindingTransformer | reference | agrees 0.01% | agrees 0.00% |  |
+| Branches.PSSE.TwoWindingTransformer | reference | agrees 0.01% | agrees 0.01% |  |
 | Buses.PVBus_SMIBPSAT | reference | agrees 0.00% | differs 1500.05% | M29 |
 | Buses.PVBus_SMIBPSAT_SmoothFault | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.CGMES.ES.ExcSEXS | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.CGMES.TG.GovHydroIEEE0_Test | reference | agrees 0.04% | agrees 0.55% | M52: agreement on a result that makes no sense |
+| Controls.CGMES.ES.ExcSEXS | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.CGMES.TG.GovHydroIEEE0_Test | reference | agrees 0.01% | agrees 0.00% |  |
 | Controls.IEEE_CIGRE.GFM.Components.EMTPTransformerZeroSeq | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.IEEE_CIGRE.GFM.Components.SmoothShortFault | reference | agrees 0.01% | agrees 0.01% |  |
-| Controls.IEEE_CIGRE.GFM.GFL_Fault | reference | agrees 0.08% | differs 198.05% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFL_FaultPSCAD | reference | agrees 0.01% | differs 136.17% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFL_FrequencyStep | reference | agrees 0.04% | differs 191.65% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFL_POCFault | reference | agrees 0.03% | differs 208.93% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFL_PowerRamp | reference | agrees 0.04% | differs 192.54% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFL_VoltageStep | reference | agrees 0.04% | differs 192.26% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFM_EMTPFault | reference | agrees 0.04% | differs 344.91% | M34 |
-| Controls.IEEE_CIGRE.GFM.GFM_EMTPFull | reference | agrees 0.06% | differs 193.51% | M34 |
-| Controls.IEEE_CIGRE.Generated.GFM_GFL_IBR_PWM_Model.Examples.OpenLoop | reference | agrees 0.00% | differs 257.77% | M34 |
+| Controls.IEEE_CIGRE.GFM.GFL_Fault | reference | agrees 0.08% | agrees 0.08% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_FaultPSCAD | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_FaultRestart | reference | agrees 0.00% | agrees 0.00% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_FrequencyStep | reference | agrees 0.04% | agrees 0.04% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_POCFault | reference | agrees 0.03% | agrees 0.03% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_PowerRamp | reference | agrees 0.04% | agrees 0.04% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_SteadyStart | reference | agrees 0.00% | agrees 0.00% |  |
+| Controls.IEEE_CIGRE.GFM.GFL_VoltageStep | reference | agrees 0.04% | agrees 0.04% |  |
+| Controls.IEEE_CIGRE.GFM.GFM_EMTPFault | reference | agrees 0.04% | agrees 0.04% |  |
+| Controls.IEEE_CIGRE.GFM.GFM_EMTPFull | reference | agrees 0.06% | agrees 0.06% |  |
+| Controls.IEEE_CIGRE.Generated.GFM_GFL_IBR_PWM_Model.Examples.OpenLoop | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.IEEE_CIGRE.Generated.SCRX9.Examples.OpenLoop | reference | agrees, constant | agrees, constant |  |
-| Controls.IEEE_CIGRE.SCRX9.SCRX9 | reference | agrees 0.00% | differs 103.07% | M34 |
-| Controls.IEEE_CIGRE.SCRX9.SCRX9_vs_SCRX | reference | agrees 0.11% | differs 6012.17% | M34 |
+| Controls.IEEE_CIGRE.SCRX9.SCRX9 | reference | agrees 0.01% | agrees 0.17% |  |
+| Controls.IEEE_CIGRE.SCRX9.SCRX9_vs_SCRX | reference | agrees 0.11% | differs 1.64% | Impact tolerance: agrees at 1e-8 |
 | Controls.PSAT.AVR.AVRTypeIII_BusFed_off | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSAT.AVR.AVRTypeIII_BusFed_on | reference | agrees 0.01% | agrees 0.00% |  |
 | Controls.PSAT.AVR.AVRTypeII_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSAT.AVR.AVRTypeII_SimpleLagLim | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSAT.AVR.AVRTypeII_Test | reference | agrees 0.02% | agrees 0.01% |  |
 | Controls.PSAT.AVR.AVRTypeI_Test | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSAT.OEL.AVRTypeII_OEL_Test | reference | agrees 0.47% | differs 22.06% | M40, nothing happens in this test |
+| Controls.PSAT.OEL.AVRTypeII_OEL_Test | reference | agrees 0.00% | agrees 0.02% |  |
 | Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSAT.PSS.PSSTypeIII_SimpleLagLim | reference | agrees 0.01% | agrees 0.00% | M39, hidden state 29 % off at single instants |
+| Controls.PSAT.PSS.PSSTypeIII_SimpleLagLim | reference | agrees 0.01% | agrees 0.00% |  |
 | Controls.PSAT.PSS.PSSTypeI_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSAT.PSS.PSSTypeI_SimpleLagLim | reference | differs 8.77% | agrees 0.12% | M39, hidden state only (Impact 40 % at single instants) |
 | Controls.PSAT.TG.TGTypeIII_test | reference | agrees 0.00% | agrees 0.00% |  |
@@ -106,63 +107,63 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Controls.PSAT.TG.TGTypeI_test | reference | agrees 0.00% | agrees 0.02% |  |
 | Controls.PSAT.TG.TGTypeVI_test | reference | agrees 0.02% | agrees 0.07% |  |
 | Controls.PSAT.TG.TGTypeV_test | reference | agrees 0.01% | agrees 0.02% |  |
-| Controls.PSSE.COMP.IEEEVC | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.PSSE.ES.AC7B | reference | agrees 0.00% | agrees 0.04% |  |
-| Controls.PSSE.ES.AC8B | reference | agrees 0.00% | agrees 0.01% |  |
-| Controls.PSSE.ES.DC4B | reference | agrees 0.77% | agrees 0.00% |  |
-| Controls.PSSE.ES.ESAC1A | reference | agrees 0.69% | agrees 0.00% |  |
-| Controls.PSSE.ES.ESAC2A | reference | agrees 0.00% | agrees 0.01% |  |
-| Controls.PSSE.ES.ESDC1A | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.ESDC2A | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.ESST1A | reference | agrees 0.84% | agrees 0.00% |  |
-| Controls.PSSE.ES.ESST2A | reference | agrees 0.00% | agrees 0.01% |  |
-| Controls.PSSE.ES.ESST4B | reference | agrees 0.00% | agrees 0.00% |  |
+| Controls.PSSE.COMP.IEEEVC | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.AC7B | reference | agrees 0.01% | agrees 0.04% |  |
+| Controls.PSSE.ES.AC8B | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.DC4B | reference | agrees 0.77% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESAC1A | reference | agrees 0.69% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESAC2A | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESDC1A | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESDC2A | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESST1A | reference | agrees 0.83% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESST2A | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.ESST4B | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSSE.ES.ESURRY | reference | no result | no result | M17, M47 |
-| Controls.PSSE.ES.EXAC1 | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.EXAC2 | reference | agrees 0.44% | agrees 0.00% |  |
-| Controls.PSSE.ES.EXBAS | reference | agrees 0.01% | agrees 0.00% |  |
+| Controls.PSSE.ES.EXAC1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.EXAC2 | reference | agrees 0.44% | agrees 0.01% |  |
+| Controls.PSSE.ES.EXBAS | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSSE.ES.EXNI | reference | differs 4.19% | agrees 0.01% | OpenModelica, output grid: agrees with ten times the output points |
-| Controls.PSSE.ES.EXST1 | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.PSSE.ES.EXST1Limits | reference | agrees 0.00% | agrees 0.01% |  |
-| Controls.PSSE.ES.IEEET1 | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.IEEET2 | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.IEEEX1 | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.ES.SCRX | reference | agrees 0.52% | agrees 0.00% |  |
-| Controls.PSSE.ES.SEXS | reference | agrees 0.00% | agrees 0.00% |  |
+| Controls.PSSE.ES.EXST1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.EXST1Limits | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.IEEET1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.IEEET2 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.IEEEX1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.ES.SCRX | reference | agrees 0.52% | agrees 0.01% |  |
+| Controls.PSSE.ES.SEXS | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSSE.ES.ST5B | reference | differs 8.65% | agrees 0.09% | OpenModelica, output grid: agrees with ten times the output points |
-| Controls.PSSE.ES.URST5T | reference | agrees 0.01% | agrees 0.00% |  |
+| Controls.PSSE.ES.URST5T | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSSE.PSS.IEEEST | reference | differs 3.79% | agrees 0.12% | OpenModelica, output grid: agrees with ten times the output points |
-| Controls.PSSE.PSS.PSS2A | reference | no result | agrees 0.01% | M47 |
+| Controls.PSSE.PSS.PSS2A | reference | no result | agrees 0.02% | M47 |
 | Controls.PSSE.PSS.PSS2B | reference | agrees 0.92% | agrees 0.01% |  |
 | Controls.PSSE.Relays.TestFRQTPATLogic | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.Relays.TestFRQTPATSyncGen | reference | agrees 0.00% | differs 23.77% | M49, frequency signal only |
+| Controls.PSSE.Relays.TestFRQTPATSyncGen | reference | agrees 0.01% | differs 23.78% | M49, frequency signal only |
 | Controls.PSSE.Relays.TestVTGTPATGeneratorBreaker | reference | agrees 0.00% | no result | M43 |
 | Controls.PSSE.Relays.TestVTGTPATLogic | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.Relays.TestVTGTPATSyncGen | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.TG.GAST | reference | agrees 0.01% | agrees 0.00% |  |
+| Controls.PSSE.Relays.TestVTGTPATSyncGen | reference | agrees 0.02% | agrees 0.02% |  |
+| Controls.PSSE.TG.GAST | reference | agrees 0.01% | agrees 0.01% |  |
 | Controls.PSSE.TG.GGOV1 | reference | agrees 0.07% | agrees 0.02% |  |
-| Controls.PSSE.TG.GGOV1DU | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.GGOV1DUDroopGovernorOutput | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.GGOV1DULoadLimit | reference | differs 1.44% | agrees 0.12% | M51 |
-| Controls.PSSE.TG.GGOV1DUPade | reference | agrees 0.02% | agrees 0.00% |  |
+| Controls.PSSE.TG.GGOV1DU | reference | agrees 0.02% | agrees 0.01% |  |
+| Controls.PSSE.TG.GGOV1DUDroopGovernorOutput | reference | agrees 0.02% | agrees 0.01% |  |
+| Controls.PSSE.TG.GGOV1DULoadLimit | reference | differs 1.46% | agrees 0.12% | M51 |
+| Controls.PSSE.TG.GGOV1DUPade | reference | agrees 0.02% | agrees 0.01% |  |
 | Controls.PSSE.TG.GGOV1DUTurbineRating | reference | agrees 0.09% | agrees 0.03% |  |
 | Controls.PSSE.TG.GGOV1Diesel | reference | differs 1.41% | agrees 0.06% | M51 |
-| Controls.PSSE.TG.GGOV1DroopValveStroke | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.GGOV1LoadLimit | reference | differs 1.44% | agrees 0.12% | M51 |
-| Controls.PSSE.TG.GGOV1Pade | reference | agrees 0.02% | agrees 0.00% |  |
+| Controls.PSSE.TG.GGOV1DroopValveStroke | reference | agrees 0.02% | agrees 0.01% |  |
+| Controls.PSSE.TG.GGOV1LoadLimit | reference | differs 1.45% | agrees 0.12% | M51 |
+| Controls.PSSE.TG.GGOV1Pade | reference | agrees 0.02% | agrees 0.01% |  |
 | Controls.PSSE.TG.GGOV1TurbineRating | reference | agrees 0.04% | agrees 0.03% |  |
-| Controls.PSSE.TG.HYGOV | reference | agrees 0.32% | agrees 0.26% |  |
-| Controls.PSSE.TG.IEEEG1 | reference | agrees 0.03% | agrees 0.04% |  |
-| Controls.PSSE.TG.IEEEG2 | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.PSSE.TG.IEESGO | reference | agrees 0.18% | agrees 0.00% |  |
-| Controls.PSSE.TG.TGOV1 | reference | agrees 0.01% | agrees 0.00% |  |
-| Controls.PSSE.TG.WEHGOV | reference | agrees 0.09% | agrees 0.03% |  |
-| Controls.PSSE.TG.WPIDHY | reference | agrees 0.02% | agrees 0.00% |  |
-| Controls.PSSE.TG.WSIEG1 | reference | differs 130.25% | no result | M33, reference of a governor that does not regulate |
-| Controls.PSSE.UEL.MNLEX2 | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.UEL.MNLEX2_LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
+| Controls.PSSE.TG.HYGOV | reference | agrees 0.33% | agrees 0.25% |  |
+| Controls.PSSE.TG.IEEEG1 | reference | agrees 0.04% | agrees 0.04% |  |
+| Controls.PSSE.TG.IEEEG2 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.TG.IEESGO | reference | agrees 0.18% | agrees 0.01% |  |
+| Controls.PSSE.TG.TGOV1 | reference | agrees 0.01% | agrees 0.01% |  |
+| Controls.PSSE.TG.WEHGOV | reference | agrees 0.07% | agrees 0.03% |  |
+| Controls.PSSE.TG.WPIDHY | reference | agrees 0.02% | agrees 0.01% |  |
+| Controls.PSSE.TG.WSIEG1 | reference | agrees 0.02% | agrees 0.01% |  |
+| Controls.PSSE.UEL.MNLEX2 | reference | agrees 0.02% | agrees 0.02% |  |
+| Controls.PSSE.UEL.MNLEX2_LagLimWindupGuard | reference | agrees 0.02% | agrees 0.02% |  |
 | Controls.PSSE.UEL.MNLEX2_SimpleLagLim | reference | differs 60.21% | differs 60.21% | M39, hidden state only |
-| Events.TestBreaker | no result | no result | no result | M32 |
+| Events.TestBreaker | reference | agrees 0.00% | agrees 0.00% |  |
 | FACTS.PSAT.STATCOM_LagLimWindupGuard | reference | agrees 0.06% | agrees 0.10% |  |
 | FACTS.PSAT.STATCOM_SimpleLagLim | reference | agrees 0.01% | agrees 0.06% |  |
 | FACTS.PSAT.TCSC_LagLimWindupGuard | reference | agrees 0.01% | agrees 0.09% |  |
@@ -170,8 +171,6 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | FACTS.PSAT.tcsc_alpha_4bus | reference | agrees 0.02% | agrees 0.02% |  |
 | FACTS.STATCOM_Test | reference | agrees 0.00% | agrees 0.00% |  |
 | FACTS.TCSC_Test | reference | differs 2.32% | differs 12.23% | sensitive: Dymola moves by 3.3 % between two tolerances; both agree at 1e-8 |
-| GFCs.GFMs.Limiters.Plimiter | no result | no result | no result | M31 |
-| GFCs.GFMs.Limiters.Qlimiter | no result | no result | no result | M31 |
 | GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.LPFilt | reference | agrees 0.00% | agrees 0.00% |  |
 | GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.PFdrpScheme | reference | agrees 0.00% | agrees 0.00% |  |
 | GFCs.GFMs.REGFMA1.Components.BasicComponentsAndCntrlSchemes.Pfbasic | reference | agrees 0.00% | agrees 0.00% |  |
@@ -228,8 +227,8 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Loads.PSAT.LoadTestZip | reference | agrees 0.23% | agrees 0.15% |  |
 | Loads.PSAT.LoadTestZipJimma | reference | differs 3.13% | agrees 0.20% | OpenModelica, tolerance: agrees at 1e-8; Dymola moves by 2.8 % too |
 | Machines.PSAT.InductiveMotorIII_SIMBOpenline_Test | reference | agrees 0.00% | agrees 0.00% |  |
-| Machines.PSAT.InductiveMotorI_SIMBOpenline_Test | no result | runs | runs | M48: Dymola wrong, the other two agree |
-| Machines.PSAT.InductiveMotorV_SIMBOpenline_Test | reference | agrees 0.04% | agrees 0.02% | M48: agreement, probably on a wrong solution |
+| Machines.PSAT.InductiveMotorI_SIMBOpenline_Test | reference | agrees 0.02% | agrees 0.03% |  |
+| Machines.PSAT.InductiveMotorV_SIMBOpenline_Test | reference | agrees 0.00% | agrees 0.00% |  |
 | Machines.PSAT.Order2test2 | reference | agrees 0.00% | agrees 0.00% |  |
 | Machines.PSAT.Order2test2_perturbation | reference | agrees 0.04% | agrees 0.27% |  |
 | Machines.PSAT.Order3test2 | reference | agrees 0.07% | agrees 0.94% |  |
@@ -244,18 +243,19 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Machines.PSAT.Order5Type2test2_AVR | reference | differs 1.41% | agrees 0.36% | OpenModelica, tolerance: agrees at 1e-8; Dymola moves by 1.9 % too |
 | Machines.PSAT.Order5test2 | reference | agrees 0.02% | agrees 0.02% |  |
 | Machines.PSAT.Order6test2 | reference | agrees 0.00% | agrees 0.01% |  |
-| Machines.PSSE.CIM5 | reference | agrees 0.01% | agrees 0.00% |  |
+| Machines.PSSE.CIM5 | reference | agrees 0.01% | agrees 0.01% |  |
 | Machines.PSSE.CIM5Startup | reference | agrees 0.01% | agrees 0.01% |  |
 | Machines.PSSE.CIM6 | reference | agrees 0.01% | no result | M44 |
 | Machines.PSSE.CIM6Startup | reference | agrees 0.01% | agrees 0.01% |  |
 | Machines.PSSE.GENCLS | reference | agrees 0.03% | agrees 0.07% |  |
-| Machines.PSSE.GENROE | reference | agrees 0.01% | agrees 0.00% |  |
-| Machines.PSSE.GENROU | reference | agrees 0.01% | agrees 0.00% |  |
-| Machines.PSSE.GENSAE | reference | agrees 0.01% | agrees 0.00% |  |
-| Machines.PSSE.GENSAL | reference | agrees 0.01% | agrees 0.00% |  |
+| Machines.PSSE.GENROE | reference | agrees 0.01% | agrees 0.01% |  |
+| Machines.PSSE.GENROU | reference | agrees 0.01% | agrees 0.01% |  |
+| Machines.PSSE.GENSAE | reference | agrees 0.01% | agrees 0.01% |  |
+| Machines.PSSE.GENSAL | reference | agrees 0.01% | agrees 0.01% |  |
 | Machines.PSSE.GENTPJ | reference | agrees 0.02% | agrees 0.01% |  |
 | NonElectrical.Continuous.LagLimWindupGuard | reference | agrees 0.00% | agrees 0.00% |  |
 | NonElectrical.Continuous.PI_No_Windup | reference | agrees 0.00% | agrees 0.00% |  |
+| NonElectrical.Nonlinear.Deadband2 | reference | agrees 0.00% | agrees 0.00% |  |
 | Renewable.PSSE.BESSPlant | reference | agrees 0.28% | agrees 0.01% |  |
 | Renewable.PSSE.PVPlant | reference | agrees 0.01% | agrees 0.01% |  |
 | Renewable.PSSE.PVPlantSolarIrradiance | reference | agrees 0.01% | agrees 0.16% |  |
@@ -276,19 +276,19 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Renewable.PSSE.UnitTests.REGCA1.REGCA1IqRateLimitNeg | reference | agrees 0.00% | agrees 0.00% |  |
 | Renewable.PSSE.UnitTests.REGCA1.REGCA1RampLimit | reference | agrees 0.00% | agrees 0.00% |  |
 | Renewable.PSSE.WindPlant | reference | agrees 0.02% | agrees 0.00% |  |
-| Solar.PSAT.SolarPQTest | reference | agrees 0.01% | agrees 0.10% |  |
+| Solar.PSAT.SolarPQTest | reference | agrees 0.04% | agrees 0.12% |  |
 | Solar.PSAT.SolarPVTest | reference | agrees 0.13% | agrees 0.13% |  |
-| Solar.PowerFactory.DIgSILENT_PV | no result | runs | no result | M36, M37: Dymola starts wrong |
-| Solar.PowerFactory.PVD1 | reference | agrees 0.00% | no result | M36 |
+| Solar.PowerFactory.DIgSILENT_PV | reference | agrees 0.00% | agrees 0.00% |  |
+| Solar.PowerFactory.PVD1 | runs late | runs late | runs | M54: Dymola and OpenModelica trip late, Impact is right |
 | Sources.SourcesBehindImpedance.VSource | reference | agrees 0.00% | agrees 0.00% |  |
 | Sources.SourcesBehindImpedance.VSourceIO | reference | agrees 0.00% | agrees 0.00% |  |
 | Sources.SourcesBehindImpedance.VSourceIO_StartFromExternal_using_RealExpression | reference | agrees 0.00% | agrees 0.00% |  |
 | Sources.SourcesBehindImpedance.VSourceIO_StartFromExternal_using_VSIO_outputs | reference | agrees 0.00% | agrees 0.00% |  |
-| Sources.SourcesWithRealInputs.CurrentSourceReImInputConstant | reference | zero voltage 100.00% | zero voltage 536.90% | M41, M42 |
-| Sources.SourcesWithRealInputs.VoltageSourceReImInputConstant | reference | zero voltage 100.00% | agrees 0.00% | M41 |
-| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryImag | reference | differs 97.83% | agrees 0.00% | M41 |
-| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryReal | reference | differs 100.00% | agrees 0.00% | M41 |
-| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryRealAndImag | reference | differs 93.39% | agrees 0.00% | M41 |
+| Sources.SourcesWithRealInputs.CurrentSourceReImInputConstant | reference | agrees 0.03% | zero voltage 536.90% | M42 |
+| Sources.SourcesWithRealInputs.VoltageSourceReImInputConstant | reference | agrees 0.00% | agrees 0.00% |  |
+| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryImag | reference | agrees 0.01% | agrees 0.01% |  |
+| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryReal | reference | agrees 0.00% | agrees 0.00% |  |
+| Sources.SourcesWithRealInputs.VoltageSourceReImInputVaryRealAndImag | reference | agrees 0.01% | agrees 0.01% |  |
 | ThreePhase.IEEE13 | no result | runs | no result | M45 |
 | ThreePhase.IEEE4 | reference | agrees, constant | agrees, constant |  |
 | ThreePhase.IEEE4_MonoTri | reference | agrees, constant | agrees, constant |  |

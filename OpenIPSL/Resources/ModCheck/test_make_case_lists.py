@@ -85,7 +85,7 @@ class LibraryTests(unittest.TestCase):
         cls.cases = {c["model"].removeprefix("OpenIPSL.Tests."): c for c in build_cases(ROOT, {}, "tests")}
 
     def test_all_runnable_tests(self):
-        self.assertEqual(len(self.cases), 231)
+        self.assertEqual(len(self.cases), 232)
         self.assertNotIn("Controls.IEEE_CIGRE.GFM.package", self.cases)
 
     def test_annotation_not_read_from_documentation(self):
@@ -99,7 +99,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_fixed_step(self):
         fixed = {m: c["fixed_step"] for m, c in self.cases.items() if c["fixed_step"]}
-        self.assertEqual((len(fixed), set(fixed.values())), (10, {1e-5}))
+        self.assertEqual((len(fixed), set(fixed.values())), (12, {1e-5}))
         for tool in ("dymola", "impact", "openmodelica"):
             c = self.listed("Controls.IEEE_CIGRE.GFM.GFL_Fault", tool)
             self.assertEqual((c["solver"], c["fixed_step"]), ("explicit_euler", 1e-5))
@@ -118,7 +118,7 @@ class LibraryTests(unittest.TestCase):
         cases = case_list(build_cases(ROOT, overrides, "tests", chosen), "dymola", "tests")["cases"]
         self.assertEqual([c["model"] for c in cases if c["enabled"] and len(c["variables"]) < 2], [])
         self.assertEqual([c["model"] for c in cases if len(c["variables"]) > 13], [])
-        self.assertEqual(sum(not c["enabled"] for c in cases), 4)      # Plimiter, Qlimiter, InductiveMotorI, DIgSILENT_PV
+        self.assertEqual(sum(not c["enabled"] for c in cases), 1)      # PVD1
 
     def listed(self, model, tool, overrides=None):
         model = "OpenIPSL.Tests." + model
