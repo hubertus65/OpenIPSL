@@ -16,13 +16,16 @@ class GovHydroIEEE0 "CGMES Simplified Hydro Governor"
         extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Math.Add difference(k2=-1) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}})));
-  Modelica.Blocks.Continuous.TransferFunction GovernorB(a={T3,1}, b={1}) annotation (Placement(transformation(
+  Modelica.Blocks.Continuous.TransferFunction GovernorB(
+    a={T3,1},
+    b={1},
+    initType=Modelica.Blocks.Types.Init.SteadyState) annotation (Placement(transformation(
         origin={-40,0},
         extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Continuous.TransferFunction waterway(
     a={0.5*T4,1},
     b={-T4,1},
-    y_start=0) "Turbine and Waterway transferfunction" annotation (Placement(transformation(
+    initType=Modelica.Blocks.Types.Init.SteadyState) "Turbine and Waterway transferfunction" annotation (Placement(transformation(
         origin={74,0},
         extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Nonlinear.Limiter limiter(uMax=Pmax, uMin=Pmin) annotation (Placement(transformation(
