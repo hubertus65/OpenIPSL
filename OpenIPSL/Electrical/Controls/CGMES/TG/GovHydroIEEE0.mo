@@ -87,6 +87,12 @@ model given in <a href=\"modelica://OpenIPSL.UsersGuide.References\">[IEEE1973]<
 However the general recommondation is to use alternative more sophisticated implementations like
 <a href=\"modelica://OpenIPSL.Electrical.Controls.PSSE.TG.HYGOV\">HYGOV</a> instead.
 </p>
+<p>
+The governor starts in steady state: with a speed deviation of zero, <code>PMECH</code> starts at <code>Pref</code>, limited to
+<code>Pmin</code> and <code>Pmax</code>. Connect <code>Pref</code> to a constant setpoint, for example the output <code>PMECH0</code> of the
+machine, and choose <code>Pmin</code> below the power of the operating point: the default of 0.5 allows no operation below half
+load, and with <code>Pref</code> below <code>Pmin</code> the machine does not start in balance.
+</p>
 </html>",
         revisions="<html>
 <table cellspacing=\"1\" cellpadding=\"1\" border=\"1\">
@@ -96,7 +102,13 @@ However the general recommondation is to use alternative more sophisticated impl
 </tr>
 <tr>
 <td><p>Last update</p></td>
-<td><p>2020-11-17</p></td>
+<td><p>2026-12-25 by <a href=\"https://github.com/hubertus65\">@hubertus65</a>, see Revisions (before: 2020-11-17)</p></td>
+</tr>
+<tr>
+<td><p>Revisions</p></td>
+<td><p>2026-12-25: the gate actuator and the turbine start in steady state. Before, the state of the turbine started at zero, so that
+<code>PMECH</code> started at -1.0 instead of 0.4 pu in the test <code>GovHydroIEEE0_Test</code> and the machine lost
+synchronism.</p></td>
 </tr>
 <tr>
 <td><p>Author</p></td>
