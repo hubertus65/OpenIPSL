@@ -1,19 +1,29 @@
 within OpenIPSL.NonElectrical.Nonlinear;
-model Deadband2 "Simple deadband"
+model Deadband2 "Deadband with hysteresis (backlash)"
   extends Modelica.Blocks.Interfaces.SISO;
-  parameter Real db=0.1 "Deadband";
-
-algorithm
-  when u < (pre(y) - db) then
-    y :=u + db;
-  end when;
-
-  when u <= (pre(y) + db) and u >= (pre(y) - db) then
-    y :=pre(y);
-  end when;
-
-  when u > (pre(y) + db) then
-    y :=u - db;
-  end when;
-
+  parameter Real db=0.1 "Half width of the deadband; 0 passes the input through" annotation (Evaluate=true);
+  parameter Types.Time Tf=0.01 "Time constant with which the output follows the input outside the deadband";
+protected
+  Real e=u - y "Distance between input and output";
+initial equation
+  if db > 0 then
+    y = u;
+  end if;
+equation
+  if db > 0 then
+    Tf*der(y) = noEvent(if e > db then e - db elseif e < -db then e + db else 0);
+  else
+    y = u;
+  end if;
+  annotation (Documentation(info="<html>
+<p>
+The output stands still as long as the input is within <code>db</code> of it. When the input moves further away, the
+output follows it at the distance <code>db</code>. After a reversal, the input has to travel <code>2*db</code> before the
+output moves again. With <code>db = 0</code> the output equals the input.
+</p>
+<p>
+The output is a continuous state: outside the deadband it approaches the input with the time constant <code>Tf</code>, so
+that it lags the input by <code>Tf</code> (10 ms by default) while it moves. It starts at the value of the input.
+</p>
+</html>"));
 end Deadband2;
