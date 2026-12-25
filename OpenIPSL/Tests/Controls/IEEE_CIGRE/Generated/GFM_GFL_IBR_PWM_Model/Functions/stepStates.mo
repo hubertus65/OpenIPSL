@@ -25,7 +25,7 @@ algorithm
 <a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.GFM_GFL_IBR_PWM_Model.Functions.setStates\">setStates</a>, <a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.GFM_GFL_IBR_PWM_Model.Functions.step\">step</a>, then <a href=\"modelica://OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.GFM_GFL_IBR_PWM_Model.Functions.getStates\">getStates</a>, in this order.
 </p>
 <p>
-The result depends on the inputs only, so a call may be repeated. A tool is free to evaluate a <code>when</code>-equation more than once at one event, and Modelon Impact does; with <code>step</code> alone every evaluation would advance the DLL by one more base sample. Call it with <code>pre(x)</code> as <code>xBefore</code>. A model that keeps state outside the state arrays of the standard cannot be repeated this way.
+A call may be repeated and gives the same result again. A tool is free to evaluate a <code>when</code>-equation more than once at one event, and some do; with <code>step</code> alone every evaluation would advance the DLL by one more base sample. Call it with <code>pre(x)</code> as <code>xBefore</code>. A model that keeps state outside the state arrays of the standard, or reads its own previous outputs, cannot be repeated this way.
 </p>
 </html>"));
 end stepStates;

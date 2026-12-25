@@ -823,11 +823,11 @@ def gen_functions(m):
             "<p>\n<a href=\\\"modelica://%s.Functions.setStates\\\">setStates</a>, "
             "<a href=\\\"modelica://%s.Functions.step\\\">step</a>, then "
             "<a href=\\\"modelica://%s.Functions.getStates\\\">getStates</a>, in this order.\n</p>\n"
-            "<p>\nThe result depends on the inputs only, so a call may be repeated. A tool is free to evaluate a "
-            "<code>when</code>-equation more than once at one event, and Modelon Impact does; with <code>step</code> alone "
+            "<p>\nA call may be repeated and gives the same result again. A tool is free to evaluate a "
+            "<code>when</code>-equation more than once at one event, and some do; with <code>step</code> alone "
             "every evaluation would advance the DLL by one more base sample. Call it with <code>pre(x)</code> as "
-            "<code>xBefore</code>. A model that keeps state outside the state arrays of the standard cannot be repeated "
-            "this way.\n</p>\n"
+            "<code>xBefore</code>. A model that keeps state outside the state arrays of the standard, or reads "
+            "its own previous outputs, cannot be repeated this way.\n</p>\n"
             '</html>"));\n'
             "end stepStates;\n" % (m.nu, m.ny, m.nx, m.ny, m.full, m.full, m.full))
     return files
@@ -1000,7 +1000,7 @@ def gen_block(m):
                        '  parameter Boolean statesOutput=false "= true to record the DLL states in x after every DLL call, '
                        'for a later x_start"\n'
                        '    annotation (Evaluate=true, Dialog(group="Initialization"));\n' % m.nx)
-        snap_var = ('  discrete Real x[if statesOutput then %d else 0] "DLL states after the latest DLL call: the states the '
+        snap_var = ('  Real x[if statesOutput then %d else 0] "DLL states after the latest DLL call: the states the '
                     'next call starts from (double, then float, then int states; only with statesOutput = true)";\n' % m.nx)
         snap_ctor = ", x_start"
         snap_init = ('  assert(size(x_start, 1) == 0 or size(x_start, 1) == %s,\n'

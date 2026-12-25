@@ -41,7 +41,7 @@ and the external functions <code>step</code>, <code>getStates</code>, <code>setS
 bound with <code>annotation(Library=&quot;&lt;Name&gt;&quot;, LibraryDirectory=&quot;modelica://OpenIPSL/Resources/Library&quot;)</code>.</li>
 <li>The wrapper model reads the sample time <code>Ts</code> from the library and advances the DLL by one
 step per sample in <code>when sample(0, Ts)</code>. Each call first writes the states the previous sample left, so that a tool
-may evaluate a sample more than once (Modelon Impact does): inputs are sampled and outputs are held between samples, as in the host
+may evaluate a sample more than once. Inputs are sampled and outputs are held between samples, as in the host
 loop of the standard. Every sample is a time event, so the DLL clock equals the simulation time with any solver; the
 explicit Euler method with the DLL's step is the cheapest choice and is written in the experiment annotations of the
 tests.</li>
