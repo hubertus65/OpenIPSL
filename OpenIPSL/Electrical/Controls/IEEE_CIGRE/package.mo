@@ -36,11 +36,12 @@ instance structure per use of the model, initialises it from the initial outputs
 the model through the standard API inside the library; the standard's own function names are never called from
 Modelica, because every IEEE/CIGRE DLL exports the same names.</li>
 <li>Each model package holds an <code>Instance</code> external object (create and free one instance of the DLL model)
-and the external functions <code>step</code>, <code>sampleTime</code> and <code>count</code> (the GFM package also
-<code>getStates</code>, for state snapshots), all
+and the external functions <code>step</code>, <code>getStates</code>, <code>setStates</code>, <code>sampleTime</code> and
+<code>count</code>, all
 bound with <code>annotation(Library=&quot;&lt;Name&gt;&quot;, LibraryDirectory=&quot;modelica://OpenIPSL/Resources/Library&quot;)</code>.</li>
-<li>The wrapper model reads the sample time <code>Ts</code> from the library and calls <code>step</code> exactly once
-per sample in <code>when sample(0, Ts)</code>: inputs are sampled and outputs are held between samples, as in the host
+<li>The wrapper model reads the sample time <code>Ts</code> from the library and advances the DLL by one
+step per sample in <code>when sample(0, Ts)</code>. Each call first writes the states the previous sample left, so that a tool
+may evaluate a sample more than once (Modelon Impact does): inputs are sampled and outputs are held between samples, as in the host
 loop of the standard. Every sample is a time event, so the DLL clock equals the simulation time with any solver; the
 explicit Euler method with the DLL's step is the cheapest choice and is written in the experiment annotations of the
 tests.</li>

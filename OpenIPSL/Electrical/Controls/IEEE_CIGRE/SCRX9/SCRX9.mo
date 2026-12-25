@@ -23,6 +23,7 @@ protected
     2) "One instance of the SCRX9 DLL model, RMS mode";
   discrete OpenIPSL.Types.PerUnit EFD_dll[1] "Output of the DLL, held between samples";
   discrete Integer status(start=0, fixed=true) "Return code of the last DLL step";
+  discrete Real xDLL[6] "DLL states after the latest DLL call; the next call starts from them, so a repeated evaluation of a sample gives the same result";
 initial equation
   if not C_SWITCH then
     VR0 = Efd0/ECOMP0;
@@ -44,14 +45,16 @@ initial algorithm
      + " s; the DLL's Model_CheckParameters raises it to 2*Ts.", AssertionLevel.warning);
   assert(T_B >= 2*Ts, "SCRX9: T_B = " + String(T_B) + " s is below 2*Ts = " + String(2*Ts)
      + " s; the DLL's Model_CheckParameters raises it to 2*Ts.", AssertionLevel.warning);
+  xDLL := Functions.getStates(dll, size(xDLL, 1));
 equation
   connect(ECOMP, DiffV.u2) annotation (Line(points={{-200,0},{-132,0},{-132,-6},{-122,-6}}, color={0,0,127}));
   when sample(0, Ts) then
-    (EFD_dll, status) = Functions.step(
+    (EFD_dll, status, xDLL) = Functions.stepStates(
       dll,
       time,
       {V_REF - VR0/K,ECOMP,VOTHSG,XADIFD,ECOMP,VUEL,VOEL},
-      1);
+      1,
+      pre(xDLL));
   end when;
   EFD = EFD_dll[1];
   assert(status == 0 or status == 1, "SCRX9: the DLL returned status " + String(status)
@@ -157,7 +160,10 @@ are sampled and the output is held between samples (zero-order hold), as in the 
 is a time event, so every solver steps the DLL at the same instants; the explicit Euler method with step
 <code>Ts</code> is the cheapest (with a less accurate network solution between samples), DASSL with the default
 tolerance works as well. Compared with the continuous native model the held output
-delays the exciter by up to one sample, and the DLL integrates its blocks with the trapezoidal rule.
+delays the exciter by up to one sample, and the DLL integrates its blocks with the trapezoidal rule. Each call starts
+from the DLL states the previous sample left (<code>pre(xDLL)</code>, see
+<a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.SCRX9.Functions.stepStates\">stepStates</a>), so a tool may
+evaluate a sample more than once.
 </p>
 <h4>Errors</h4>
 <p>

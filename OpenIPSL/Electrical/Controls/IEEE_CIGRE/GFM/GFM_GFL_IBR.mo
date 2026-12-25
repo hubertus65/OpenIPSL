@@ -25,6 +25,9 @@ model GFM_GFL_IBR "Three-phase EMT inverter driven by the EPRI GFM-GFL-IBR-PWM r
   discrete Real out[12](start=initialOutputs, each fixed=true) "DLL outputs held between samples: Ea, Eb, Ec (kV), Idref, Id, Iqref, Iq, Vd, Vq (pu), Freq_pll (Hz), Pout (MW), Qout (Mvar)";
   Integer status(start=0, fixed=true) "Return code of the last DLL step: 0 ok, 1 message, 2 error, -1 no instance, -2 size mismatch";
   discrete Real x[if statesOutput then 36 else 0] "DLL states after the latest DLL call, i.e. the states the next call starts from (only with statesOutput = true)";
+protected
+  discrete Real xDLL[36] "DLL states after the latest DLL call; the next call starts from them, so a repeated evaluation of a sample gives the same result";
+public
 
   Modelica.Electrical.Analog.Basic.Resistor resistor(R=r_l) "Filter resistance, phase C"
     annotation (Placement(transformation(extent={{-30,4},{-18,16}})));
@@ -124,34 +127,20 @@ initial algorithm
   assert(size(x_start, 1) == 0 or size(x_start, 1) == Functions.count(3) + Functions.count(5) + Functions.count(4),
     "GFM_GFL_IBR: x_start has " + String(size(x_start, 1)) + " values; the DLL has " + String(Functions.count(3))
      + " double states. Give all of them, or none to start from Model_Initialize.");
-  if statesOutput then
-    x := Functions.getStates(dll, size(x, 1));
-  end if;
+  xDLL := Functions.getStates(dll, size(xDLL, 1));
 equation
-  if statesOutput then
-    when sample(0, Ts) then
-      (out, status, x) = Functions.stepStates(
-        dll,
-        time,
-        {grid_sensor_a.voltage/1e3,grid_sensor_b.voltage/1e3,grid_sensor_c.voltage/1e3,
-         grid_sensor_a.current/1e3,grid_sensor_b.current/1e3,grid_sensor_c.current/1e3,
-         bridge_sensor_a.current/1e3,bridge_sensor_b.current/1e3,bridge_sensor_c.current/1e3,
-         p_ref_mw.y,q_ref_mw.y,V_ref_pu},
-        12,
-        size(x, 1));
-    end when;
-  else
-    when sample(0, Ts) then
-      (out, status) = Functions.step(
-        dll,
-        time,
-        {grid_sensor_a.voltage/1e3,grid_sensor_b.voltage/1e3,grid_sensor_c.voltage/1e3,
-         grid_sensor_a.current/1e3,grid_sensor_b.current/1e3,grid_sensor_c.current/1e3,
-         bridge_sensor_a.current/1e3,bridge_sensor_b.current/1e3,bridge_sensor_c.current/1e3,
-         p_ref_mw.y,q_ref_mw.y,V_ref_pu},
-        12);
-    end when;
-  end if;
+  when sample(0, Ts) then
+    (out, status, xDLL) = Functions.stepStates(
+      dll,
+      time,
+      {grid_sensor_a.voltage/1e3,grid_sensor_b.voltage/1e3,grid_sensor_c.voltage/1e3,
+       grid_sensor_a.current/1e3,grid_sensor_b.current/1e3,grid_sensor_c.current/1e3,
+       bridge_sensor_a.current/1e3,bridge_sensor_b.current/1e3,bridge_sensor_c.current/1e3,
+       p_ref_mw.y,q_ref_mw.y,V_ref_pu},
+      12,
+      pre(xDLL));
+  end when;
+  x = xDLL[1:size(x, 1)];
   assert(status == 0 or status == 1, "GFM_GFL_IBR: the DLL step returned status " + String(status)
     + " (2: error in the model, -1: no instance because the constructor failed, -2: signal size mismatch); the DLL wrote the reason to the standard error stream.");
   phase_a.v = out[1]*1e3;
@@ -297,8 +286,9 @@ the pull request and is now done here. Outputs, in the vector <code>out</code>: 
 The DLL integrates its 36 internal states with its own fixed base sample time of 1e-5 s
 (<code>FixedStepBaseSampleTime</code>, read into <code>Ts</code> by
 <a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.sampleTime\">Functions.sampleTime</a>).
-The model calls <a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.step\">Functions.step</a>
-exactly once per sample in <code>when sample(0, Ts)</code>; inputs are sampled and outputs held (zero-order hold), so the
+The model calls <a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.stepStates\">Functions.stepStates</a>
+in <code>when sample(0, Ts)</code>. Each call starts from the DLL states the previous sample left (<code>pre(xDLL)</code>),
+so a tool may evaluate a sample more than once. Inputs are sampled and outputs held (zero-order hold), so the
 DLL clock equals the simulation time with any solver. Fixed-step explicit Euler with a 1e-5 s step is the cheapest
 setting and the one written in the experiment annotations of the tests; a variable-step solver works too, but stops at
 every sample. A step status other than 0 or 1 stops the simulation with an assertion; the DLL's own message is on the

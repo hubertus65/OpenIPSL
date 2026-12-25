@@ -37,7 +37,7 @@ Every IEEE/CIGRE DLL exports the same eight names (`Model_GetInfo`, `Model_Check
 `Model_Initialize`, `Model_Outputs`, ...), so a Modelica model that links two of them could not tell them
 apart. Each library therefore also exports nine adapter functions with the library name as prefix, compiled
 from the one generic source `src/oipsl_cigre_adapter.c` with `-DOIPSL_PREFIX=<Name>`; the Modelica wrappers call
-only these (all but `status` and `setStates`, which are there for other hosts), through `annotation(Library="<Name>", LibraryDirectory="modelica://OpenIPSL/Resources/Library")`.
+only these (all but `status`, which is there for other hosts), through `annotation(Library="<Name>", LibraryDirectory="modelica://OpenIPSL/Resources/Library")`.
 The model source stays a valid IEEE/CIGRE DLL for any other simulation tool. On Linux the libraries are linked
 with `-Bsymbolic`, so that the adapter in each library calls the `Model_*` functions of its own library: without
 it, ELF symbol interposition made the adapter of the second library loaded into a process drive the model of the

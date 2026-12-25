@@ -19,8 +19,8 @@ Output: a Modelica package <out>/<Package>/ with
                               question, what Model_Info cannot tell)
   Instance.mo                 the external object (constructor: parameters, initial inputs and outputs, mode;
                               destructor), bound to the library with a literal Library annotation
-  Functions/                  step, sampleTime, count (the adapter's API as external functions); getStates and
-                              stepStates when the library exports the state snapshot (see below)
+  Functions/                  step, sampleTime, count (the adapter's API as external functions); getStates,
+                              setStates and stepStates when the library exports the state functions (see below)
   Parameters.mo               one record parameter per DLL parameter: type, default, limits, unit and description
                               from ParametersInfo, in ParametersInfo order
   <Block>.mo                  the sampled block: one typed input and output connector per port (names, widths,
@@ -31,11 +31,11 @@ Output: a Modelica package <out>/<Package>/ with
   Resources/Library/<platform>/  (--copy-library) the library file, and its import library when one sits beside it
 --single-file writes the package as one <Package>.mo instead.
 
-State snapshot: when the library exports <prefix>_oipsl_getStates and _createWithStates and the model declares
-states, the constructor takes the states to continue from (createWithStates), Functions has getStates and stepStates,
-and the block has the parameters x_start (empty: start from Model_Initialize) and statesOutput (true: the discrete
-vector x holds the DLL states after every call). With their defaults the block is the block without them.
---no-states writes the package without the snapshot.
+Repeatable samples and state snapshot: when the library exports <prefix>_oipsl_getStates, _setStates and
+_createWithStates and the model declares states, every DLL call starts from the states the previous sample left
+(stepStates: setStates, step, getStates), so that a tool may evaluate a sample more than once; the constructor takes
+the states to continue from (createWithStates), Functions has getStates, setStates and stepStates, and the block has the parameters x_start (empty: start from Model_Initialize) and statesOutput (true: the discrete
+vector x holds the DLL states after every call). --no-states writes the package without all of this; each evaluation of a sample then advances the DLL.
 
 Every generated class is stamped with the generator's version and the Model_Info fingerprint: the SHA-256 of the
 canonical JSON of Model_Info (names, types, widths, units, defaults, limits, counts, sample time). The fingerprint
@@ -58,7 +58,7 @@ import struct
 import subprocess
 import sys
 
-VERSION = "0.5.0 (2026-12-18)"
+VERSION = "0.6.0 (2026-12-24)"
 
 # TB 958 data types (IEEE_Cigre_DLLInterface_types.h): code -> (C name, Modelica type for a parameter)
 TYPES = {1: ("char_T", "Integer"), 2: ("int8_T", "Integer"), 3: ("uint8_T", "Integer"), 4: ("int16_T", "Integer"),
@@ -89,12 +89,12 @@ promote""".split())
 CLASSES = {"Instance", "Functions", "Parameters", "Examples"}
 # names a port or a parameter cannot keep: those the block itself uses, the package's classes, and Modelica's own
 RESERVED = {"u", "y_k", "Ts", "dll", "status", "par", "u_start", "y_start", "simToolMode", "parameterVector", "time",
-            "nu", "ny", "np", "raw", "zero", "x", "x_start", "statesOutput", "nx"} | CLASSES | BUILTINS
+            "nu", "ny", "np", "raw", "zero", "x", "x_start", "statesOutput", "nx", "x_k"} | CLASSES | BUILTINS
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 ADAPTER = ("_oipsl_create", "_oipsl_free", "_oipsl_step", "_oipsl_sampleTime", "_oipsl_count", "_oipsl_status")
 CORE = {s[len("_oipsl_"):] for s in ADAPTER}
-# the state snapshot of the adapter of 2026-12-18: what a package needs of it (setStates is for other hosts)
-SNAPSHOT = {"getStates", "createWithStates"}
+# the state snapshot of the adapter of 2026-12-18: what a package needs of it
+SNAPSHOT = {"getStates", "setStates", "createWithStates"}
 # entry points of the standard, in the order of IEEE_Cigre_DLLInterface.h (Model_FirstCall, Model_Iterate optional)
 ENTRY_POINTS = ("Model_GetInfo", "Model_FirstCall", "Model_CheckParameters", "Model_Initialize", "Model_Outputs",
                 "Model_Iterate", "Model_Terminate", "Model_PrintInfo")
@@ -496,12 +496,12 @@ class Model:
         if getattr(opts, "no_states", False):
             self.snapshot, self.snapshot_why = False, "no: written with --no-states"
         elif not SNAPSHOT <= self.adapter_exports:
-            self.snapshot, self.snapshot_why = False, ("no: the library does not export %s_oipsl_getStates and "
-                                                       "_createWithStates (an adapter older than 2026-12-18)" % self.prefix)
+            self.snapshot, self.snapshot_why = False, ("no: the library does not export %s_oipsl_getStates, "
+                                                       "_setStates and _createWithStates (an adapter older than 2026-12-18)" % self.prefix)
         elif self.nx == 0:
             self.snapshot, self.snapshot_why = False, "no: the model declares no states in the TB 958 state arrays"
         else:
-            self.snapshot, self.snapshot_why = True, ("yes: <code>getStates</code>, and <code>createWithStates</code> "
+            self.snapshot, self.snapshot_why = True, ("yes: <code>getStates</code>, <code>setStates</code>, and <code>createWithStates</code> "
                                                       "in the constructor; parameters <code>x_start</code> and "
                                                       "<code>statesOutput</code> of the block")
         self.units_mode = opts.units
@@ -706,11 +706,11 @@ def gen_functions(m):
         "host), so errors are reported as return codes and as messages on the standard error stream, and the calling "
         "block asserts on the code.\n</p>\n%s\n"
         '</html>"));\n'
-        "end Functions;\n" % (mstr(m.name), "four" if m.snapshot else "three", m.library,
-                               "<code>getStates</code> reads the DLL states of an instance (for a state snapshot), "
+        "end Functions;\n" % (mstr(m.name), "five" if m.snapshot else "three", m.library,
+                               "<code>getStates</code> and <code>setStates</code> read and write the DLL states of an instance, "
                                if m.snapshot else "",
                                " <code>stepStates</code> is a Modelica function of this package, not exported by the library: it calls "
-                               "<code>step</code> and then <code>getStates</code>."
+                               "<code>setStates</code>, <code>step</code> and <code>getStates</code>, so that a sample can be evaluated more than once."
                                if m.snapshot else "", m.full, doc_generated(m)))
     step = head(m, "Functions") + (
         'impure function step "Advance the DLL instance by one base sample: write the inputs, call Model_Outputs once, read the outputs"\n'
@@ -761,7 +761,7 @@ def gen_functions(m):
     files = {"package.mo": pkg, "package.order": "step\nsampleTime\ncount\n", "step.mo": step,
              "sampleTime.mo": sample, "count.mo": count}
     if m.snapshot:
-        files["package.order"] = "step\nstepStates\ngetStates\nsampleTime\ncount\n"
+        files["package.order"] = "step\nstepStates\ngetStates\nsetStates\nsampleTime\ncount\n"
         files["getStates.mo"] = head(m, "Functions") + (
             'impure function getStates "Read the DLL states of an instance: the states its next step starts from"\n'
             '  input Instance dll "DLL instance";\n'
@@ -783,35 +783,53 @@ def gen_functions(m):
             '</html>"));\n'
             "end getStates;\n" % (m.nx, m.states[2], m.states[1], m.states[0], m.prefix, m.lib_annotation(),
                                     m.states[2], m.states[1], m.states[0], m.full, m.full))
+        files["setStates.mo"] = head(m, "Functions") + (
+            'impure function setStates "Write the DLL states of an instance: the states its next step starts from"\n'
+            '  input Instance dll "DLL instance";\n'
+            '  input Real x[:] "The %d double, %d float and %d int states, as Real, in this order";\n'
+            '  input Integer n "Number of states to write (%d)";\n'
+            '  output Integer status "0 ok, -1 NULL instance, -2 size mismatch (nothing is then written)";\n'
+            '  external "C" status = %s_oipsl_setStates(dll, x, n)\n'
+            "    %s;\n"
+            '  annotation (Documentation(info="<html>\n'
+            "<p>\nThe counterpart of <a href=\\\"modelica://%s.Functions.getStates\\\">getStates</a>: copies <code>x</code> "
+            "into the state arrays of the instance. The function is <code>impure</code> because it changes the "
+            "instance.\n</p>\n"
+            '</html>"));\n'
+            "end setStates;\n" % (m.states[2], m.states[1], m.states[0], m.nx, m.prefix, m.lib_annotation(), m.full))
         files["stepStates.mo"] = head(m, "Functions") + (
-            'impure function stepStates "Advance the DLL instance by one base sample, then read its states"\n'
+            'impure function stepStates "Advance the DLL by one base sample from given states, and read the states after it"\n'
             '  input Instance dll "DLL instance";\n'
             '  input Modelica.Units.SI.Time t "Simulation time handed to the DLL";\n'
             '  input Real u[:] "The %d scalar inputs in the DLL\'s order and units, as for step";\n'
             '  input Integer ny "Number of scalar outputs to read (%d)";\n'
-            '  input Integer nx "Number of states to read after the step (%d, or 0 to read none)";\n'
+            '  input Real xBefore[:] "The %d states the step starts from";\n'
             '  output Real y[ny] "The %d scalar outputs in the DLL\'s order and units, as for step";\n'
-            '  output Integer status "Status of step; if it is 0 or 1 and reading the states fails, the status of getStates";\n'
-            '  output Real x[nx] "States after the step: the states the next step starts from";\n'
+            '  output Integer status "Status of step, or that of setStates or getStates if one of them fails";\n'
+            '  output Real x[size(xBefore, 1)] "States after the step: the states the next step starts from";\n'
             "protected\n"
-            '  Integer statusStates "Status of getStates";\n'
+            '  Integer statusStates "Status of setStates, then of getStates";\n'
             "algorithm\n"
-            "  x := zeros(nx);\n"
+            "  statusStates := setStates(dll, xBefore, size(xBefore, 1));\n"
             "  (y, status) := step(dll, t, u, ny);\n"
-            "  if nx > 0 then\n"
-            "    (x, statusStates) := getStates(dll, nx);\n"
-            "    if statusStates <> 0 and (status == 0 or status == 1) then\n"
-            "      status := statusStates;\n"
-            "    end if;\n"
+            "  if statusStates <> 0 then\n"
+            "    status := statusStates;\n"
+            "  end if;\n"
+            "  (x, statusStates) := getStates(dll, size(xBefore, 1));\n"
+            "  if statusStates <> 0 and (status == 0 or status == 1) then\n"
+            "    status := statusStates;\n"
             "  end if;\n"
             '  annotation (Documentation(info="<html>\n'
-            "<p>\n<a href=\\\"modelica://%s.Functions.step\\\">step</a>, then "
-            "<a href=\\\"modelica://%s.Functions.getStates\\\">getStates</a>, in this order. Two function calls in one "
-            "<code>when</code>-equation, one for the step and one for the states, would share no variable, so a tool could "
-            "evaluate them in either order and record the states before the step; one algorithm fixes the order. With "
-            "<code>nx = 0</code> it is <code>step</code>.\n</p>\n"
+            "<p>\n<a href=\\\"modelica://%s.Functions.setStates\\\">setStates</a>, "
+            "<a href=\\\"modelica://%s.Functions.step\\\">step</a>, then "
+            "<a href=\\\"modelica://%s.Functions.getStates\\\">getStates</a>, in this order.\n</p>\n"
+            "<p>\nThe result depends on the inputs only, so a call may be repeated. A tool is free to evaluate a "
+            "<code>when</code>-equation more than once at one event, and Modelon Impact does; with <code>step</code> alone "
+            "every evaluation would advance the DLL by one more base sample. Call it with <code>pre(x)</code> as "
+            "<code>xBefore</code>. A model that keeps state outside the state arrays of the standard cannot be repeated "
+            "this way.\n</p>\n"
             '</html>"));\n'
-            "end stepStates;\n" % (m.nu, m.ny, m.nx, m.ny, m.full, m.full))
+            "end stepStates;\n" % (m.nu, m.ny, m.nx, m.ny, m.full, m.full, m.full))
     return files
 
 
@@ -988,18 +1006,13 @@ def gen_block(m):
         snap_init = ('  assert(size(x_start, 1) == 0 or size(x_start, 1) == %s,\n'
                      '    "%s: x_start has " + String(size(x_start, 1)) + " values; the library %s has "\n'
                      '     + String(%s) + " states. Give all of them, or none to start from Model_Initialize.");\n'
-                     "  if statesOutput then\n"
-                     "    x := Functions.getStates(dll, size(x, 1));\n"
-                     "  end if;\n" % (nstates, m.block, m.library, nstates))
-        stepeq = ("  if statesOutput then\n"
-                  "    when sample(0, Ts) then\n"
-                  "      (y_k, status, x) = Functions.stepStates(dll, time, u, %d, size(x, 1));\n"
-                  "    end when;\n"
-                  "  else\n"
-                  "    when sample(0, Ts) then\n"
-                  "      (y_k, status) = Functions.step(dll, time, u, %d);\n"
-                  "    end when;\n"
-                  "  end if;\n" % (m.ny, m.ny))
+                     "  x_k := Functions.getStates(dll, size(x_k, 1));\n" % (nstates, m.block, m.library, nstates))
+        snap_xk = ('  discrete Real x_k[%d] "DLL states after the last DLL call; the next call starts from them, so a '
+                   'repeated evaluation of a sample gives the same result";\n' % m.nx)
+        stepeq = ("  when sample(0, Ts) then\n"
+                  "    (y_k, status, x_k) = Functions.stepStates(dll, time, u, %d, pre(x_k));\n"
+                  "  end when;\n"
+                  "  x = x_k[1:size(x, 1)];\n" % m.ny)
         snap_doc = ("<h4>State snapshot: continuing an earlier run</h4>\n<ol>\n"
                     "<li>Simulate once with <code>statesOutput = true</code>: the vector <code>x</code> then holds, after "
                     "every DLL call, the %d states of the DLL (%d double, %d float and %d int states, as Real): the states "
@@ -1018,7 +1031,7 @@ def gen_block(m):
                     "about seven digits. An integer state is rounded to the nearest integer when it is written back.\n</p>\n"
                     % (m.nx, m.states[2], m.states[1], m.states[0]))
     else:
-        snap_params = snap_var = snap_ctor = snap_init = snap_doc = ""
+        snap_params = snap_var = snap_ctor = snap_init = snap_doc = snap_xk = ""
         stepeq = ("  when sample(0, Ts) then\n"
                   "    (y_k, status) = Functions.step(dll, time, u, %d);\n"
                   "  end when;\n" % m.ny)
@@ -1106,7 +1119,7 @@ def gen_block(m):
         "end %s;\n"
         % (m.block, mstr(m.info.get("ModelDescription") or m.name), mstr(m.name), mstr(m.info.get("ModelVersion")), num(m.Ts),
            m.nu, m.nu, mstr(m.port_list(m.inputs)), m.ny, m.ny, mstr(m.port_list(m.outputs)), m.simToolMode, m.mode,
-           snap_params, num(m.Ts), m.np, pvec, m.np, ins, outs, m.nu, uunit, m.nu, snap_var, snap_ctor, m.ny, yunit, rawfn,
+           snap_params, num(m.Ts), m.np, pvec, m.np, ins, outs, m.nu, uunit, m.nu, snap_var, snap_ctor, m.ny, yunit, snap_xk + rawfn,
            m.block, m.library, m.nu, m.ny, m.np, m.states[2], m.block, m.library, m.nu, m.ny, m.np, m.states[2],
            mstr(m.name), mstr(m.info.get("ModelVersion")), snap_init,
            uexpr, stepeq, m.block, yeq, mstr(m.library[:16]), html(m.name), html(m.info.get("ModelVersion")), uattr_note,
@@ -1313,7 +1326,7 @@ def main(argv=None):
                          "gives an array the unit of its first element, does not warn")
     ap.add_argument("--no-limits", action="store_true", help="no min/max attributes on the record parameters")
     ap.add_argument("--no-states", action="store_true",
-                    help="no state snapshot (x_start, statesOutput, getStates) even if the library exports it")
+                    help="no repeatable samples and no state snapshot (stepStates, x_start, statesOutput) even if the library exports the state functions")
     ap.add_argument("--copy-library", action="store_true", help="copy the library (and its import library) into "
                                                                  "<Package>/Resources/Library/<platform>/")
     ap.add_argument("--single-file", action="store_true", help="write one <Package>.mo instead of a folder")

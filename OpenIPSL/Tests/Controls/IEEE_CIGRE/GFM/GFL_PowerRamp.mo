@@ -1,7 +1,10 @@
 within OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM;
 model GFL_PowerRamp "Converter through the wye-delta transformer to a 230 kV source: active and reactive power ramps from 2 s to 2.8 s"
   extends Modelica.Icons.Example;
-  OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.GFM_GFL_IBR gFM_GFL_IBR annotation (Placement(transformation(rotation=0,
+  OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.GFM_GFL_IBR gFM_GFL_IBR(
+    c_a(v(fixed=true)),
+    c_b(v(fixed=true)),
+    c_c(v(fixed=true))) annotation (Placement(transformation(rotation=0,
           extent={{-86,-20},{-46,20}})));
   Modelica.Blocks.Sources.Constant Vref(k=1)
     annotation (Placement(transformation(extent={{-124,-26},{-112,-14}})));

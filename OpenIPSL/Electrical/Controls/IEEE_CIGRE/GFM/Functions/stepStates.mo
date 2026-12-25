@@ -1,31 +1,36 @@
 within OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions;
-impure function stepStates "Advance the DLL instance by one base sample, then read its states"
+impure function stepStates "Advance the DLL by one base sample from given states, and read the states after it"
   input Instance dll "DLL instance";
   input Modelica.Units.SI.Time t "Simulation time handed to the DLL";
   input Real u[:] "Inputs in the DLL's order and units, as for step";
   input Integer ny "Number of outputs to read (12)";
-  input Integer nx "Number of states to read after the step (36, or 0 to read none)";
+  input Real xBefore[:] "The 36 states the step starts from";
   output Real y[ny] "Outputs in the DLL's order and units, as for step";
-  output Integer status "Status of step; if it is 0 or 1 and reading the states fails, the status of getStates";
-  output Real x[nx] "States after the step: the states the next step starts from";
+  output Integer status "Status of step, or that of setStates or getStates if one of them fails";
+  output Real x[size(xBefore, 1)] "States after the step: the states the next step starts from";
 protected
-  Integer statusStates;
+  Integer statusStates "Status of setStates, then of getStates";
 algorithm
-  x := zeros(nx);
+  statusStates := setStates(dll, xBefore, size(xBefore, 1));
   (y, status) := step(dll, t, u, ny);
-  if nx > 0 then
-    (x, statusStates) := getStates(dll, nx);
-    if statusStates <> 0 and (status == 0 or status == 1) then
-      status := statusStates;
-    end if;
+  if statusStates <> 0 then
+    status := statusStates;
+  end if;
+  (x, statusStates) := getStates(dll, size(xBefore, 1));
+  if statusStates <> 0 and (status == 0 or status == 1) then
+    status := statusStates;
   end if;
   annotation (Documentation(info="<html>
 <p>
+<a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.setStates\">setStates</a>,
 <a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.step\">step</a>, then
 <a href=\"modelica://OpenIPSL.Electrical.Controls.IEEE_CIGRE.GFM.Functions.getStates\">getStates</a>, in this order.
-Two function calls in one <code>when</code>-equation, one for the step and one for the states, would share no variable,
-so a tool could evaluate them in either order and record the states before the step; one algorithm fixes the order.
-With <code>nx = 0</code> it is <code>step</code>.
+</p>
+<p>
+The result depends on the inputs only, so a call may be repeated. A tool is free to evaluate a <code>when</code>-equation
+more than once at one event, and Modelon Impact does; with <code>step</code> alone every evaluation would advance the DLL
+by one more base sample. Call it with <code>pre(x)</code> as <code>xBefore</code>. A model that keeps state outside the
+state arrays of the standard cannot be repeated this way.
 </p>
 </html>"));
 end stepStates;
