@@ -7,6 +7,7 @@
 - `stepStates` takes the states to start from (`pre` of the last ones), writes them with the new `setStates`, steps, and reads the new states. `GFM_GFL_IBR`, `SCRX9` and the generator `tb958mo` (0.6.0) use it. The shipped binaries already export the function and are unchanged.
 - `x` is no longer declared `discrete`: it is a copy outside the `when`-clause.
 - Four tests left the start voltage of three filter capacitors open; they are 0 V now, Dymola's choice.
+- The documentation of both models, the README and the generated packages describe the repeatable step; the four tests name the start voltage.
 
 ## Verification
 

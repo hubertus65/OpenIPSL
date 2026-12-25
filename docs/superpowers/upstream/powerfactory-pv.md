@@ -10,6 +10,8 @@
 
 A model outside the library that uses `DCBusBar` directly has to set `U_start`.
 
+The documentation of `DCBusBar`, `PVModule` and `PV_Plant` describes the start and lists the change under Revisions.
+
 ## Verification
 
 `DIgSILENT_PV` starts in steady state at 664 V and 300 kW in the three tools and agrees within 0.01 %. `PVD1` is unchanged in Dymola and compiles in Modelon Impact.

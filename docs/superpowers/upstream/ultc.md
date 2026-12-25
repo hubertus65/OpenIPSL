@@ -6,6 +6,8 @@
 
 The tap moved on `Modelica.Blocks.Logical.ZeroCrossing`, which reports crossings in both directions; the reset of the timer at a tap change is one as well. It now moves when the timer exceeds `Ttap`. The variables `y5` and `zeroCrossing` are gone.
 
+The class documentation now describes the timer and the tap limits, and says where the linked PDF describes the earlier version. The link to the PDF is corrected.
+
 ## Verification
 
 `Tests.Branches.Generic.ULTC`: ten steps of 0.0125, never above 1.1, in the three tools. Dymola and OpenModelica are unchanged (within 0.001 %).

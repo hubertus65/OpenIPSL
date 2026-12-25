@@ -16,17 +16,17 @@ State on 2026-12-24. All branches start from `upstream/master` d8b341e6.
 
 ## Round 4
 
-State on 2026-12-25. All seven are local, not pushed and not submitted; all are merged into `dev/Impact`. They start from
+State on 2026-12-25. Four are submitted; three wait, on the owner's decision. All seven are merged into `dev/Impact`. They start from
 `upstream/master` d8b341e6, except the last one, which starts from the branch of upstream PR 523.
 
-| Branch | Draft | Findings |
-|---|---|---|
-| `fix/deadband2` | `deadband2.md` | M33; question about PSS/E's deadband |
-| `fix/govhydroieee0-start` | `govhydroieee0.md` | M52; question about `Pmin` |
-| `fix/powerfactory-pv-initialization` | `powerfactory-pv.md` | M36, M37 |
-| `fix/ultc-single-step` | `ultc.md` | M35 |
-| `fix/psat-motor-start` | `psat-motors.md` | M48 |
-| `fix/tests-data` | `tests-data.md` | M31, M32, M40, M41 |
-| `fix/cigre-repeatable-step` | `cigre-repeatable-step.md` | M34; needs PR 523 first |
+| Branch | Draft | Findings | State |
+|---|---|---|---|
+| `fix/deadband2` | `deadband2.md` | M33 | waits: kind of PSS/E's deadband `db2` |
+| `fix/govhydroieee0-start` | `govhydroieee0.md` | M52 | waits: is the default `Pmin = 0.5` intended |
+| `fix/powerfactory-pv-initialization` | `powerfactory-pv.md` | M36, M37 | PR 530 |
+| `fix/ultc-single-step` | `ultc.md` | M35 | PR 529 |
+| `fix/psat-motor-start` | `psat-motors.md` | M48 | PR 531 |
+| `fix/tests-data` | `tests-data.md` | M31, M32, M40, M41 | PR 528 |
+| `fix/cigre-repeatable-step` | `cigre-repeatable-step.md` | M34 | waits for PR 523 |
 
 `dev/Impact` has the three upstream pull requests 514, 515 and 517, not our versions of these fixes.

@@ -7,6 +7,7 @@
 - `MotorTypeV`: the start currents use `P_0/S_b` and `Q_0/S_b`, as in types I and III.
 - `MotorTypeI`: start values for `Re` (`v_0^2/P_0`, for a small slip) and for the slip.
 - The three tests: `P_0` and `Q_0` were 100 times too small, and types III and V had the voltage of type I. They now state the operating point of their own load torque.
+- The documentation of both motors says what `P_0` and `Q_0` are used for, at which of the two steady states they start, and what changed.
 
 **This changes the results** of type V in every tool and of type I in Dymola.
 

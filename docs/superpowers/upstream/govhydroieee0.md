@@ -6,6 +6,7 @@
 
 - Turbine and gate actuator start in steady state.
 - The test sets `Pmin = 0` (its 0.4 pu is below the default 0.5) and connects `PMECH0` to `Pref`, as the other governor tests do, instead of the electrical power.
+- The class documentation describes the start and the choice of `Pref` and `Pmin`.
 
 **This changes the results** of every model that uses the governor. No example does.
 

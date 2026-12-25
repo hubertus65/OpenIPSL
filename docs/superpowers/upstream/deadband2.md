@@ -10,6 +10,8 @@
 
 **This changes the results of `WSIEG1`**, the only user of the block. With `db2 > 0` the governor has one state more.
 
+The documentation of `WSIEG1` and `Deadband2` describes the deadband and lists the change under Revisions.
+
 ## Verification
 
 - The new test follows the ideal backlash within 0.4 % of the input amplitude in the three tools. The old block fails it.
