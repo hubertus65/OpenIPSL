@@ -155,7 +155,7 @@ initial state is then not a steady state, as in the native model.
 <h4>Fixed-step contract</h4>
 <p>
 The DLL is a fixed-step controller with its own sample time <code>Ts</code> (<code>FixedStepBaseSampleTime</code>,
-0.005 s), read from the library. The model calls the DLL once per sample in <code>when sample(0, Ts)</code>: the inputs
+0.005 s), read from the library. The model advances the DLL by one step per sample in <code>when sample(0, Ts)</code>: the inputs
 are sampled and the output is held between samples (zero-order hold), as in the host loop of the standard. Every sample
 is a time event, so every solver steps the DLL at the same instants; the explicit Euler method with step
 <code>Ts</code> is the cheapest (with a less accurate network solution between samples), DASSL with the default
@@ -195,7 +195,13 @@ Models for Power System Analysis in Modelica Tools,&quot; Proceedings of the Ame
 </tr>
 <tr>
 <td><p>Last update</p></td>
-<td><p>2026-10</p></td>
+<td><p>2026-12-25 by <a href=\"https://github.com/hubertus65\">@hubertus65</a>, see Revisions (before: 2026-10)</p></td>
+</tr>
+<tr>
+<td><p>Revisions</p></td>
+<td><p>2026-12-25: every DLL step starts from the states the previous sample left. Before, a tool that evaluates the
+<code>when</code>-equation twice at one event, such as Modelon Impact, advanced the DLL by two samples instead of one. Results
+in Dymola are unchanged.</p></td>
 </tr>
 <tr>
 <td><p>Author</p></td>

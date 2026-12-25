@@ -74,6 +74,8 @@ power reference 0.07 pu, voltage reference 1 pu.</li>
 <code>gFM_GFL_IBR.out[11]</code> (P, MW) and <code>gFM_GFL_IBR.out[12]</code> (Q, Mvar).</li>
 <li>Look at 2.98-3.3 s for the waveforms. This is the three-phase fault response that the CIGRE Paris 2026 paper
 C4-10724 by Chang and Vanfretti compares with EMTP, shown again in their 2026 American Modelica Conference abstract.</li>
+<li>Start: the capacitors <code>c_a</code>, <code>c_b</code> and <code>c_c</code> of the converter's filter start at 0 V. The transformer
+does not determine their voltage, and tools would choose different values.</li>
 </ul>
 <p>
 Ported from <code>GFM.GFM_EMTPFull_Mod_TF_Test</code> of <a href=\"https://github.com/OpenIPSL/OpenIPSL/pull/362\">OpenIPSL pull request #362</a> (the unused modifier

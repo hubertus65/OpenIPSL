@@ -992,6 +992,8 @@ def gen_block(m):
                  "    annotation (Inline=false);\n"
                  "  end raw;\n")
     pvec = "{%s}" % ", ".join(("0.0" if p.mtype == "String" else "par." + p.name) for p in m.params) if m.params else "zeros(0)"
+    repeat_note = (" Each call starts from the states the previous sample left (<code>pre(x_k)</code>), so a tool may "
+                   "evaluate a sample more than once." if m.snapshot else "")
     if m.snapshot:
         nstates = "Functions.count(3) + Functions.count(5) + Functions.count(4)"
         snap_params = ('  parameter Real x_start[:]=fill(0.0, 0) "DLL states to continue from (the %d values of x from an earlier '
@@ -1098,11 +1100,11 @@ def gen_block(m):
         '        Text(extent={{-100,-40},{100,-80}}, textColor={0,0,0}, textString="%s"),\n'
         '        Text(extent={{-100,140},{100,100}}, textColor={0,0,255}, textString="%%name")}),\n'
         '    Documentation(info="<html>\n'
-        "<p>\nThe IEEE/CIGRE DLL model <strong>%s</strong> %s as a sampled block. The inputs are handed to the DLL once per "
+        "<p>\nThe IEEE/CIGRE DLL model <strong>%s</strong> %s as a sampled block. The DLL advances by one "
         "base sample in <code>when sample(0, Ts)</code> with the simulation time, <code>Ts</code> being read from the "
         "library, and the outputs are held between samples (zero-order hold), as in the host loop of the standard. Every "
         "sample is a time event, so every solver steps the DLL at the same instants; explicit Euler with the step "
-        "<code>Ts</code> is the cheapest setting.\n</p>\n"
+        "<code>Ts</code> is the cheapest setting.%s\n</p>\n"
         "<h4>Ports</h4>\n<p>\n%s\n</p>\n"
         '<table cellspacing=\\"0\\" cellpadding=\\"2\\" border=\\"1\\">\n'
         "<tr><th>Kind</th><th>Connector</th><th>DLL name</th><th>Description</th><th>DLL unit</th><th>Width</th></tr>\n%s\n</table>\n"
@@ -1122,7 +1124,7 @@ def gen_block(m):
            snap_params, num(m.Ts), m.np, pvec, m.np, ins, outs, m.nu, uunit, m.nu, snap_var, snap_ctor, m.ny, yunit, snap_xk + rawfn,
            m.block, m.library, m.nu, m.ny, m.np, m.states[2], m.block, m.library, m.nu, m.ny, m.np, m.states[2],
            mstr(m.name), mstr(m.info.get("ModelVersion")), snap_init,
-           uexpr, stepeq, m.block, yeq, mstr(m.library[:16]), html(m.name), html(m.info.get("ModelVersion")), uattr_note,
+           uexpr, stepeq, m.block, yeq, mstr(m.library[:16]), html(m.name), html(m.info.get("ModelVersion")), repeat_note, uattr_note,
            prow, m.full, snap_doc, doc_generated(m), m.block))
 
 

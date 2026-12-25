@@ -56,6 +56,8 @@ an ideal 230 kV source
 <code>gFM_GFL_IBR.out[11]</code> (P, MW) and <code>gFM_GFL_IBR.out[12]</code> (Q, Mvar), and <code>gFM_GFL_IBR.out[10]</code> (PLL frequency, Hz).</li>
 <li>Look at 1.98-2.25 s for the waveforms and 1.9-2.8 s for P, Q and the frequency (droop response). No figure of the
 papers uses this case.</li>
+<li>Start: the capacitors <code>c_a</code>, <code>c_b</code> and <code>c_c</code> of the converter's filter start at 0 V. The transformer
+does not determine their voltage, and tools would choose different values.</li>
 </ul>
 <p>
 Ported from <code>GFM.DYMOLA_GFL_Fstep</code> of <a href=\"https://github.com/OpenIPSL/OpenIPSL/pull/362\">OpenIPSL pull request #362</a>; StopTime 3 s as in

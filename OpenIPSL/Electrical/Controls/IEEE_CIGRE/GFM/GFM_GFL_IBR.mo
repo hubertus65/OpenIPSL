@@ -353,7 +353,13 @@ August 2026,
 </tr>
 <tr>
 <td><p>Last update</p></td>
-<td><p>2026-12</p></td>
+<td><p>2026-12-25 by <a href=\"https://github.com/hubertus65\">@hubertus65</a>, see Revisions (before: 2026-12)</p></td>
+</tr>
+<tr>
+<td><p>Revisions</p></td>
+<td><p>2026-12-25: every DLL step starts from the states the previous sample left. Before, a tool that evaluates the
+<code>when</code>-equation twice at one event, such as Modelon Impact, advanced the DLL by two samples instead of one. Results
+in Dymola are unchanged.</p></td>
 </tr>
 <tr>
 <td><p>Author</p></td>
