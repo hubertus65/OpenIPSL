@@ -49,5 +49,12 @@ equation
       Interval=0.0001,
       Tolerance=1e-06,
       __Dymola_fixedstepsize=0.0001,
-      __Dymola_Algorithm="Rkfix2"));
+      __Dymola_Algorithm="Rkfix2"),
+    Documentation(info="<html>
+<p>
+The governor on a machine at an infinite bus, with a gate deadband <code>db2 = 0.01</code>. After the fault at 2 s the gate moves by
+more than the deadband, so that the mechanical power <code>gENROU.PMECH</code> changes too; plot it with
+<code>gENROU.SPEED</code>.
+</p>
+</html>"));
 end WSIEG1;
