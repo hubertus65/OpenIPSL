@@ -6,7 +6,7 @@ tolerance 1e-6 or the model's own if tighter. The tests that ask for explicit Eu
 reference is Dymola at a tenth of the tolerance.
 
 **Agreement is not verification.** The three tools read the same model, so they agree on its errors as well. The comparison with PSAT and
-PSS/E is a separate set of 186 unit tests.
+PSS/E is a separate set of 186 unit tests; on this state all of them pass in Dymola and in Impact.
 
 ## Result
 
