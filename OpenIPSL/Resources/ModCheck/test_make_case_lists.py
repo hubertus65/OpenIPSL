@@ -144,6 +144,9 @@ class LibraryTests(unittest.TestCase):
         self.assertNotIn("compiler_options", self.listed(m, "impact", {"OpenIPSL.Tests." + m: o}))
 
     def test_array_elements_in_impact(self):
+        m = "OpenIPSL.Examples.Tutorial.Example_1.Example_1"
+        cs = case_list(build_cases(ROOT, {m: {"variables": ["a.out[11]"]}}), "impact")["cases"]
+        self.assertEqual(next(c for c in cs if c["model"] == m)["variables"], ["time", "a.out?11?"])
         m = "OpenIPSL.Tests.Machines.PSSE.GENROU"           # Impact's result filter reads [11] as a set of characters
         for tool, name in (("impact", "a.out?11?"), ("dymola", "a.out[11]"), ("openmodelica", "a.out[11]")):
             cs = case_list(build_cases(ROOT, {}, "tests", {m: ["a.out[11]"]}), tool, "tests")["cases"]

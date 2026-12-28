@@ -273,9 +273,9 @@ cases:
   - plantPadeDelay.SPEED
   - plantPadeDelay.PMECH
   - plantPadeDelay.PELEC
-  - yLinear[1].y
-  - yLinear[2].y
-  - yLinear[3].y
+  - yLinear?1?.y
+  - yLinear?2?.y
+  - yLinear?3?.y
 - name: OIPSL_LinearizationWithDelays_LinearVsNonlinearDeadband
   enabled: true
   model: OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinearDeadband
@@ -286,15 +286,15 @@ cases:
   modifiers: {}
   variables:
   - time
-  - yNonlinear[1]
-  - yNonlinear[2]
-  - yNonlinear[3]
-  - yDeadband.y[1]
-  - yDeadband.y[2]
-  - yDeadband.y[3]
-  - yNoDeadband.y[1]
-  - yNoDeadband.y[2]
-  - yNoDeadband.y[3]
+  - yNonlinear?1?
+  - yNonlinear?2?
+  - yNonlinear?3?
+  - yDeadband.y?1?
+  - yDeadband.y?2?
+  - yDeadband.y?3?
+  - yNoDeadband.y?1?
+  - yNoDeadband.y?2?
+  - yNoDeadband.y?3?
 - name: OIPSL_LinearizationWithDelays_PlantFixedDelay
   enabled: true
   model: OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay
