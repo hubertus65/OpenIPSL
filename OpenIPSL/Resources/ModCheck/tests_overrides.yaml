@@ -8,28 +8,48 @@ OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_SteadyStart:
   variables: ["gFM_GFL_IBR.out[8]", "gFM_GFL_IBR.out[10]", "gFM_GFL_IBR.out[11]", "gFM_GFL_IBR.out[12]"]
 OpenIPSL.Tests.Controls.IEEE_CIGRE.GFM.GFL_FaultRestart:
   variables: ["gFM_GFL_IBR.out[8]", "gFM_GFL_IBR.out[10]", "gFM_GFL_IBR.out[11]", "gFM_GFL_IBR.out[12]"]
-# No result in Dymola, so no variables were chosen from one.
+OpenIPSL.Tests.Branches.PSAT.ULTC_VoltageControlLimits:
+  variables: [uLTC.m, B1.v, B2.v]
+OpenIPSL.Tests.Wind.GE.WT_GustTest:
+  variables: [GE_WT_init.P, GE_WT_init.Q, GE_WT_init.turbine_Model1.wind_Power_Model1.Theta, GE_WT_init.turbine_Model1.wind_Power_Model1.Pm,
+    GE_WT_init.turbine_Model1.rotor_Model1.omega_turb]
 OpenIPSL.Tests.Wind.PSAT.WT_Test:
-  variables: [infiniteBus.P, infiniteBus.Q, dfig_Turbine.Wind_Speed]
+  variables: [dfig_Turbine.P, dfig_Turbine.Q, dfig_Turbine.Vbus, dfig_Turbine.mechaBlk1.omega_m, dfig_Turbine.elecDyn.iqrI, dfig_Turbine.windBlk1.Tm]
+# A power flow, constant by design; the published solution of the IEEE 13 Node Test Feeder has these values.
 OpenIPSL.Tests.ThreePhase.IEEE13:
-  variables: [InfBus.P, InfBus.Q, Bus632.Va, Bus671.Vb, Bus634.Vc]
+  variables: [InfBus.P, InfBus.Q, Bus632.Va, Bus671.Vb, Bus634.Vc, Bus675.Va, Bus671.angle_a, Bus675.angle_c]
 # Constant by design: a compiled library without inputs, and a power flow.
 OpenIPSL.Tests.Controls.IEEE_CIGRE.Generated.SCRX9.Examples.OpenLoop:
   variables: [dll.status, dll.EFD]
 OpenIPSL.Tests.ThreePhase.IEEE4:
-  variables: [InfiniteBus.P, InfiniteBus.Q, Bus1.Va, Bus1.Vb, Bus1.Vc]
-  openmodelica_options: [--tearingMethod=minimalTearing]      # M50
+  variables: [InfiniteBus.P, InfiniteBus.Q, Bus4.Va, Bus4.Vb, Bus4.Vc]
 OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
   variables: [infiniteBus.P, infiniteBus.Q, Bus3.Va, Bus3.Vb, Bus3.Vc]
   openmodelica_options: [--tearingMethod=minimalTearing]      # M50
 # The model asks for it: with its default tearing omc stops at initialization.
 OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
   openmodelica_options: [--tearingMethod=minimalTearing]
-# With its default tearing OpenModelica starts this one and the two IEEE4 tests from another solution of the initial equations than Dymola and
+# With its default tearing OpenModelica starts this one and IEEE4_MonoTri from another solution of the initial equations than Dymola and
 # Impact, without a message; with minimal tearing it finds theirs (FINDINGS.md, M50). The variables show whether the limiter acts.
 OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
   variables: [bus1.v, bus4.v, generator.vf, oXL.v_ref, oXL.field_current.ifield]
   openmodelica_options: [--tearingMethod=minimalTearing]
-# Dymola trips 0.085 s late, at the next unrelated event (FINDINGS.md, M54).
-OpenIPSL.Tests.Solar.PowerFactory.PVD1:
-  skip_dymola: the trip waits for the next event
+# The script takes the buses only, because these extend another test; the stabilizer is what they test.
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_Bypass:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M1N2:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M2N2:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M3N1:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M4N2:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M5N1:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N2:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2B.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N4:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2B.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M5N1:
+  variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2B.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]

@@ -13,7 +13,7 @@ sources:
     workspace: openipsl-xtool
 cases:
 - name: OIPSL_AKD_System_AKD
-  enabled: false
+  enabled: true
   model: OpenIPSL.Examples.AKD.System.AKD
   start_time: 0.0
   final_time: 10.0
@@ -241,13 +241,93 @@ cases:
   - time
   - B1.v
   - G1.machine.delta
+- name: OIPSL_LinearizationWithDelays_CompareDelayVariants
+  enabled: true
+  model: OpenIPSL.Examples.LinearizationWithDelays.CompareDelayVariants
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - plantFixedDelay.SPEED
+  - plantFixedDelay.PMECH
+  - plantFixedDelay.PELEC
+  - plantPadeDelay.SPEED
+  - plantPadeDelay.PMECH
+  - plantPadeDelay.PELEC
+- name: OIPSL_LinearizationWithDelays_LinearVsNonlinear
+  enabled: true
+  model: OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinear
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - plantFixedDelay.SPEED
+  - plantFixedDelay.PMECH
+  - plantFixedDelay.PELEC
+  - plantPadeDelay.SPEED
+  - plantPadeDelay.PMECH
+  - plantPadeDelay.PELEC
+  - yLinear[1].y
+  - yLinear[2].y
+  - yLinear[3].y
+- name: OIPSL_LinearizationWithDelays_LinearVsNonlinearDeadband
+  enabled: true
+  model: OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinearDeadband
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - yNonlinear[1]
+  - yNonlinear[2]
+  - yNonlinear[3]
+  - yDeadband.y[1]
+  - yDeadband.y[2]
+  - yDeadband.y[3]
+  - yNoDeadband.y[1]
+  - yNoDeadband.y[2]
+  - yNoDeadband.y[3]
+- name: OIPSL_LinearizationWithDelays_PlantFixedDelay
+  enabled: true
+  model: OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - SPEED
+  - PMECH
+  - PELEC
+- name: OIPSL_LinearizationWithDelays_PlantPadeDelay
+  enabled: true
+  model: OpenIPSL.Examples.LinearizationWithDelays.PlantPadeDelay
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - SPEED
+  - PMECH
+  - PELEC
 - name: OIPSL_Microgrids_IEEEMicrogrid_IEEEMicrogrid
   enabled: true
   model: OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid
   start_time: 0.0
   final_time: 20.0
   ncp: 1000
-  rtol: 1.000000e-06
+  rtol: 1.000000e-07
   modifiers: {}
   variables:
   - time
@@ -256,6 +336,7 @@ cases:
   - Diesel.gENROE.SPEED
   - Diesel.gENROE.EFD
   - Motor1.s
+  solver: Radau5ODE
 - name: OIPSL_Microgrids_UniversityCampus_CampusA_CampusGridA
   enabled: true
   model: OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA
@@ -970,7 +1051,7 @@ cases:
   - g3.gENSAL.SPEED
   - g4.gENSAL.SPEED
 - name: OIPSL_TwoAreas_Two_Areas_PSSE_AVR
-  enabled: false
+  enabled: true
   model: OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR
   start_time: 0.0
   final_time: 10.0

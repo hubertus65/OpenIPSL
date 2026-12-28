@@ -106,6 +106,19 @@ cases:
   - bus2.angle
   - bus3.angle
   - order2_1.delta
+- name: OIPSLT_Branches_PSAT_ULTC_VoltageControlLimits
+  enabled: true
+  model: OpenIPSL.Tests.Branches.PSAT.ULTC_VoltageControlLimits
+  start_time: 0.0
+  final_time: 100.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - uLTC.m
+  - B1.v
+  - B2.v
 - name: OIPSLT_Branches_PSSE_TwoWindingTransformer
   enabled: true
   model: OpenIPSL.Tests.Branches.PSSE.TwoWindingTransformer
@@ -785,6 +798,28 @@ cases:
   - tGTypeI.pm
   - bus3.angle
   - bus4.angle
+- name: OIPSLT_Controls_PSAT_TG_TGTypeVI_ThreeRatings
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeVI_ThreeRatings
+  start_time: 0.0
+  final_time: 1200.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - p100
+  - p50
+  - p200
+  - GEN1.v
+  - LOAD.v
+  - FAULT.v
+  - SHUNT.v
+  - G100.v
+  - G50.v
+  - machine100.delta
+  - machine50.delta
+  - tg50.Pm
 - name: OIPSLT_Controls_PSAT_TG_TGTypeVI_test
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.TG.TGTypeVI_test
@@ -871,6 +906,27 @@ cases:
   - gENROU.PELEC
   - gENROU.ANGLE
   - gENROU.anglev
+- name: OIPSLT_Controls_PSSE_ES_AC7B_FEX
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.AC7B_FEX
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - aC7B.EFD
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Controls_PSSE_ES_AC8B
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.AC8B
@@ -915,6 +971,27 @@ cases:
   - gENROU.PELEC
   - gENROU.ANGLE
   - gENROU.anglev
+- name: OIPSLT_Controls_PSSE_ES_DC4BMovingLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.DC4BMovingLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - dC4B.EFD
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Controls_PSSE_ES_ESAC1A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESAC1A
@@ -1003,6 +1080,27 @@ cases:
   - gENROE.PELEC
   - gENROE.ANGLE
   - gENROE.anglev
+- name: OIPSLT_Controls_PSSE_ES_ESDC2AMovingLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ESDC2AMovingLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - eSDC2A.EFD
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Controls_PSSE_ES_ESST1A
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESST1A
@@ -1069,6 +1167,50 @@ cases:
   - gENROU.PELEC
   - gENROU.ANGLE
   - gENROU.anglev
+- name: OIPSLT_Controls_PSSE_ES_ESST4BLimits
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ESST4BLimits
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - eSST4B.VR1.y
+  - eSST4B.VM1.y
+  - eSST4B.EFD
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - eSST4B.XADIFD
+- name: OIPSLT_Controls_PSSE_ES_ESST4BNoInnerIntegral
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ESST4BNoInnerIntegral
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - eSST4B.VR1.y
+  - eSST4B.VM1.y
+  - eSST4B.EFD
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - eSST4B.XADIFD
 - name: OIPSLT_Controls_PSSE_ES_ESURRY
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.ESURRY
@@ -1355,6 +1497,71 @@ cases:
   - gENROE.PELEC
   - gENROE.ANGLE
   - gENROE.anglev
+- name: OIPSLT_Controls_PSSE_ES_ST5BMovingLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ST5BMovingLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - sT5B.EFD
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
+- name: OIPSLT_Controls_PSSE_ES_ST5BOEL
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ST5BOEL
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - sT5B.oelActive.y
+  - sT5B.selectOEL.y
+  - sT5B.oelChannel.y
+  - sT5B.imLimitedLeadLag2.y
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - sT5B.VOEL
+  - gENROE.SPEED
+- name: OIPSLT_Controls_PSSE_ES_ST5BUEL
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.ST5BUEL
+  start_time: 0.0
+  final_time: 20.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - sT5B.uelActive.y
+  - sT5B.selectOEL.y
+  - sT5B.uelChannel.y
+  - sT5B.imLimitedLeadLag2.y
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - sT5B.VUEL
+  - gENROE.SPEED
 - name: OIPSLT_Controls_PSSE_ES_URST5T
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.URST5T
@@ -1377,6 +1584,27 @@ cases:
   - GEN1.angle
   - uRST5T.XADIFD
   - gENROU.PELEC
+- name: OIPSLT_Controls_PSSE_ES_URST5TMovingLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.ES.URST5TMovingLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - uRST5T.EFD
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+  - SHUNT.angle
 - name: OIPSLT_Controls_PSSE_PSS_IEEEST
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.PSS.IEEEST
@@ -1443,6 +1671,172 @@ cases:
   - eSST1A.XADIFD
   - gENROE.PELEC
   - gENROE.ANGLE
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_FilterRamp
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.FilterRamp
+  start_time: 0.0
+  final_time: 4.0
+  ncp: 4000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - e
+  - filter.u
+  - filter.y
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_Bypass
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_Bypass
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_M1N2
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M1N2
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_M2N2
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M2N2
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_M3N1
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M3N1
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_M4N2
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M4N2
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2A_M5N1
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M5N1
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2A.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2B_M2N2
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N2
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2B.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2B_M2N4
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N4
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2B.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_PSS_RampTrackingFilter_PSS2B_M5N1
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M5N1
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-08
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - constantLoad.angle
+  - pSS2B.VOTHSG
+  - gENROE.SPEED
+  - gENROE.PELEC
+  - eSST1A.EFD
 - name: OIPSLT_Controls_PSSE_Relays_TestFRQTPATLogic
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATLogic
@@ -1481,6 +1875,22 @@ cases:
   - constantLoad.angle
   - GEN1.angle
   - gen1.delta
+- name: OIPSLT_Controls_PSSE_Relays_TestTripAtBreakerExpiry
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.Relays.TestTripAtBreakerExpiry
+  start_time: 0.0
+  final_time: 2.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - tExpF
+  - tExpV
+  - ufTimer.f
+  - ufLater.f
+  - uvTimer.V
+  - uvLater.V
 - name: OIPSLT_Controls_PSSE_Relays_TestVTGTPATGeneratorBreaker
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestVTGTPATGeneratorBreaker
@@ -1585,6 +1995,28 @@ cases:
   - constantLoad.angle
   - gENROU.ISORCE
   - gENROU.anglev
+- name: OIPSLT_Controls_PSSE_TG_GGOV1AccelerationLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1AccelerationLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - gGOV1.gGOV1_Accel.FSRA
+  - gGOV1.gGOV1_Power.FSRN
+  - gGOV1.PMECH
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - gGOV1.PELEC
+  - gENROU.ISORCE
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DU
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DU
@@ -1607,6 +2039,28 @@ cases:
   - constantLoad.angle
   - gENROU.ISORCE
   - gENROU.anglev
+- name: OIPSLT_Controls_PSSE_TG_GGOV1DUAccelerationLimit
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUAccelerationLimit
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - gGOV1DU.gGOV1_Accel.FSRA
+  - gGOV1DU.gGOV1_Power.FSRN
+  - gGOV1DU.min_select.yMin
+  - gGOV1DU.V.y
+  - gGOV1DU.PMECH
+  - gENROU.SPEED
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
 - name: OIPSLT_Controls_PSSE_TG_GGOV1DUDroopGovernorOutput
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUDroopGovernorOutput
@@ -1634,7 +2088,7 @@ cases:
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DULoadLimit
   start_time: 0.0
   final_time: 10.0
-  ncp: 500
+  ncp: 5000
   rtol: 1.000000e-06
   modifiers: {}
   variables:
@@ -1700,7 +2154,7 @@ cases:
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1Diesel
   start_time: 0.0
   final_time: 10.0
-  ncp: 500
+  ncp: 5000
   rtol: 1.000000e-06
   modifiers: {}
   variables:
@@ -1744,7 +2198,7 @@ cases:
   model: OpenIPSL.Tests.Controls.PSSE.TG.GGOV1LoadLimit
   start_time: 0.0
   final_time: 10.0
-  ncp: 500
+  ncp: 5000
   rtol: 1.000000e-06
   modifiers: {}
   variables:
@@ -3261,6 +3715,116 @@ cases:
   - bus3.angle
   - bus2.angle
   - zIPJimma.Q
+- name: OIPSLT_Loads_PSSE_LoadBusFault
+  enabled: true
+  model: OpenIPSL.Tests.Loads.PSSE.LoadBusFault
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - LOAD.v
+  - gENROU.SPEED
+  - constantLoad.P
+  - constantLoad.Q
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - gENROU.PELEC
+  - gENROU.ISORCE
+- name: OIPSLT_Loads_PSSE_LoadBusFaultCharacteristic1
+  enabled: true
+  model: OpenIPSL.Tests.Loads.PSSE.LoadBusFaultCharacteristic1
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.I
+  - gENROU.Q
+- name: OIPSLT_Loads_PSSE_LoadBusFaultConstantCurrent
+  enabled: true
+  model: OpenIPSL.Tests.Loads.PSSE.LoadBusFaultConstantCurrent
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.I
+  - gENROU.Q
+- name: OIPSLT_Loads_PSSE_LoadBusFaultConstantPower
+  enabled: true
+  model: OpenIPSL.Tests.Loads.PSSE.LoadBusFaultConstantPower
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.I
+  - gENROU.Q
+- name: OIPSLT_Loads_PSSE_LoadBusFaultVariants
+  enabled: true
+  model: OpenIPSL.Tests.Loads.PSSE.LoadBusFaultVariants
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - constantLoad.v
+  - GEN1.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - gENROU.SPEED
+  - gENROU.PELEC
+  - gENROU.ISORCE
+  - gENROU.ANGLE
+  - gENROU.I
+  - gENROU.Q
 - name: OIPSLT_Machines_PSAT_InductiveMotorIII_SIMBOpenline_Test
   enabled: true
   model: OpenIPSL.Tests.Machines.PSAT.InductiveMotorIII_SIMBOpenline_Test
@@ -3862,6 +4426,23 @@ cases:
   - holdAndRelease.y
   - followLimit.y
   - followLimitPID.y
+- name: OIPSLT_NonElectrical_Continuous_SimpleLagLimVar
+  enabled: true
+  model: OpenIPSL.Tests.NonElectrical.Continuous.SimpleLagLimVar
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - leaveLimit.u
+  - limitDip.y
+  - movingLimits.u
+  - shortLag.u
+  - leaveLimit.y
+  - movingLimits.y
+  - shortLag.y
 - name: OIPSLT_NonElectrical_Nonlinear_Deadband2
   enabled: true
   model: OpenIPSL.Tests.NonElectrical.Nonlinear.Deadband2
@@ -3997,6 +4578,19 @@ cases:
   - SHUNT.v
   - constantLoad.angle
   - GEN1.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1PowerFactorReference
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1PowerFactorReference
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GEN1.v
+  - controller.VFlag.y
+  - converter.Qgen
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageControl
@@ -4107,6 +4701,27 @@ cases:
   - GEN1.angle
   - GEN2.angle
   - FAULT.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECA1_REECA1VoltageReference
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageReference
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GEN1.v
+  - controller.Qext
+  - controller.VFlag.y
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageControl
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControl
@@ -4129,6 +4744,27 @@ cases:
   - constantLoad.angle
   - GEN1.angle
   - GEN2.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageControlInjection
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControlInjection
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GEN1.v
+  - controller.pI_No_Windup.y
+  - controller.Iqcmd
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
 - name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageControlP
   enabled: true
   model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControlP
@@ -4142,6 +4778,28 @@ cases:
   - pv.RenewableController.pI_No_Windup.integral.y
   - pv.RenewableController.pI_No_Windup.y
   - pv.RenewableController.ccl.Iqmax
+  - pv.RenewableGenerator.Qgen
+  - GEN1.v
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageInjection
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageInjection
+  start_time: 0.0
+  final_time: 6.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - Tiq
+  - pv.RenewableController.Iqcmd
+  - pv.RenewableController.integrator2.y
   - pv.RenewableGenerator.Qgen
   - GEN1.v
   - constantLoad.v
@@ -4169,6 +4827,92 @@ cases:
   - GEN2.v
   - FAULT.v
   - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECB1_REECB1VoltageReference
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageReference
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GEN1.v
+  - controller.Qext
+  - controller.VFlag.y
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECCU1_REECCU1VoltageControlInjection
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageControlInjection
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - vref0
+  - GEN1.v
+  - controller.integrator2.y
+  - controller.Iqcmd
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+  - FAULT.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECCU1_REECCU1VoltageInjection
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageInjection
+  start_time: 0.0
+  final_time: 6.0
+  ncp: 5000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - Tiq
+  - GEN1.v
+  - controller.Iqcmd
+  - controller.integrator4.y
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
+  - SHUNT.v
+  - constantLoad.angle
+  - GEN1.angle
+  - GEN2.angle
+- name: OIPSLT_Renewable_PSSE_UnitTests_REECCU1_REECCU1VoltageReference
+  enabled: true
+  model: OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageReference
+  start_time: 0.0
+  final_time: 3.0
+  ncp: 3000
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GEN1.v
+  - controller.Qext
+  - controller.VFlag.y
+  - converter.Qgen
+  - constantLoad.v
+  - GEN2.v
+  - FAULT.v
   - constantLoad.angle
   - GEN1.angle
   - GEN2.angle
@@ -4574,6 +5318,9 @@ cases:
   - Bus632.Va
   - Bus671.Vb
   - Bus634.Vc
+  - Bus675.Va
+  - Bus671.angle_a
+  - Bus675.angle_c
 - name: OIPSLT_ThreePhase_IEEE4
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE4
@@ -4586,9 +5333,9 @@ cases:
   - time
   - InfiniteBus.P
   - InfiniteBus.Q
-  - Bus1.Va
-  - Bus1.Vb
-  - Bus1.Vc
+  - Bus4.Va
+  - Bus4.Vb
+  - Bus4.Vc
 - name: OIPSLT_ThreePhase_IEEE4_MonoTri
   enabled: true
   model: OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri
@@ -4604,6 +5351,21 @@ cases:
   - Bus3.Va
   - Bus3.Vb
   - Bus3.Vc
+- name: OIPSLT_Wind_GE_WT_GustTest
+  enabled: true
+  model: OpenIPSL.Tests.Wind.GE.WT_GustTest
+  start_time: 0.0
+  final_time: 40.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - GE_WT_init.P
+  - GE_WT_init.Q
+  - GE_WT_init.turbine_Model1.wind_Power_Model1.Theta
+  - GE_WT_init.turbine_Model1.wind_Power_Model1.Pm
+  - GE_WT_init.turbine_Model1.rotor_Model1.omega_turb
 - name: OIPSLT_Wind_GE_WT_Test
   enabled: true
   model: OpenIPSL.Tests.Wind.GE.WT_Test
@@ -4628,9 +5390,12 @@ cases:
   modifiers: {}
   variables:
   - time
-  - infiniteBus.P
-  - infiniteBus.Q
-  - dfig_Turbine.Wind_Speed
+  - dfig_Turbine.P
+  - dfig_Turbine.Q
+  - dfig_Turbine.Vbus
+  - dfig_Turbine.mechaBlk1.omega_m
+  - dfig_Turbine.elecDyn.iqrI
+  - dfig_Turbine.windBlk1.Tm
 - name: OIPSLT_Wind_PSSE_WT4G_WT4E1
   enabled: true
   model: OpenIPSL.Tests.Wind.PSSE.WT4G.WT4E1

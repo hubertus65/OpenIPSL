@@ -8,7 +8,8 @@ from the "Variables of interest" list in the documentation, for the tests from
 tests_variables.yaml. The tests run at 1e-6 or tighter whatever they state, and their annotated
 Euler runs become `fixed_step` cases. case_overrides.yaml and tests_overrides.yaml, keyed by
 model, replace or add case keys (variables, timeout_seconds); skip_<tool>, with the reason,
-disables the case in that tool's list; openmodelica_options are omc's flags for the case.
+disables the case in that tool's list; openmodelica_options are omc's flags for the case;
+impact_solver and impact_rtol are the solver and the tolerance in Impact only.
 """
 import re
 from pathlib import Path
@@ -128,6 +129,9 @@ def case_list(cases: list[dict], tool: str, suite: str = "examples") -> dict:
         dae, solver, step = c.pop("dae"), c.pop("solver"), c.pop("fixed_step")
         skip = {t: c.pop("skip_" + t, None) for t in ("dymola", "impact", "openmodelica")}
         options = c.pop("openmodelica_options", None)
+        impact = {k: c.pop("impact_" + k) for k in ("solver", "rtol") if "impact_" + k in c}
+        if tool == "impact":
+            c.update(impact)
         if skip[tool]:
             c["enabled"] = False
         if step and suite == "tests":

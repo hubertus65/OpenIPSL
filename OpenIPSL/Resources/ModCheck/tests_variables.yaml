@@ -369,6 +369,19 @@ OpenIPSL.Tests.Controls.PSAT.TG.TGTypeI_test:
 - tGTypeI.pm
 - bus3.angle
 - bus4.angle
+OpenIPSL.Tests.Controls.PSAT.TG.TGTypeVI_ThreeRatings:
+- p100
+- p50
+- p200
+- GEN1.v
+- LOAD.v
+- FAULT.v
+- SHUNT.v
+- G100.v
+- G50.v
+- machine100.delta
+- machine50.delta
+- tg50.Pm
 OpenIPSL.Tests.Controls.PSAT.TG.TGTypeVI_test:
 - bus1.v
 - bus2.v
@@ -419,6 +432,18 @@ OpenIPSL.Tests.Controls.PSSE.ES.AC7B:
 - gENROU.PELEC
 - gENROU.ANGLE
 - gENROU.anglev
+OpenIPSL.Tests.Controls.PSSE.ES.AC7B_FEX:
+- aC7B.EFD
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
 OpenIPSL.Tests.Controls.PSSE.ES.AC8B:
 - constantLoad.v
 - GEN1.v
@@ -445,6 +470,18 @@ OpenIPSL.Tests.Controls.PSSE.ES.DC4B:
 - gENROU.PELEC
 - gENROU.ANGLE
 - gENROU.anglev
+OpenIPSL.Tests.Controls.PSSE.ES.DC4BMovingLimit:
+- dC4B.EFD
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
 OpenIPSL.Tests.Controls.PSSE.ES.ESAC1A:
 - constantLoad.v
 - GEN1.v
@@ -497,6 +534,18 @@ OpenIPSL.Tests.Controls.PSSE.ES.ESDC2A:
 - gENROE.PELEC
 - gENROE.ANGLE
 - gENROE.anglev
+OpenIPSL.Tests.Controls.PSSE.ES.ESDC2AMovingLimit:
+- eSDC2A.EFD
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
 OpenIPSL.Tests.Controls.PSSE.ES.ESST1A:
 - constantLoad.v
 - GEN1.v
@@ -536,6 +585,32 @@ OpenIPSL.Tests.Controls.PSSE.ES.ESST4B:
 - gENROU.PELEC
 - gENROU.ANGLE
 - gENROU.anglev
+OpenIPSL.Tests.Controls.PSSE.ES.ESST4BLimits:
+- eSST4B.VR1.y
+- eSST4B.VM1.y
+- eSST4B.EFD
+- GEN1.v
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- eSST4B.XADIFD
+OpenIPSL.Tests.Controls.PSSE.ES.ESST4BNoInnerIntegral:
+- eSST4B.VR1.y
+- eSST4B.VM1.y
+- eSST4B.EFD
+- GEN1.v
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- eSST4B.XADIFD
 OpenIPSL.Tests.Controls.PSSE.ES.ESURRY:
 - constantLoad.v
 - GEN1.v
@@ -705,6 +780,44 @@ OpenIPSL.Tests.Controls.PSSE.ES.ST5B:
 - gENROE.PELEC
 - gENROE.ANGLE
 - gENROE.anglev
+OpenIPSL.Tests.Controls.PSSE.ES.ST5BMovingLimit:
+- sT5B.EFD
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.ES.ST5BOEL:
+- sT5B.oelActive.y
+- sT5B.selectOEL.y
+- sT5B.oelChannel.y
+- sT5B.imLimitedLeadLag2.y
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- sT5B.VOEL
+- gENROE.SPEED
+OpenIPSL.Tests.Controls.PSSE.ES.ST5BUEL:
+- sT5B.uelActive.y
+- sT5B.selectOEL.y
+- sT5B.uelChannel.y
+- sT5B.imLimitedLeadLag2.y
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- sT5B.VUEL
+- gENROE.SPEED
 OpenIPSL.Tests.Controls.PSSE.ES.URST5T:
 - uRST5T.EFD
 - uRST5T.simpleLagLimVar.outMax
@@ -718,6 +831,18 @@ OpenIPSL.Tests.Controls.PSSE.ES.URST5T:
 - GEN1.angle
 - uRST5T.XADIFD
 - gENROU.PELEC
+OpenIPSL.Tests.Controls.PSSE.ES.URST5TMovingLimit:
+- uRST5T.EFD
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
 OpenIPSL.Tests.Controls.PSSE.PSS.IEEEST:
 - constantLoad.v
 - GEN1.v
@@ -757,6 +882,109 @@ OpenIPSL.Tests.Controls.PSSE.PSS.PSS2B:
 - eSST1A.XADIFD
 - gENROE.PELEC
 - gENROE.ANGLE
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.FilterRamp:
+- e
+- filter.u
+- filter.y
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_Bypass:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M1N2:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M2N2:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M3N1:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M4N2:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_M5N1:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N2:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N4:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
+OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M5N1:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+- SHUNT.angle
 OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATLogic:
 - ufRideThrough.f
 - ufTripLatched.f
@@ -777,6 +1005,13 @@ OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATSyncGen:
 - constantLoad.angle
 - GEN1.angle
 - gen1.delta
+OpenIPSL.Tests.Controls.PSSE.Relays.TestTripAtBreakerExpiry:
+- tExpF
+- tExpV
+- ufTimer.f
+- ufLater.f
+- uvTimer.V
+- uvLater.V
 OpenIPSL.Tests.Controls.PSSE.Relays.TestVTGTPATGeneratorBreaker:
 - relay.trip
 - generatorBreaker.P_bus
@@ -836,6 +1071,19 @@ OpenIPSL.Tests.Controls.PSSE.TG.GGOV1:
 - constantLoad.angle
 - gENROU.ISORCE
 - gENROU.anglev
+OpenIPSL.Tests.Controls.PSSE.TG.GGOV1AccelerationLimit:
+- gGOV1.gGOV1_Accel.FSRA
+- gGOV1.gGOV1_Power.FSRN
+- gGOV1.PMECH
+- gENROU.SPEED
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- gGOV1.PELEC
+- gENROU.ISORCE
 OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DU:
 - gGOV1DU.PMECH
 - gENROU.PELEC
@@ -849,6 +1097,19 @@ OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DU:
 - constantLoad.angle
 - gENROU.ISORCE
 - gENROU.anglev
+OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUAccelerationLimit:
+- gGOV1DU.gGOV1_Accel.FSRA
+- gGOV1DU.gGOV1_Power.FSRN
+- gGOV1DU.min_select.yMin
+- gGOV1DU.V.y
+- gGOV1DU.PMECH
+- gENROU.SPEED
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
 OpenIPSL.Tests.Controls.PSSE.TG.GGOV1DUDroopGovernorOutput:
 - gGOV1DU.PMECH
 - gGOV1DU.gGOV1_Power.rSELECT.y
@@ -1749,6 +2010,71 @@ OpenIPSL.Tests.Loads.PSAT.LoadTestZipJimma:
 - bus3.angle
 - bus2.angle
 - zIPJimma.Q
+OpenIPSL.Tests.Loads.PSSE.LoadBusFault:
+- LOAD.v
+- gENROU.SPEED
+- constantLoad.P
+- constantLoad.Q
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- gENROU.PELEC
+- gENROU.ISORCE
+OpenIPSL.Tests.Loads.PSSE.LoadBusFaultCharacteristic1:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- gENROU.PELEC
+- gENROU.ISORCE
+- gENROU.ANGLE
+- gENROU.I
+- gENROU.Q
+OpenIPSL.Tests.Loads.PSSE.LoadBusFaultConstantCurrent:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- gENROU.PELEC
+- gENROU.ISORCE
+- gENROU.ANGLE
+- gENROU.I
+- gENROU.Q
+OpenIPSL.Tests.Loads.PSSE.LoadBusFaultConstantPower:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- gENROU.PELEC
+- gENROU.ISORCE
+- gENROU.ANGLE
+- gENROU.I
+- gENROU.Q
+OpenIPSL.Tests.Loads.PSSE.LoadBusFaultVariants:
+- constantLoad.v
+- GEN1.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- gENROU.SPEED
+- gENROU.PELEC
+- gENROU.ISORCE
+- gENROU.ANGLE
+- gENROU.I
+- gENROU.Q
 OpenIPSL.Tests.Machines.PSAT.InductiveMotorIII_SIMBOpenline_Test:
 - motorTypeI.v
 - infiniteBus.P
@@ -2089,6 +2415,14 @@ OpenIPSL.Tests.NonElectrical.Continuous.PI_No_Windup:
 - holdAndRelease.y
 - followLimit.y
 - followLimitPID.y
+OpenIPSL.Tests.NonElectrical.Continuous.SimpleLagLimVar:
+- leaveLimit.u
+- limitDip.y
+- movingLimits.u
+- shortLag.u
+- leaveLimit.y
+- movingLimits.y
+- shortLag.y
 OpenIPSL.Tests.Renewable.PSSE.BESSPlant:
 - bESS.RenewableGenerator.Pgen
 - bESS.RenewableGenerator.Qgen
@@ -2156,6 +2490,10 @@ OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1CurrentLimitQ:
 - SHUNT.v
 - constantLoad.angle
 - GEN1.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1PowerFactorReference:  # constant
+- GEN1.v
+- controller.VFlag.y
+- converter.Qgen
 OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageControl:
 - wind.RenewableController.pI_No_Windup.integral.y
 - wind.RenewableController.pI_No_Windup.y
@@ -2221,6 +2559,18 @@ OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageQControl:
 - GEN1.angle
 - GEN2.angle
 - FAULT.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECA1.REECA1VoltageReference:
+- GEN1.v
+- controller.Qext
+- controller.VFlag.y
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
 OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControl:
 - pv.RenewableController.pI_No_Windup.integral.y
 - pv.RenewableController.pI_No_Windup.y
@@ -2234,10 +2584,35 @@ OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControl:
 - constantLoad.angle
 - GEN1.angle
 - GEN2.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControlInjection:
+- GEN1.v
+- controller.pI_No_Windup.y
+- controller.Iqcmd
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
 OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageControlP:
 - pv.RenewableController.pI_No_Windup.integral.y
 - pv.RenewableController.pI_No_Windup.y
 - pv.RenewableController.ccl.Iqmax
+- pv.RenewableGenerator.Qgen
+- GEN1.v
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageInjection:
+- Tiq
+- pv.RenewableController.Iqcmd
+- pv.RenewableController.integrator2.y
 - pv.RenewableGenerator.Qgen
 - GEN1.v
 - constantLoad.v
@@ -2256,6 +2631,56 @@ OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageQControl:
 - GEN2.v
 - FAULT.v
 - SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECB1.REECB1VoltageReference:
+- GEN1.v
+- controller.Qext
+- controller.VFlag.y
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageControlInjection:
+- vref0
+- GEN1.v
+- controller.integrator2.y
+- controller.Iqcmd
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+- FAULT.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageInjection:
+- Tiq
+- GEN1.v
+- controller.Iqcmd
+- controller.integrator4.y
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
+- SHUNT.v
+- constantLoad.angle
+- GEN1.angle
+- GEN2.angle
+OpenIPSL.Tests.Renewable.PSSE.UnitTests.REECCU1.REECCU1VoltageReference:
+- GEN1.v
+- controller.Qext
+- controller.VFlag.y
+- converter.Qgen
+- constantLoad.v
+- GEN2.v
+- FAULT.v
 - constantLoad.angle
 - GEN1.angle
 - GEN2.angle

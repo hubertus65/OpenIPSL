@@ -38,8 +38,19 @@ OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discrete:
   skip_impact: Modelica.Clocked is not supported
 OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Continuous:
   skip_impact: Modelica.Clocked is not supported
-# Impact finds the solution with zero voltage and reports success (FINDINGS.md M10, M15).
-OpenIPSL.Examples.AKD.System.AKD:
-  skip_impact: zero-voltage solution until upstream PR 510 is merged
-OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR:
-  skip_impact: zero voltage at bus 9 from the fault on, until upstream PR 510 is merged
+# The DC links of its two drives ring at 5 kHz almost without damping (Cdc is 1e-6 F). CVode needs 1.1 million steps for that, Radau5 41,000 (M9).
+OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid:
+  impact_solver: Radau5ODE
+  impact_rtol: 1.0e-07
+# Their documentation names the signals, but not under "Variables of interest".
+OpenIPSL.Examples.LinearizationWithDelays.CompareDelayVariants:
+  variables: [plantFixedDelay.SPEED, plantFixedDelay.PMECH, plantFixedDelay.PELEC, plantPadeDelay.SPEED, plantPadeDelay.PMECH, plantPadeDelay.PELEC]
+OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinear:
+  variables: [plantFixedDelay.SPEED, plantFixedDelay.PMECH, plantFixedDelay.PELEC, plantPadeDelay.SPEED, plantPadeDelay.PMECH, plantPadeDelay.PELEC, "yLinear[1].y", "yLinear[2].y", "yLinear[3].y"]
+OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinearDeadband:
+  variables: ["yNonlinear[1]", "yNonlinear[2]", "yNonlinear[3]", "yDeadband.y[1]", "yDeadband.y[2]", "yDeadband.y[3]", "yNoDeadband.y[1]", "yNoDeadband.y[2]", "yNoDeadband.y[3]"]
+# On their own both stay at the operating point.
+OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay:
+  variables: [SPEED, PMECH, PELEC]
+OpenIPSL.Examples.LinearizationWithDelays.PlantPadeDelay:
+  variables: [SPEED, PMECH, PELEC]

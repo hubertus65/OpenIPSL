@@ -11,7 +11,7 @@ CASES = {c["model"].removeprefix("OpenIPSL.Examples."): c for c in build_cases(R
 
 class Generator(unittest.TestCase):
     def test_all_runnable_examples(self):
-        self.assertEqual(len(CASES), 74)
+        self.assertEqual(len(CASES), 79)
         self.assertNotIn("KundurSMIB.SMIB_Partial", CASES)
 
     def test_annotated_settings(self):
@@ -42,7 +42,8 @@ class Generator(unittest.TestCase):
     def test_variables(self):
         self.assertEqual(CASES["Tutorial.Example_1.Example_1"]["variables"],
                          ["time", "B1.v", "B2.v", "G1.machine.delta"])
-        self.assertEqual([m for m, c in CASES.items() if c["variables"] == ["time"]], [])
+        overrides = yaml.safe_load((Path(__file__).parent / "case_overrides.yaml").read_text())
+        self.assertEqual([c["model"] for c in build_cases(ROOT, overrides) if c["variables"] == ["time"]], [])
 
     def test_overrides(self):
         m = "OpenIPSL.Examples.AKD.System.AKD"
@@ -58,13 +59,21 @@ class Generator(unittest.TestCase):
         self.assertEqual(enabled, {"dymola": True, "impact": False})
         self.assertFalse(any("skip_impact" in c for t in enabled for c in case_list(cs, t)["cases"]))
 
+    def test_solver_in_impact_only(self):
+        m = "OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid"
+        cs = build_cases(ROOT, {m: {"impact_solver": "Radau5ODE", "impact_rtol": 1e-7}})
+        case = {t: next(c for c in case_list(cs, t)["cases"] if c["model"] == m) for t in ("dymola", "impact")}
+        self.assertEqual((case["impact"]["solver"], case["impact"]["rtol"]), ("Radau5ODE", 1e-7))
+        self.assertNotEqual(case["dymola"].get("solver"), "Radau5ODE")
+        self.assertGreater(case["dymola"]["rtol"], 1e-7)
+        self.assertFalse(any(k.startswith("impact_") for c in case.values() for k in c))
+
     def test_cases_left_out(self):
         overrides = yaml.safe_load((Path(__file__).parent / "case_overrides.yaml").read_text())
         off = {t: [c["model"].rsplit(".", 1)[1] for c in case_list(build_cases(ROOT, overrides), t)["cases"]
                    if not c["enabled"]] for t in ("dymola", "impact")}
         self.assertEqual(off, {"dymola": [], "impact": [
-            "AKD", "Nordic44_Original_Case_Bus_Fault", "FourthOrder_AVRII_Discrete", "FourthOrder_AVRII_Discretized_Continuous",
-            "Two_Areas_PSSE_AVR"]})
+            "Nordic44_Original_Case_Bus_Fault", "FourthOrder_AVRII_Discrete", "FourthOrder_AVRII_Discretized_Continuous"]})
 
     def test_two_lists_same_cases(self):
         cs = build_cases(ROOT, {})
@@ -85,7 +94,7 @@ class LibraryTests(unittest.TestCase):
         cls.cases = {c["model"].removeprefix("OpenIPSL.Tests."): c for c in build_cases(ROOT, {}, "tests")}
 
     def test_all_runnable_tests(self):
-        self.assertEqual(len(self.cases), 232)
+        self.assertEqual(len(self.cases), 271)
         self.assertNotIn("Controls.IEEE_CIGRE.GFM.package", self.cases)
 
     def test_annotation_not_read_from_documentation(self):
@@ -118,7 +127,7 @@ class LibraryTests(unittest.TestCase):
         cases = case_list(build_cases(ROOT, overrides, "tests", chosen), "dymola", "tests")["cases"]
         self.assertEqual([c["model"] for c in cases if c["enabled"] and len(c["variables"]) < 2], [])
         self.assertEqual([c["model"] for c in cases if len(c["variables"]) > 13], [])
-        self.assertEqual(sum(not c["enabled"] for c in cases), 1)      # PVD1
+        self.assertEqual([c["model"] for c in cases if not c["enabled"]], [])
 
     def listed(self, model, tool, overrides=None):
         model = "OpenIPSL.Tests." + model
