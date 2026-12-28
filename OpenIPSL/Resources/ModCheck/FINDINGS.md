@@ -100,7 +100,7 @@ Status is *open* unless stated. *Fixed on* a branch means a local branch with a 
 | M64 | `Electrical/Solar/PowerFactory/DIgSILENT/PV_Plant.mo` | Below about 0.2 % of the rated power the plant does not start in steady state. The documentation says so only for `P_0=0`. By reading |
 | M65 | `Electrical/Wind/GE/Type_3/GE_WT.mo` | `pimax` is in radians; a value in degrees, such as 27, is accepted without a message |
 | M66 | `Tests/Wind/PSAT/WT_Test.mo:5` | `V_b=1`: the base voltage is 1 V. No effect on the results |
-| M67 | upstream issue #458 | Says that the capacitor equations are missing. They exist, in the declarations. A comment there needs the owner's word |
+| M67 | upstream issue #458 | Says that the capacitor equations are missing. They exist, in the declarations. *Commented there on 2026-12-28.* |
 | M68 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | OpenModelica cannot start it, before and after M25. Cause not yet known |
 | M69 | `Tests` | No test for `ElmVac` at 60 Hz, `PV_Plant` with `P_0=0`, or two angle steps in one event; the fixes were checked with temporary models |
 | M70 | `Examples/N44/Base_Case/Nordic44_Base_Case.mo` | OpenModelica fails at the initialization, a nonlinear system of the network, before and after M27. The Nordic 44 examples were not run in OpenModelica before. Cause not yet known |

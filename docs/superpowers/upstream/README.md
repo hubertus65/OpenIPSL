@@ -33,21 +33,21 @@ State on 2026-12-25. Four are submitted; three wait, on the owner's decision. Al
 
 ## Round 5
 
-State on 2026-12-28. None is submitted. All are merged into `dev/Impact`, which also has the maintainer's open pull requests
+State on 2026-12-28. All are submitted and merged into `dev/Impact`, which also has the maintainer's open pull requests
 (`trial/upstream-open-prs`). They start from `upstream/master` d8b341e6, except the two that need an earlier branch.
 
 | Branch | Draft | Findings | State |
 |---|---|---|---|
-| `fix/powerfactory-pv-trip` | `powerfactory-pv-trip.md` | M53, M54, M57 | ready; starts from the branch of PR 530 |
-| `fix/opencps-noise-conjugate` | `opencps-noise.md` | M25 | ready; closes issue #459 |
-| `fix/self-connections` | `self-connections.md` | M27 | ready |
-| `fix/ggov1-test-interval` | `ggov1-interval.md` | M51 | ready |
-| `fix/ultc-voltage-control-limits` | `ultc-voltage-control.md` | M16 | ready |
-| `fix/bus-frequency-jump` | `bus-frequency.md` | M49 | ready |
-| `fix/psat-wind-test` | `psat-wind-test.md` | M46 | ready |
-| `docs/psat-motor-startup` | `psat-motors-sup.md` | M55 | ready; starts from the branch of PR 531 |
-| `fix/ge-turbine-start` | `ge-turbine.md` | M38 | ready |
-| `fix/three-phase-test-units` | `three-phase-units.md` | M45 | ready |
-| `fix/cim-start-speed` | `cim-start.md` | M44 | ready |
+| `fix/powerfactory-pv-trip` | `powerfactory-pv-trip.md` | M53, M54, M57 | PR 545; starts from the branch of PR 530 |
+| `fix/opencps-noise-conjugate` | `opencps-noise.md` | M25 | PR 546; closes issue #459 |
+| `fix/self-connections` | `self-connections.md` | M27 | PR 547 |
+| `fix/ggov1-test-interval` | `ggov1-interval.md` | M51 | PR 548 |
+| `fix/ultc-voltage-control-limits` | `ultc-voltage-control.md` | M16 | PR 549 |
+| `fix/bus-frequency-jump` | `bus-frequency.md` | M49 | PR 550 |
+| `fix/psat-wind-test` | `psat-wind-test.md` | M46 | PR 551 |
+| `docs/psat-motor-startup` | `psat-motors-sup.md` | M55 | PR 552; starts from the branch of PR 531 |
+| `fix/ge-turbine-start` | `ge-turbine.md` | M38 | PR 553 |
+| `fix/three-phase-test-units` | `three-phase-units.md` | M45 | PR 554 |
+| `fix/cim-start-speed` | `cim-start.md` | M44 | PR 555 |
 
-`modcheck-openipsl-findings.md` is the draft for ModCheck's `openipsl-findings` (H1 to H6).
+`modcheck-openipsl-findings.md` is ModCheck PR 77, `openipsl-findings` (H1 to H6).
