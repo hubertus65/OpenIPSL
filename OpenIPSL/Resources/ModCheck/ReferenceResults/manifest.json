@@ -1246,18 +1246,18 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 9.95,
-      "steps": 668,
-      "function_evaluations": 1101,
-      "jacobian_evaluations": 294,
-      "state_events": 28,
+      "cpu_time": 8.72,
+      "steps": 684,
+      "function_evaluations": 859,
+      "jacobian_evaluations": 574,
+      "state_events": 43,
       "time_events": 0,
-      "result_points": 1058,
+      "result_points": 1088,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 15.851348799886182,
-      "samples": 1058,
+      "wall_time": 16.006855099927634,
+      "samples": 1088,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -1267,10 +1267,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 42946,
+    "bytes": 39786,
     "record": {
       "schema": 1,
-      "record_id": "5de48b42671e61e25016a53a5cf0138f6be1660dffed3068ff5e754ad1a7ed82",
+      "record_id": "76314c623fbfbff19ffe62eaa6a3c82a22fed40eb577e593d2b30fa43120d89d",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "8aed2bd1adb95f2c85e62b850ce7f4ab8a26b9b9c5ffa26a414b5c12ea2522a8",
@@ -1291,13 +1291,13 @@
         ]
       },
       "result": {
-        "bytes": 42946,
+        "bytes": 39786,
         "file": "OIPSL_Microgrids_UniversityCampus_CampusA_CampusGridA.npz",
         "format": "npz",
-        "sha256": "33a6b264d4577722911bf88ef97f8cd7f891bcd32f06752d783a43103cf393b4"
+        "sha256": "cd99ce298461a18302a3e51e059be32600bcc9785e211bc43123c265576cbe47"
       },
       "run": {
-        "utc": "2026-12-24T01:15:41+00:00",
+        "utc": "2026-12-28T21:27:05+00:00",
         "modcheck": {
           "api": 1
         }
@@ -1315,18 +1315,18 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.224,
-      "steps": 1036,
-      "function_evaluations": 1913,
-      "jacobian_evaluations": 215,
-      "state_events": 11,
+      "cpu_time": 0.185,
+      "steps": 845,
+      "function_evaluations": 1615,
+      "jacobian_evaluations": 104,
+      "state_events": 3,
       "time_events": 2,
-      "result_points": 5027,
+      "result_points": 5012,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 4.372676800005138,
-      "samples": 5027,
+      "wall_time": 4.735782400006428,
+      "samples": 5012,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -1336,10 +1336,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 137493,
+    "bytes": 140277,
     "record": {
       "schema": 1,
-      "record_id": "69b8e2c5e5ef7f309d2e90097a1ca835f36f2fc7294533e8d992aa16a6dbaa17",
+      "record_id": "f7d14f79f5e66a6b5428e84b41fb35c46eb2c66e89113fe96ea83404b14d9a37",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "eb77701a6ba35f2fbaf47cc08d4ab1b2f94c0926b191ec22aa13c33111ac8e5f",
@@ -1360,13 +1360,13 @@
         ]
       },
       "result": {
-        "bytes": 137493,
+        "bytes": 140277,
         "file": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_CTG1.npz",
         "format": "npz",
-        "sha256": "2a2c6b9253cef3d47500e78d0e1b0f3f4e6bcd05fee2d32fdff86de25bcbec4f"
+        "sha256": "64c61f6876bb1c0946856309ca58b36dd1437b9fc847d5520b66f348e3d9ecb9"
       },
       "run": {
-        "utc": "2026-12-24T01:15:45+00:00",
+        "utc": "2026-12-28T21:27:10+00:00",
         "modcheck": {
           "api": 1
         }
@@ -1453,18 +1453,18 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 0.284,
-      "steps": 1322,
-      "function_evaluations": 2336,
-      "jacobian_evaluations": 408,
-      "state_events": 23,
+      "cpu_time": 0.25,
+      "steps": 1348,
+      "function_evaluations": 2385,
+      "jacobian_evaluations": 419,
+      "state_events": 24,
       "time_events": 2,
-      "result_points": 5052,
+      "result_points": 5053,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 3.6418667000252753,
-      "samples": 5052,
+      "wall_time": 4.1510304000694305,
+      "samples": 5053,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
       "spread_applied": true
@@ -1474,10 +1474,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 136424,
+    "bytes": 135925,
     "record": {
       "schema": 1,
-      "record_id": "fbcd5d218a8e5db4c7af4306f4930de2cdeb814aab2013ccfd942020ebec3be7",
+      "record_id": "ad848bd4bd5c2f0cdbabfa1bfd3c1939060a1cc0275905b42c0216382e09cf58",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "71f9a06fb0fffbcb6da420016f58c8b05764ab6587ce0225b1d8441a722a3816",
@@ -1498,13 +1498,13 @@
         ]
       },
       "result": {
-        "bytes": 136424,
+        "bytes": 135925,
         "file": "OIPSL_Microgrids_UniversityCampus_CampusA_GUnitTest_STG1.npz",
         "format": "npz",
-        "sha256": "455ebaac6f3543a75755cb7c008ce0b507382e7e5336309824d89a04f3046336"
+        "sha256": "685efc4314fc90dce98dc364dff63287cd0f1319c22eb36e5226f5ae08d50e85"
       },
       "run": {
-        "utc": "2026-12-24T01:15:53+00:00",
+        "utc": "2026-12-28T21:27:14+00:00",
         "modcheck": {
           "api": 1
         }
@@ -1593,17 +1593,17 @@
       "time"
     ],
     "metrics": {
-      "cpu_time": 30.3,
-      "steps": 286,
-      "function_evaluations": 618,
-      "jacobian_evaluations": 134,
+      "cpu_time": 21.6,
+      "steps": 206,
+      "function_evaluations": 436,
+      "jacobian_evaluations": 146,
       "state_events": 3,
       "time_events": 0,
       "result_points": 508,
       "kind": "dynamic",
       "solver": "DASSL",
       "rtol": 1e-07,
-      "wall_time": 35.467407000018284,
+      "wall_time": 28.400522399926558,
       "samples": 508,
       "dymola_version": "Dymola Version 2027x, 2026-10-28",
       "msl_version": "4.0.0",
@@ -1614,10 +1614,10 @@
     "units": {},
     "display_units": {},
     "format": "npz",
-    "bytes": 21717,
+    "bytes": 16625,
     "record": {
       "schema": 1,
-      "record_id": "9800d634cb74d422fd3a70128ca49e8a1da141ab80cbe1aa6f3d59b7b46fbf38",
+      "record_id": "90b3fbf284c6aad7d54fcbd7424d3ebcac1b4a1f68b94e06d97215d0a9def77e",
       "executable": {},
       "experiment": {
         "case_entry_sha256": "681893b476d800f4db3abfc5415c633d44497d8b9545841861d904716d7bc2b9",
@@ -1638,13 +1638,13 @@
         ]
       },
       "result": {
-        "bytes": 21717,
+        "bytes": 16625,
         "file": "OIPSL_Microgrids_UniversityCampus_CampusB_CampusGridB.npz",
         "format": "npz",
-        "sha256": "ffbc8393fb89c50da6e9bca28e6cafbe2a8ebaf49ebd53a4a9ac046ad2c2b715"
+        "sha256": "846017dff2c2393e0342cd5647fa82623316360eec3ad3908c15d6a5b212195b"
       },
       "run": {
-        "utc": "2026-12-24T01:16:33+00:00",
+        "utc": "2026-12-28T21:27:43+00:00",
         "modcheck": {
           "api": 1
         }
@@ -5031,6 +5031,361 @@
       },
       "run": {
         "utc": "2026-12-24T01:25:00+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_LinearizationWithDelays_CompareDelayVariants",
+    "model": "OpenIPSL.Examples.LinearizationWithDelays.CompareDelayVariants",
+    "variables": [
+      "plantFixedDelay.PELEC",
+      "plantFixedDelay.PMECH",
+      "plantFixedDelay.SPEED",
+      "plantPadeDelay.PELEC",
+      "plantPadeDelay.PMECH",
+      "plantPadeDelay.SPEED",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.274,
+      "steps": 223,
+      "function_evaluations": 426,
+      "jacobian_evaluations": 35,
+      "state_events": 0,
+      "time_events": 1,
+      "result_points": 5003,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 8.924161699833348,
+      "samples": 5003,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 180187,
+    "record": {
+      "schema": 1,
+      "record_id": "866ca5e2840388a8e42ff17d4c6b951d72a142cf412a535f16e496856f6148a8",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "a4a79bfb754d76cf05a54bb7629d37248d3c256124317a6db4199834486c57ea",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.LinearizationWithDelays.CompareDelayVariants",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 180187,
+        "file": "OIPSL_LinearizationWithDelays_CompareDelayVariants.npz",
+        "format": "npz",
+        "sha256": "a82d22ad15b5a5afdda075bfddc5f65e11059a349e295fa366242d327c9dda88"
+      },
+      "run": {
+        "utc": "2026-12-28T21:26:32+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_LinearizationWithDelays_LinearVsNonlinear",
+    "model": "OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinear",
+    "variables": [
+      "plantFixedDelay.PELEC",
+      "plantFixedDelay.PMECH",
+      "plantFixedDelay.SPEED",
+      "plantPadeDelay.PELEC",
+      "plantPadeDelay.PMECH",
+      "plantPadeDelay.SPEED",
+      "time",
+      "yLinear[1].y",
+      "yLinear[2].y",
+      "yLinear[3].y"
+    ],
+    "metrics": {
+      "cpu_time": 0.37,
+      "steps": 240,
+      "function_evaluations": 460,
+      "jacobian_evaluations": 35,
+      "state_events": 0,
+      "time_events": 1,
+      "result_points": 5003,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 4.135278600035235,
+      "samples": 5003,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 266395,
+    "record": {
+      "schema": 1,
+      "record_id": "81d17e45aea433bae82287723ca4f733c01830250867fb4e009c289a0033f1ee",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "7969dae144e54550b48941c3fb60423578980199726d4c64f629c2a4e3386d23",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinear",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 266395,
+        "file": "OIPSL_LinearizationWithDelays_LinearVsNonlinear.npz",
+        "format": "npz",
+        "sha256": "f87463c6d10bd88cd4d90ae93b08e31e442550e6faa5ff35c3896a402fb31881"
+      },
+      "run": {
+        "utc": "2026-12-28T21:26:36+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_LinearizationWithDelays_LinearVsNonlinearDeadband",
+    "model": "OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinearDeadband",
+    "variables": [
+      "time",
+      "yDeadband.y[1]",
+      "yDeadband.y[2]",
+      "yDeadband.y[3]",
+      "yNoDeadband.y[1]",
+      "yNoDeadband.y[2]",
+      "yNoDeadband.y[3]",
+      "yNonlinear[1]",
+      "yNonlinear[2]",
+      "yNonlinear[3]"
+    ],
+    "metrics": {
+      "cpu_time": 0.365,
+      "steps": 619,
+      "function_evaluations": 1295,
+      "jacobian_evaluations": 154,
+      "state_events": 1,
+      "time_events": 2000,
+      "result_points": 6190,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 4.239676099969074,
+      "samples": 6190,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 318914,
+    "record": {
+      "schema": 1,
+      "record_id": "604a95453b61a4c37e3593fb62ed3b5be30b1a4bca6df3432cc9bb7fee7eafd2",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "9a53ad7f174aa496673abf1d87a83bc15132c4fcb110087d6af2a24c1923201e",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.LinearizationWithDelays.LinearVsNonlinearDeadband",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 318914,
+        "file": "OIPSL_LinearizationWithDelays_LinearVsNonlinearDeadband.npz",
+        "format": "npz",
+        "sha256": "819a0e96199e1447376ad958eacef24a9101917db02b831a31b335837f1ac880"
+      },
+      "run": {
+        "utc": "2026-12-28T21:26:40+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_LinearizationWithDelays_PlantFixedDelay",
+    "model": "OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay",
+    "variables": [
+      "PELEC",
+      "PMECH",
+      "SPEED",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.115,
+      "steps": 23,
+      "function_evaluations": 23,
+      "jacobian_evaluations": 22,
+      "state_events": 0,
+      "time_events": 0,
+      "result_points": 5002,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 4.47507550008595,
+      "samples": 5002,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 52241,
+    "record": {
+      "schema": 1,
+      "record_id": "eb2b85300eb0af5daf31e099e3aec87aec9b7e7f60823671803a2c9dbc005684",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "600b4f4a20723f8ac1c99cb43429ca4d95cc374c3ba55bd617cd42554a67928f",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 52241,
+        "file": "OIPSL_LinearizationWithDelays_PlantFixedDelay.npz",
+        "format": "npz",
+        "sha256": "ae99db204354677c9ca64dce10b92bc4b0a919f5191de97267ff0ec0f6b011ac"
+      },
+      "run": {
+        "utc": "2026-12-28T21:26:45+00:00",
+        "modcheck": {
+          "api": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "OIPSL_LinearizationWithDelays_PlantPadeDelay",
+    "model": "OpenIPSL.Examples.LinearizationWithDelays.PlantPadeDelay",
+    "variables": [
+      "PELEC",
+      "PMECH",
+      "SPEED",
+      "time"
+    ],
+    "metrics": {
+      "cpu_time": 0.119,
+      "steps": 23,
+      "function_evaluations": 23,
+      "jacobian_evaluations": 22,
+      "state_events": 0,
+      "time_events": 0,
+      "result_points": 5002,
+      "kind": "dynamic",
+      "solver": "DASSL",
+      "rtol": 1e-07,
+      "wall_time": 3.9705533999949694,
+      "samples": 5002,
+      "dymola_version": "Dymola Version 2027x, 2026-10-28",
+      "msl_version": "4.0.0",
+      "spread_applied": true
+    },
+    "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+    "tool": "dymola",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 51906,
+    "record": {
+      "schema": 1,
+      "record_id": "95377e8865206d44ab0e0d27c6534957c4347ef53281abf2ceca956f38078089",
+      "executable": {},
+      "experiment": {
+        "case_entry_sha256": "fb84ecefce42bbf13bdda95c1e4c7661a32e864d90dde342ee069a0224545fcd",
+        "descriptor": "dymola 2027x, 2026-10-28, MSL 4.0.0, Dassl",
+        "rtol_factor": 0.1
+      },
+      "model": {
+        "class": "OpenIPSL.Examples.LinearizationWithDelays.PlantPadeDelay",
+        "libraries": [
+          {
+            "name": "OpenIPSL",
+            "uses": {
+              "Complex": "4.0.0",
+              "Modelica": "4.0.0"
+            },
+            "version": "3.2.0-dev"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 51906,
+        "file": "OIPSL_LinearizationWithDelays_PlantPadeDelay.npz",
+        "format": "npz",
+        "sha256": "aeb820ca5110c15938bac2d452b59585a9a5ab91b57bc250bc2519b2b3955f66"
+      },
+      "run": {
+        "utc": "2026-12-28T21:26:49+00:00",
         "modcheck": {
           "api": 1
         }

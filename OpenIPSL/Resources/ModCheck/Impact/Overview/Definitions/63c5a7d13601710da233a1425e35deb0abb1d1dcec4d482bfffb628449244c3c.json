@@ -9,7 +9,7 @@
      },
      {
       "name": "final_time",
-      "value": 20.0
+      "value": 10.0
      },
      {
       "name": "interval",
@@ -19,8 +19,8 @@
     "simulationLogLevel": "WARNING",
     "simulationOptions": {
      "dynamic_diagnostics": false,
-     "filter": "['time', 'Bus1.v', 'Bus4.v', 'Diesel.gENROE.SPEED', 'Diesel.gENROE.EFD', 'Motor1.s']",
-     "ncp": 1000
+     "filter": "['time', 'g1.g1.SPEED', 'g2.g2.SPEED', 'g3.g3.SPEED', 'g4.gENSAL.SPEED']",
+     "ncp": 500
     },
     "solverOptions": {
      "rtol": 1e-06
@@ -32,7 +32,7 @@
    },
    "model": {
     "modelica": {
-     "className": "OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid",
+     "className": "OpenIPSL.Examples.TwoAreas.Two_Areas_PSSE_AVR",
      "compilerLogLevel": "warning",
      "compilerOptions": {
       "generate_html_diagnostics": false,

@@ -30,3 +30,24 @@ State on 2026-12-25. Four are submitted; three wait, on the owner's decision. Al
 | `fix/cigre-repeatable-step` | `cigre-repeatable-step.md` | M34 | waits for PR 523 |
 
 `dev/Impact` has the three upstream pull requests 514, 515 and 517, not our versions of these fixes.
+
+## Round 5
+
+State on 2026-12-28. None is submitted. All are merged into `dev/Impact`, which also has the maintainer's open pull requests
+(`trial/upstream-open-prs`). They start from `upstream/master` d8b341e6, except the two that need an earlier branch.
+
+| Branch | Draft | Findings | State |
+|---|---|---|---|
+| `fix/powerfactory-pv-trip` | `powerfactory-pv-trip.md` | M53, M54, M57 | ready; starts from the branch of PR 530 |
+| `fix/opencps-noise-conjugate` | `opencps-noise.md` | M25 | ready; closes issue #459 |
+| `fix/self-connections` | `self-connections.md` | M27 | ready |
+| `fix/ggov1-test-interval` | `ggov1-interval.md` | M51 | ready |
+| `fix/ultc-voltage-control-limits` | `ultc-voltage-control.md` | M16 | ready |
+| `fix/bus-frequency-jump` | `bus-frequency.md` | M49 | ready |
+| `fix/psat-wind-test` | `psat-wind-test.md` | M46 | ready |
+| `docs/psat-motor-startup` | `psat-motors-sup.md` | M55 | ready; starts from the branch of PR 531 |
+| `fix/ge-turbine-start` | `ge-turbine.md` | M38 | ready |
+| `fix/three-phase-test-units` | `three-phase-units.md` | M45 | ready |
+| `fix/cim-start-speed` | `cim-start.md` | M44 | ready |
+
+`modcheck-openipsl-findings.md` is the draft for ModCheck's `openipsl-findings` (H1 to H6).
