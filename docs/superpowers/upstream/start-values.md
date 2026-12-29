@@ -14,7 +14,7 @@ In the examples these values are guesses for the solver at the start; their resu
 
 ## Limits
 
-Run in Dymola 2027x and OpenModelica 1.27.1. Not compared with PSAT or PSS/E.
+Run in Dymola 2027x, OpenModelica 1.27.1 and Modelon Impact, which agree within 0.2 % of the range. Not compared with PSAT or PSS/E.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

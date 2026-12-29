@@ -51,3 +51,21 @@ State on 2026-12-28. All are submitted and merged into `dev/Impact`, which also 
 | `fix/cim-start-speed` | `cim-start.md` | M44 | PR 555 |
 
 `modcheck-openipsl-findings.md` is ModCheck PR 77, `openipsl-findings` (H1 to H6), merged.
+
+## Round 6
+
+State on 2026-12-28. All are merged into `dev/Impact`, nothing is pushed or submitted yet.
+
+| Branch | Draft | Findings | State |
+|---|---|---|---|
+| `fix/ge-turbine-start` | `ge-turbine.md` | M58, M59, M65, M71 | 5 new commits for PR 553 |
+| `fix/powerfactory-pv-trip` | `powerfactory-pv-trip.md` | M63, M64, M69 | 4 new commits for PR 545 |
+| `fix/bus-frequency-jump` | `bus-frequency.md` | M62, M69 | 2 new commits for PR 550 |
+| `fix/psat-wind-test` | `psat-wind-test.md` | M66 | 1 new commit for PR 551 |
+| `fix/tests-data` | `tests-data.md` | M75 | 1 new commit for PR 528 |
+| `fix/psat-order4-start` | `psat-order4.md` | M74, M50 | new |
+| `fix/start-values` | `start-values.md` | M75, M77 | new |
+| none | `ieee-microgrid-cdc.md` | M60 | issue, a question to the author of the example |
+| none | `comment-pr525.md` | M61 | comment on PR 525 |
+
+`modcheck-variable-names.md` is for ModCheck, branch `exact-variable-names` (H7, H8).

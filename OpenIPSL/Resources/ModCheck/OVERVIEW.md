@@ -22,6 +22,9 @@ Five examples, `LinearizationWithDelays`, are new upstream. Nine references are 
 that the maintainer has reworked. Those now stand still at the start; before, their field voltages and speeds drifted. All other Dymola
 results stay within 0.7 % of the stored references, those of the Nordic 44 examples within 0.05 %.
 
+Round 6 changed start values in nine examples and gave `PSAT.Order4` its missing initial condition. All 79 were run again in Dymola and stay
+within 0.4 % of the references; the 18 affected ones that run in Impact agree within 0.2 %.
+
 ## OpenModelica
 
 Round 6, OpenModelica 1.27.1 (dassl) on Windows, against the same references. Of the 79 examples, 69 run in ModCheck. 68 of them agree

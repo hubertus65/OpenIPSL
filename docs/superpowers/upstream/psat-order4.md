@@ -13,11 +13,11 @@ Dymola and Modelon Impact took the start value of `e1d`, which belongs to the po
 
 ## Verification
 
-All 21 examples and tests with this machine run in Dymola with the same results as before. OpenModelica agrees with them within 0.05 % in the 12 examples.
+The examples and tests with this machine run in Dymola with the same results as before. OpenModelica agrees with them within 0.05 % in the 12 examples, Modelon Impact within 0.03 % in 11; it has no clocks for the twelfth.
 
 ## Limits
 
-Run in Dymola 2027x and OpenModelica 1.27.1. Not compared with PSAT.
+Run in Dymola 2027x, OpenModelica 1.27.1 and Modelon Impact. Not compared with PSAT.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
