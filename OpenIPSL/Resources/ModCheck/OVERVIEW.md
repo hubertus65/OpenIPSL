@@ -22,6 +22,22 @@ Five examples, `LinearizationWithDelays`, are new upstream. Nine references are 
 that the maintainer has reworked. Those now stand still at the start; before, their field voltages and speeds drifted. All other Dymola
 results stay within 0.7 % of the stored references, those of the Nordic 44 examples within 0.05 %.
 
+## OpenModelica
+
+Round 6, OpenModelica 1.27.1 (dassl) on Windows, against the same references. Of the 79 examples, 69 run in ModCheck. 68 of them agree
+within 0.4 %; `IEEEMicrogrid` is 5.5 % off, in the speed signal of 7e-5 pu alone (M9).
+
+| Examples | State in OpenModelica |
+|---|---|
+| `Network`, `CampusGridB`, `FifthOrder_AVRII`, `Nordic44_Base_Case`, `Nordic44_Original_Case`, `Line_Opening` | run with `--tearingMethod=minimalTearing`, which their cases set; with the default they fail (M68, M70) |
+| `Network_Expanded`, `Network_Expanded_Noise`, `CampusGridA` | agree when run by hand with a dense nonlinear solver as well; ModCheck cannot pass that setting (H9), so they are off |
+| `StateEvents`, `StateEvents2`, `StateEvents3` | the simulator does not link, a function is missing in the generated code |
+| `FourthOrder_AVRII_Discretized_Continuous` | the generated code for the clocks does not compile |
+| `Bus_Fault`, `Example_1.Network3`, `Example_1Mod.Network` | the simulation crashes, stops or does not finish, also with minimal tearing |
+
+Two `TwoAreaOld` and two `Discretization` examples used to start from a wrong solution, up to 14 pu, without a message. The cause was a missing
+initial condition in `PSAT.Order4` (M74), not the tool.
+
 ## Changes in the library in round 2, against upstream
 
 | Change | Upstream | Effect on the Dymola results |

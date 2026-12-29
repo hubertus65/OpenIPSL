@@ -29,7 +29,7 @@ cases:
   - bus_58563.v
   - bus_58563.angle
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents
   start_time: 0.0
   final_time: 5.0
@@ -42,7 +42,7 @@ cases:
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents2
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2
   start_time: 0.0
   final_time: 5.0
@@ -55,7 +55,7 @@ cases:
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents3
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3
   start_time: 60.0
   final_time: 65.0
@@ -68,7 +68,7 @@ cases:
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
 - name: OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Bus_Fault
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault
   start_time: 0.0
   final_time: 10.0
@@ -93,8 +93,10 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1Mod_Network
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network
   start_time: 0.0
   final_time: 10.0
@@ -139,7 +141,7 @@ cases:
   - G1.order6.w
   timeout_seconds: 1800
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1_Network3
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network3
   start_time: 0.0
   final_time: 10.0
@@ -341,7 +343,7 @@ cases:
   - Diesel.gENROE.EFD
   - Motor1.s
 - name: OIPSL_Microgrids_UniversityCampus_CampusA_CampusGridA
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA
   start_time: 0.0
   final_time: 15.0
@@ -430,6 +432,8 @@ cases:
   - ST.baseMachine.SPEED
   - ST.baseMachine.EFD
   timeout_seconds: 1800
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_N44_Base_Case_Nordic44_Base_Case
   enabled: true
   model: OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case
@@ -443,6 +447,8 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_N44_Original_Nordic44_Original_Case
   enabled: true
   model: OpenIPSL.Examples.N44.Original.Nordic44_Original_Case
@@ -456,6 +462,8 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_NamsskoganGrid_Grid_Model
   enabled: true
   model: OpenIPSL.Examples.NamsskoganGrid.Grid_Model
@@ -484,8 +492,10 @@ cases:
   - B4.v
   - G1.gen.SPEED
   - G2.gen.SPEED
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_OpenCPS_Network_Expanded
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.OpenCPS.Network_Expanded
   start_time: 0.0
   final_time: 50.0
@@ -499,7 +509,7 @@ cases:
   - G1.gen.SPEED
   - G2.gen.SPEED
 - name: OIPSL_OpenCPS_Network_Expanded_Noise
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.OpenCPS.Network_Expanded_Noise
   start_time: 0.0
   final_time: 50.0
@@ -535,7 +545,7 @@ cases:
   - time
   - aVRTypeII.vf
 - name: OIPSL_PSATSystems_Discretization_FourthOrder_AVRII_Discretized_Continuous
-  enabled: true
+  enabled: false
   model: OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Continuous
   start_time: 0.0
   final_time: 20.0
@@ -821,6 +831,8 @@ cases:
   - time
   - order3.w
   - order5.w
+  compiler_options:
+  - --tearingMethod=minimalTearing
 - name: OIPSL_PSATSystems_TwoArea_FourthOrder_AVRI
   enabled: true
   model: OpenIPSL.Examples.PSATSystems.TwoArea.FourthOrder_AVRI

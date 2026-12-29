@@ -1,35 +1,46 @@
 # Per model: longer time limits, and what Impact leaves out.
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents:
+  skip_openmodelica: does not link, division_error_equation_time is undefined (OpenModelica 1.27.1)
   ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
   timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2:
+  skip_openmodelica: does not link, division_error_equation_time is undefined (OpenModelica 1.27.1)
   ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
   timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3:
+  skip_openmodelica: does not link, division_error_equation_time is undefined (OpenModelica 1.27.1)
   ncp: 500  # each interval is a step in Impact, and steps bring slow Jacobians (M24)
   timeout_seconds: 7200
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault:
+  skip_openmodelica: crashes; with minimal tearing not finished after 16 min
   timeout_seconds: 1800
   skip_impact: not finished after 2 h (M24)
 OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening:
+  openmodelica_options: [--tearingMethod=minimalTearing]
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network2:
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network3:
+  skip_openmodelica: the integrator fails at 0.54 s, also with minimal tearing
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network:
+  skip_openmodelica: the linear solver of IDA fails, also with minimal tearing
   timeout_seconds: 1800
 OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network:
   timeout_seconds: 1800
 OpenIPSL.Examples.Microgrids.UniversityCampus.CampusA.CampusGridA:
+  skip_openmodelica: needs minimal tearing and -nlssMaxDensity=0 -nlssMinSize=100000 -nls=hybrid at run time, which ModCheck cannot pass (H9)
   timeout_seconds: 1800
 OpenIPSL.Examples.Microgrids.UniversityCampus.CampusB.CampusGridB:
+  openmodelica_options: [--tearingMethod=minimalTearing]
   timeout_seconds: 1800
 OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case:
+  openmodelica_options: [--tearingMethod=minimalTearing]
   timeout_seconds: 1800
 OpenIPSL.Examples.N44.Original.Nordic44_Original_Case:
+  openmodelica_options: [--tearingMethod=minimalTearing]
   timeout_seconds: 1800
 OpenIPSL.Examples.NamsskoganGrid.Grid_Model:
   timeout_seconds: 1800
@@ -37,6 +48,7 @@ OpenIPSL.Examples.NamsskoganGrid.Grid_Model:
 OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discrete:
   skip_impact: Modelica.Clocked is not supported
 OpenIPSL.Examples.PSATSystems.Discretization.FourthOrder_AVRII_Discretized_Continuous:
+  skip_openmodelica: the generated code for the clocks does not compile (OpenModelica 1.27.1)
   skip_impact: Modelica.Clocked is not supported
 # The DC links of its two drives ring at 5 kHz almost without damping (Cdc is 1e-6 F). CVode needs 1.1 million steps for that, Radau5 41,000 (M9).
 OpenIPSL.Examples.Microgrids.IEEEMicrogrid.IEEEMicrogrid:
@@ -54,3 +66,12 @@ OpenIPSL.Examples.LinearizationWithDelays.PlantFixedDelay:
   variables: [SPEED, PMECH, PELEC]
 OpenIPSL.Examples.LinearizationWithDelays.PlantPadeDelay:
   variables: [SPEED, PMECH, PELEC]
+# OpenModelica finds no start with its default tearing (M68, M70).
+OpenIPSL.Examples.OpenCPS.Network:
+  openmodelica_options: [--tearingMethod=minimalTearing]
+OpenIPSL.Examples.PSATSystems.TwoArea.FifthOrder_AVRII:
+  openmodelica_options: [--tearingMethod=minimalTearing]
+OpenIPSL.Examples.OpenCPS.Network_Expanded:
+  skip_openmodelica: needs minimal tearing and -nlssMaxDensity=0 -nlssMinSize=100000 at run time, which ModCheck cannot pass (H9)
+OpenIPSL.Examples.OpenCPS.Network_Expanded_Noise:
+  skip_openmodelica: needs minimal tearing and -nlssMaxDensity=0 -nlssMinSize=100000 at run time, which ModCheck cannot pass (H9)
