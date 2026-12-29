@@ -1,7 +1,7 @@
 # Library tests in Dymola, OpenModelica and Modelon Impact: overview
 
-2026-12-28, after round 5. All 271 runnable models of `OpenIPSL.Tests` on `dev/Impact`, which now has the maintainer's open pull
-requests and the eleven fixes of round 5. Dymola 2027x (Dassl), OpenModelica 1.27.1 (dassl) and Modelon Impact (CVode), MSL 4.0.0, relative
+2026-12-28, after round 6. All 274 runnable models of `OpenIPSL.Tests` on `dev/Impact`, which has the maintainer's open pull requests
+and our fixes up to round 6. Dymola 2027x (Dassl), OpenModelica 1.27.1 (dassl) and Modelon Impact (CVode), MSL 4.0.0, relative
 tolerance 1e-6 or the model's own if tighter. The tests that ask for explicit Euler at 1e-5 s run with it in all three tools. The
 reference is Dymola at a tenth of the tolerance.
 
@@ -10,32 +10,32 @@ PSS/E is a separate set of 186 unit tests; on this state all of them pass in Dym
 
 ## Result
 
-| | Dymola | OpenModelica | Impact | Impact, round 4 |
+| | Dymola | OpenModelica | Impact | Impact, round 5 |
 |---|---|---|---|---|
-| Tests | 271 | 271 | 271 | 232 |
-| Agrees with the reference within 1 % of the range | 271 references | 253 | 260 | 207 |
+| Tests | 274 | 274 | 274 | 271 |
+| Agrees with the reference within 1 % of the range | 274 references | 256 | 263 | 260 |
 | Differs | | 18 | 10 | 10 |
-| No result, or no reference | 0 | 0 | 1 | 15 |
+| No result | 0 | 0 | 1 | 1 |
 
-In 246 tests all three agree. For the first time Dymola has a result for every test that can be kept as a reference: `IEEE13` (M45) and
-`WT_Test` of PSAT (M46) run, and `PVD1` trips at the right time (M54).
+In 249 tests all three agree. Three tests are new: `TestBusFrequencyTwoSteps`, `ElmVac60Hz` and `PV_PlantZeroPower`.
 
-52 references are new or stored again, after looking at the curves: 39 new tests, the three above, and ten tests changed on purpose, by the
-maintainer's pull requests (eight, inside the fault window, with the same end values), by M38 (`WT_Test` of GE) and by M45 (`IEEE4`).
-
-What cured Impact: the maintainer's load model, PR 510 (M42, M43), the other pull requests (M17, M47), and the fixes for M44, M45 and M46.
+Four tests have other results than in round 5, on purpose. `WT_Test` and `WT_GustTest` of GE now start at their power flow and hold their
+reactive power (M59). `ThreeWindingTransformer_Test` and `TwoWindingTransformer_Test` run at the power of their data, a hundred times more
+than before (M75). These four and the three new references were stored after looking at the curves. In 22 other references only
+variables were removed that the case does not name, such as `load.v` next to `LOAD.v` (H7). Nothing else moved.
 
 ## Why OpenModelica differs, 18 tests
 
 | Tests | Cause |
 |---|---|
-| 10 | Tolerance. Agrees at 1e-8 |
+| 11 | Tolerance. Agrees at 1e-8 |
 | 5 | Output grid: a peak after an event is stored at other instants. Three agree with ten times the output points, two are within 0.2 % at the instants both results have |
 | 2 | Hidden state of `SimpleLagLim`, in `MNLEX2` and `PSSTypeI` (M39) |
-| 1 | `WT_Test` of GE: reactive power after the fault, 3.9 % also at 1e-8. Cause not known (M71) |
 
-Three tests run with `--tearingMethod=minimalTearing`, set in the case list: `IEEE4_MonoTri`, `AVRTypeII_OEL_Test` (M50) and `tcsc_alpha_4bus`.
-`IEEE4` no longer needs it.
+`WT_Test` of GE, 3.9 % off in round 5, now agrees within 0.3 %: the limiter compared two numbers for equality (M58, M71).
+
+Two tests run with `--tearingMethod=minimalTearing`, set in the case list: `IEEE4_MonoTri` (M50) and `tcsc_alpha_4bus`. `AVRTypeII_OEL_Test`
+no longer needs it (M74).
 
 ## Why Impact differs, 10 tests, or has no result, 1 test
 
@@ -61,11 +61,11 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 
 | Test | Dymola | OpenModelica | Impact | Cause |
 |---|---|---|---|---|
-| Banks.PSSE.CSVGN1 | reference | agrees 0.27% | agrees 0.27% |  |
+| Banks.PSSE.CSVGN1 | reference | agrees 0.01% | agrees 0.00% |  |
 | Branches.Generic.ULTC | reference | agrees 0.00% | agrees 0.00% |  |
 | Branches.PSAT.PhaseShiftingTransformer_Test | reference | differs 1.51% | agrees 0.00% | OpenModelica, tolerance: agrees at 1e-8 |
-| Branches.PSAT.ThreeWindingTransformer_Test | reference | agrees 0.46% | agrees 0.07% |  |
-| Branches.PSAT.TwoWindingTransformer_Test | reference | agrees 0.00% | agrees 0.00% |  |
+| Branches.PSAT.ThreeWindingTransformer_Test | reference | differs 1.39% | agrees 0.28% | OpenModelica, tolerance: agrees at 1e-8 |
+| Branches.PSAT.TwoWindingTransformer_Test | reference | agrees, constant | agrees, constant |  |
 | Branches.PSAT.ULTC_VoltageControlLimits | reference | agrees 0.00% | agrees 0.01% |  |
 | Branches.PSSE.TwoWindingTransformer | reference | agrees 0.34% | agrees 0.33% |  |
 | Buses.PVBus_SMIBPSAT | reference | agrees 0.00% | differs 1500.05% | M29 |
@@ -153,12 +153,13 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N2 | reference | agrees 0.11% | agrees 0.00% |  |
 | Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M2N4 | reference | agrees 0.24% | agrees 0.01% |  |
 | Controls.PSSE.PSS.RampTrackingFilter.PSS2B_M5N1 | reference | agrees 0.04% | agrees 0.00% |  |
+| Controls.PSSE.Relays.TestBusFrequencyTwoSteps | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.Relays.TestFRQTPATLogic | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.Relays.TestFRQTPATSyncGen | reference | agrees 0.03% | agrees 0.03% |  |
+| Controls.PSSE.Relays.TestFRQTPATSyncGen | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.Relays.TestTripAtBreakerExpiry | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.Relays.TestVTGTPATGeneratorBreaker | reference | agrees 0.41% | agrees 0.41% |  |
 | Controls.PSSE.Relays.TestVTGTPATLogic | reference | agrees 0.00% | agrees 0.00% |  |
-| Controls.PSSE.Relays.TestVTGTPATSyncGen | reference | agrees 0.03% | agrees 0.03% |  |
+| Controls.PSSE.Relays.TestVTGTPATSyncGen | reference | agrees 0.00% | agrees 0.00% |  |
 | Controls.PSSE.TG.GAST | reference | agrees 0.19% | agrees 0.19% |  |
 | Controls.PSSE.TG.GGOV1 | reference | agrees 0.20% | agrees 0.21% |  |
 | Controls.PSSE.TG.GGOV1AccelerationLimit | reference | differs 4.97% | differs 1.26% | both, tolerance: agrees at 1e-8 |
@@ -262,8 +263,8 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Machines.PSAT.Order3test2_TG | reference | agrees 0.16% | differs 1.44% | Impact, tolerance: agrees at 1e-8 |
 | Machines.PSAT.Order3test2_perturbation | reference | differs 1.19% | agrees 0.08% | OpenModelica, tolerance: agrees at 1e-8 |
 | Machines.PSAT.Order4test2 | reference | agrees 0.00% | agrees 0.02% |  |
-| Machines.PSAT.Order4test2_AVR | reference | agrees 0.03% | agrees 0.06% |  |
-| Machines.PSAT.Order4test2_TG | reference | agrees 0.09% | agrees 0.12% |  |
+| Machines.PSAT.Order4test2_AVR | reference | agrees 0.03% | agrees 0.25% |  |
+| Machines.PSAT.Order4test2_TG | reference | agrees 0.09% | agrees 0.06% |  |
 | Machines.PSAT.Order4test2_perturbation | reference | agrees 0.41% | agrees 0.72% |  |
 | Machines.PSAT.Order5Type2_AVR_SMIBPSAT | reference | agrees 0.02% | agrees 0.02% |  |
 | Machines.PSAT.Order5Type2test2_AVR | reference | differs 1.41% | agrees 0.36% | OpenModelica, tolerance: agrees at 1e-8 |
@@ -314,7 +315,9 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Solar.PSAT.SolarPQTest | reference | agrees 0.00% | agrees 0.12% |  |
 | Solar.PSAT.SolarPVTest | reference | agrees 0.14% | agrees 0.14% |  |
 | Solar.PowerFactory.DIgSILENT_PV | reference | agrees 0.00% | agrees 0.00% |  |
+| Solar.PowerFactory.ElmVac60Hz | reference | agrees, constant | agrees, constant |  |
 | Solar.PowerFactory.PVD1 | reference | agrees 0.00% | agrees 0.00% |  |
+| Solar.PowerFactory.PV_PlantZeroPower | reference | agrees, constant | agrees, constant |  |
 | Sources.SourcesBehindImpedance.VSource | reference | agrees 0.12% | agrees 0.12% |  |
 | Sources.SourcesBehindImpedance.VSourceIO | reference | agrees 0.04% | agrees 0.04% |  |
 | Sources.SourcesBehindImpedance.VSourceIO_StartFromExternal_using_RealExpression | reference | agrees 0.01% | agrees 0.01% |  |
@@ -327,8 +330,8 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | ThreePhase.IEEE13 | reference | agrees, constant | agrees, constant |  |
 | ThreePhase.IEEE4 | reference | agrees, constant | agrees, constant |  |
 | ThreePhase.IEEE4_MonoTri | reference | agrees, constant | agrees, constant |  |
-| Wind.GE.WT_GustTest | reference | agrees 0.01% | agrees 0.07% |  |
-| Wind.GE.WT_Test | reference | differs 3.86% | agrees 0.00% | M71 |
+| Wind.GE.WT_GustTest | reference | agrees 0.01% | agrees 0.01% |  |
+| Wind.GE.WT_Test | reference | agrees 0.29% | agrees 0.01% |  |
 | Wind.PSAT.WT_Test | reference | agrees 0.04% | agrees 0.74% |  |
 | Wind.PSSE.WT4G.WT4E1 | reference | agrees 0.32% | agrees 0.00% |  |
 | Wind.PSSE.WT4G.WT4G1 | reference | agrees 0.00% | agrees 0.00% |  |
