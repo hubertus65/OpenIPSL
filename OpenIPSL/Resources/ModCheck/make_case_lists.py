@@ -1,5 +1,5 @@
-"""Write the ModCheck case lists for OpenIPSL.Examples (Dymola, Impact) and OpenIPSL.Tests
-(also OpenModelica).
+"""Write the ModCheck case lists for OpenIPSL.Examples and OpenIPSL.Tests in Dymola, Impact
+and OpenModelica.
 
     python make_case_lists.py
 
@@ -22,7 +22,7 @@ DEFAULT_RTOL = 1e-4  # Dymola's default, so what a missing Tolerance means there
 DEFAULT_NCP = 500
 MAX_NCP = 5000       # stored points only; the solvers choose their own steps
 TESTS_RTOL = 1e-6    # the loosest tolerance for the tests; 142 of them state none
-TOOLS = {"examples": ("dymola", "impact"), "tests": ("dymola", "impact", "openmodelica")}
+TOOLS = {"examples": ("dymola", "impact", "openmodelica"), "tests": ("dymola", "impact", "openmodelica")}
 NUMBER = r"\s*=\s*([-+0-9.eE]+)"
 
 
@@ -136,8 +136,6 @@ def case_list(cases: list[dict], tool: str, suite: str = "examples") -> dict:
             c["enabled"] = False
         if step and suite == "tests":
             c.update(solver="explicit_euler", fixed_step=step)
-        if tool == "impact":        # its result filter reads [11] as a set of characters
-            c["variables"] = [re.sub(r"[\[\]]", "?", v) for v in c["variables"]]
         if tool == "openmodelica" and options:
             c["compiler_options"] = options
         if tool == "dymola":

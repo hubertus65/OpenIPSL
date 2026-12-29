@@ -1840,6 +1840,18 @@ cases:
   - gENROE.SPEED
   - gENROE.PELEC
   - eSST1A.EFD
+- name: OIPSLT_Controls_PSSE_Relays_TestBusFrequencyTwoSteps
+  enabled: true
+  model: OpenIPSL.Tests.Controls.PSSE.Relays.TestBusFrequencyTwoSteps
+  start_time: 0.0
+  final_time: 1.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - busFrequency.f
+  - busFrequency.dJump
 - name: OIPSLT_Controls_PSSE_Relays_TestFRQTPATLogic
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATLogic
@@ -5108,6 +5120,18 @@ cases:
   - voltage_source.f0
   - voltage_source.P
   - voltage_source.Q
+- name: OIPSLT_Solar_PowerFactory_ElmVac60Hz
+  enabled: true
+  model: OpenIPSL.Tests.Solar.PowerFactory.ElmVac60Hz
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - voltage_source.phiu
+  - pv_plant.generator.P
 - name: OIPSLT_Solar_PowerFactory_PVD1
   enabled: true
   model: OpenIPSL.Tests.Solar.PowerFactory.PVD1
@@ -5121,6 +5145,18 @@ cases:
   - elmVac.P
   - elmVac.Q
   - elmVac.v
+- name: OIPSLT_Solar_PowerFactory_PV_PlantZeroPower
+  enabled: true
+  model: OpenIPSL.Tests.Solar.PowerFactory.PV_PlantZeroPower
+  start_time: 0.0
+  final_time: 10.0
+  ncp: 500
+  rtol: 1.000000e-06
+  modifiers: {}
+  variables:
+  - time
+  - pv_plant.busbar.Udc
+  - pv_plant.generator.P
 - name: OIPSLT_Sources_SourcesBehindImpedance_VSource
   enabled: true
   model: OpenIPSL.Tests.Sources.SourcesBehindImpedance.VSource

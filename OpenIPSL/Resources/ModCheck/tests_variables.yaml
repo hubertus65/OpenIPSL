@@ -992,6 +992,9 @@ OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATLogic:
 - instPickup.f
 - nonCumulative.f
 - multiStage.f
+OpenIPSL.Tests.Controls.PSSE.Relays.TestBusFrequencyTwoSteps:
+- busFrequency.f
+- busFrequency.dJump
 OpenIPSL.Tests.Controls.PSSE.Relays.TestFRQTPATSyncGen:
 - relay.trip
 - relay.f
@@ -2792,6 +2795,12 @@ OpenIPSL.Tests.Solar.PowerFactory.DIgSILENT_PV:
 - voltage_source.f0
 - voltage_source.P
 - voltage_source.Q
+OpenIPSL.Tests.Solar.PowerFactory.ElmVac60Hz:
+- voltage_source.phiu
+- pv_plant.generator.P
+OpenIPSL.Tests.Solar.PowerFactory.PV_PlantZeroPower:
+- pv_plant.busbar.Udc
+- pv_plant.generator.P
 OpenIPSL.Tests.Solar.PowerFactory.PVD1:
 - elmVac.P
 - elmVac.Q

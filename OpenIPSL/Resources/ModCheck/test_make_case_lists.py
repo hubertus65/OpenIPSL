@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from make_case_lists import build_cases, case_list, model_sources, parse_experiment, tolerance
+from make_case_lists import TOOLS, build_cases, case_list, model_sources, parse_experiment, tolerance
 
 ROOT = Path(__file__).resolve().parents[2]          # the OpenIPSL library folder
 CASES = {c["model"].removeprefix("OpenIPSL.Examples."): c for c in build_cases(ROOT, {})}
@@ -51,6 +51,17 @@ class Generator(unittest.TestCase):
         c = next(c for c in cs if c["model"] == m)
         self.assertEqual((c["variables"], c["timeout_seconds"]), (["time", "x.v"], 1800))
 
+    def test_examples_for_openmodelica(self):
+        overrides = yaml.safe_load((Path(__file__).parent / "case_overrides.yaml").read_text())
+        cs = build_cases(ROOT, overrides)
+        listed = case_list(cs, "openmodelica")
+        self.assertEqual((len(listed["cases"]), listed["sources"]["default"]["backend"]), (79, "openmodelica"))
+        self.assertIn("openmodelica", TOOLS["examples"])
+        self.assertEqual({c["model"] for c in listed["cases"] if not c["enabled"]},
+                         {m for m, o in overrides.items() if o.get("skip_openmodelica")})
+        self.assertFalse(any("solver" in c or "compiler_options" in c for c in listed["cases"]
+                             if not overrides.get(c["model"], {}).get("openmodelica_options")))
+
     def test_skip_in_impact_only(self):
         m = "OpenIPSL.Examples.AKD.System.AKD"
         cs = build_cases(ROOT, {m: {"skip_impact": "no clocks"}})
@@ -94,7 +105,7 @@ class LibraryTests(unittest.TestCase):
         cls.cases = {c["model"].removeprefix("OpenIPSL.Tests."): c for c in build_cases(ROOT, {}, "tests")}
 
     def test_all_runnable_tests(self):
-        self.assertEqual(len(self.cases), 271)
+        self.assertEqual(len(self.cases), 274)
         self.assertNotIn("Controls.IEEE_CIGRE.GFM.package", self.cases)
 
     def test_annotation_not_read_from_documentation(self):
@@ -143,14 +154,11 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(c["compiler_options"], ["--tearingMethod=minimalTearing"])
         self.assertNotIn("compiler_options", self.listed(m, "impact", {"OpenIPSL.Tests." + m: o}))
 
-    def test_array_elements_in_impact(self):
-        m = "OpenIPSL.Examples.Tutorial.Example_1.Example_1"
-        cs = case_list(build_cases(ROOT, {m: {"variables": ["a.out[11]"]}}), "impact")["cases"]
-        self.assertEqual(next(c for c in cs if c["model"] == m)["variables"], ["time", "a.out?11?"])
-        m = "OpenIPSL.Tests.Machines.PSSE.GENROU"           # Impact's result filter reads [11] as a set of characters
-        for tool, name in (("impact", "a.out?11?"), ("dymola", "a.out[11]"), ("openmodelica", "a.out[11]")):
+    def test_array_elements_in_every_tool(self):            # ModCheck finds a.out[11] in Impact since its PR 77
+        m = "OpenIPSL.Tests.Machines.PSSE.GENROU"
+        for tool in ("impact", "dymola", "openmodelica"):
             cs = case_list(build_cases(ROOT, {}, "tests", {m: ["a.out[11]"]}), tool, "tests")["cases"]
-            self.assertEqual(next(c for c in cs if c["model"] == m)["variables"], ["time", name])
+            self.assertEqual(next(c for c in cs if c["model"] == m)["variables"], ["time", "a.out[11]"])
 
     def test_skip_per_tool(self):
         m = "Machines.PSSE.GENROU"
