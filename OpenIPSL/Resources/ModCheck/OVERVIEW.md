@@ -27,16 +27,19 @@ within 0.4 % of the references; the 18 affected ones that run in Impact agree wi
 
 ## OpenModelica
 
-Round 6, OpenModelica 1.27.1 (dassl) on Windows, against the same references. Of the 79 examples, 69 run in ModCheck. 68 of them agree
-within 0.4 %; `IEEEMicrogrid` is 5.5 % off, in the speed signal of 7e-5 pu alone (M9).
+Run again on 2026-12-29 in OpenModelica 1.28.0 on Windows (dassl; ida for the models with `--daeMode`, because 1.28.0 refuses dassl there, H10),
+against the same references. Of the 79 examples, 70 run in ModCheck, one more than in 1.27.1. 69 of them agree within 0.5 %; `IEEEMicrogrid`
+is 5.6 % off, in the speed signal of 7e-5 pu alone (M9).
 
-| Examples | State in OpenModelica |
+| Examples | State in OpenModelica 1.28.0 |
 |---|---|
-| `Network`, `CampusGridB`, `FifthOrder_AVRII`, `Nordic44_Base_Case`, `Nordic44_Original_Case`, `Line_Opening` | run with `--tearingMethod=minimalTearing`, which their cases set; with the default they fail (M68, M70) |
-| `Network_Expanded`, `Network_Expanded_Noise`, `CampusGridA` | agree when run by hand with a dense nonlinear solver as well; ModCheck cannot pass that setting (H9), so they are off |
-| `StateEvents`, `StateEvents2`, `StateEvents3` | the simulator does not link, a function is missing in the generated code |
+| `Network`, `FifthOrder_AVRII` | run with `--tearingMethod=minimalTearing`, which their cases set; with the default they fail (M68) |
+| `CampusGridB`, `Nordic44_Base_Case`, `Nordic44_Original_Case`, `Line_Opening` | needed that option in 1.27.1, no longer do (M70) |
+| `Example_1Mod.Network` | runs now, with ida; failed in 1.27.1 |
+| `Network_Expanded`, `Network_Expanded_Noise`, `CampusGridA` | agree within 0.3 % when run by hand with a dense nonlinear solver as well; ModCheck cannot pass that setting (H9), so they are off |
+| `StateEvents`, `StateEvents2`, `StateEvents3` | the simulator does not link, probably because the command, 8477 characters long, is cut off |
 | `FourthOrder_AVRII_Discretized_Continuous` | the generated code for the clocks does not compile |
-| `Bus_Fault`, `Example_1.Network3`, `Example_1Mod.Network` | the simulation crashes, stops or does not finish, also with minimal tearing |
+| `Bus_Fault`, `Example_1.Network3` | does not finish; the integrator fails at 0.54 s, also with minimal tearing |
 
 Two `TwoAreaOld` and two `Discretization` examples used to start from a wrong solution, up to 14 pu, without a message. The cause was a missing
 initial condition in `PSAT.Order4` (M74), not the tool.

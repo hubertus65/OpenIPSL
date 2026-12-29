@@ -1347,6 +1347,7 @@ cases:
   - gENROE.PELEC
   - gENROE.ANGLE
   - gENROE.anglev
+  solver: ida
 - name: OIPSLT_Controls_PSSE_ES_EXST1Limits
   enabled: true
   model: OpenIPSL.Tests.Controls.PSSE.ES.EXST1Limits
@@ -2643,8 +2644,6 @@ cases:
   - bus_3.angle
   - tcsc.b
   - infiniteBus.P
-  compiler_options:
-  - --tearingMethod=minimalTearing
 - name: OIPSLT_FACTS_STATCOM_Test
   enabled: true
   model: OpenIPSL.Tests.FACTS.STATCOM_Test

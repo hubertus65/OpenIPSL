@@ -27,9 +27,6 @@ OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
   variables: [infiniteBus.P, infiniteBus.Q, Bus3.Va, Bus3.Vb, Bus3.Vc]
   # With its default tearing OpenModelica starts from another solution than Dymola and Impact, without a message (FINDINGS.md, M50).
   openmodelica_options: [--tearingMethod=minimalTearing]
-# The model asks for it: with its default tearing omc stops at initialization.
-OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
-  openmodelica_options: [--tearingMethod=minimalTearing]
 # The variables show whether the limiter acts.
 OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
   variables: [bus1.v, bus4.v, generator.vf, oXL.v_ref, oXL.field_current.ifield]

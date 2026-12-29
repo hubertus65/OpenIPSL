@@ -59,8 +59,17 @@ class Generator(unittest.TestCase):
         self.assertIn("openmodelica", TOOLS["examples"])
         self.assertEqual({c["model"] for c in listed["cases"] if not c["enabled"]},
                          {m for m, o in overrides.items() if o.get("skip_openmodelica")})
-        self.assertFalse(any("solver" in c or "compiler_options" in c for c in listed["cases"]
+        self.assertFalse(any("compiler_options" in c for c in listed["cases"]
                              if not overrides.get(c["model"], {}).get("openmodelica_options")))
+
+    def test_ida_for_dae_mode_in_openmodelica(self):       # OpenModelica 1.28 refuses dassl for --daeMode
+        for suite, count in (("examples", 12), ("tests", 1)):
+            cs = build_cases(ROOT, {}, suite)
+            ida = {c["model"] for c in case_list(cs, "openmodelica", suite)["cases"] if c.get("solver") == "ida"}
+            asks = {m for m, text in model_sources(ROOT, suite.capitalize()) if '"--daeMode"' in text}
+            self.assertEqual((ida, len(ida)), (asks, count))
+            for tool in ("dymola", "impact"):
+                self.assertFalse(any(c.get("solver") == "ida" for c in case_list(cs, tool, suite)["cases"]))
 
     def test_skip_in_impact_only(self):
         m = "OpenIPSL.Examples.AKD.System.AKD"

@@ -41,6 +41,7 @@ cases:
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
+  solver: ida
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents2
   enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents2
@@ -54,6 +55,7 @@ cases:
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
+  solver: ida
 - name: OIPSL_DAEMode_N44_Base_Case_Systems_Nordic44_Base_Case_StateEvents3
   enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Base_Case_Systems.Nordic44_Base_Case_StateEvents3
@@ -67,6 +69,7 @@ cases:
   - genEventTest.eXST1_1.EFD
   - genEventTest.gENSAL.SPEED
   timeout_seconds: 7200
+  solver: ida
 - name: OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Bus_Fault
   enabled: false
   model: OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Bus_Fault
@@ -80,6 +83,7 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_DAEMode_N44_Original_Systems_Nordic44_Original_Case_Line_Opening
   enabled: true
   model: OpenIPSL.Examples.DAEMode.N44_Original_Systems.Nordic44_Original_Case_Line_Opening
@@ -93,10 +97,9 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
-  compiler_options:
-  - --tearingMethod=minimalTearing
+  solver: ida
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1Mod_Network
-  enabled: false
+  enabled: true
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1Mod.Network
   start_time: 0.0
   final_time: 10.0
@@ -110,6 +113,7 @@ cases:
   - G1.order6.v
   - G1.order6.w
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1_Network1
   enabled: true
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network1
@@ -125,6 +129,7 @@ cases:
   - G1.order6.v
   - G1.order6.w
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1_Network2
   enabled: true
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network2
@@ -140,6 +145,7 @@ cases:
   - G1.order6.v
   - G1.order6.w
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_DAEMode_SMIB_Examples_Example_1_Network3
   enabled: false
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_1.Network3
@@ -155,6 +161,7 @@ cases:
   - G1.gENSAL.Vt
   - G1.gENSAL.SPEED
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_DAEMode_SMIB_Examples_Example_2_Network
   enabled: true
   model: OpenIPSL.Examples.DAEMode.SMIB_Examples.Example_2.Network
@@ -170,6 +177,7 @@ cases:
   - G1.order6.v
   - G1.order6.w
   timeout_seconds: 1800
+  solver: ida
 - name: OIPSL_IEEE14_IEEE_14_Buses
   enabled: true
   model: OpenIPSL.Examples.IEEE14.IEEE_14_Buses
@@ -432,8 +440,6 @@ cases:
   - ST.baseMachine.SPEED
   - ST.baseMachine.EFD
   timeout_seconds: 1800
-  compiler_options:
-  - --tearingMethod=minimalTearing
 - name: OIPSL_N44_Base_Case_Nordic44_Base_Case
   enabled: true
   model: OpenIPSL.Examples.N44.Base_Case.Nordic44_Base_Case
@@ -447,8 +453,7 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
-  compiler_options:
-  - --tearingMethod=minimalTearing
+  solver: ida
 - name: OIPSL_N44_Original_Nordic44_Original_Case
   enabled: true
   model: OpenIPSL.Examples.N44.Original.Nordic44_Original_Case
@@ -462,8 +467,7 @@ cases:
   - bus_7020.v
   - G1_bus6500.gENSAL.SPEED
   timeout_seconds: 1800
-  compiler_options:
-  - --tearingMethod=minimalTearing
+  solver: ida
 - name: OIPSL_NamsskoganGrid_Grid_Model
   enabled: true
   model: OpenIPSL.Examples.NamsskoganGrid.Grid_Model

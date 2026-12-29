@@ -69,3 +69,11 @@ State on 2026-12-29. All are merged into `dev/Impact` and submitted.
 | none | `comment-pr525.md` | M61 | comment on PR 525, posted |
 
 `modcheck-variable-names.md` is for ModCheck, branch `exact-variable-names` (H7, H8): ModCheck PR 78.
+
+## After round 6
+
+State on 2026-12-29. Local only: not pushed, not submitted, not merged into `dev/Impact`. Starts from `upstream/master` d8b341e6.
+
+| Branch | Draft | Findings | State |
+|---|---|---|---|
+| `fix/psat-solar-start` | `psat-solar-start.md` | M79 | ready; not run in Impact yet |
