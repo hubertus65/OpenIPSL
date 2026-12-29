@@ -92,9 +92,9 @@ Status is *open* unless stated. *Fixed on* a branch means a local branch with a 
 | M56 | `Electrical/Branches/Generic/ULTC.mo` | The tap passes `m_max` when the range is not a whole number of steps (`m0=1`, `m_max=1.11`, `m_step=0.0125` gives 1.1125), and the timer keeps its value when the voltage returns into the band. By reading. The code in `Resources/docs/ULTC` is that before M35. Not fixed |
 | M57 | `Electrical/Solar/PowerFactory/DIgSILENT/PV_Plant.mo` | With `P_0=0` the start voltage is 0 and the current `P/U` divides by zero. By reading. *Fixed on `fix/powerfactory-pv-trip`: starts at the lower voltage limit, without current.* |
 | M58 | `Electrical/Wind/GE/Type_3`, `Electrical_Control`, `lim_exc_s1` | The clamped field voltage is compared for equality with its own limit. By reading, not tested |
-| M59 | `Tests/Wind/GE/WT_Test.mo` | The turbine does not start in steady state: P moves from 1.13 to 1.62 in the first 0.1 s, in all three tools, before and after M38 |
+| M59 | `Tests/Wind/GE/WT_Test.mo` | The turbine does not start in steady state: P moves from 1.13 to 1.62 in the first 0.1 s, in all three tools, before and after M38. Cause: commit 0218cd88 divided the start angle `_Ang0` by 57.3, although it was in radians (0.4212). Calculated by hand, not simulated |
 | M60 | `Examples/Microgrids/IEEEMicrogrid` | `Cdc=1e-6` F in the example, 0.02 F by default. The small value gives the resonance of M9. A question for the author |
-| M61 | `Tests/Controls/PSSE/ES/AC7B_FEX.mo` (upstream PR 525) | Impact finds no solution at the start (block `(init)1`). Dymola and OpenModelica run and agree. `AC7B`, which it extends, runs in Impact. Cause not yet known |
+| M61 | `Tests/Controls/PSSE/ES/AC7B_FEX.mo` (upstream PR 525) | Impact finds no solution at the start (block `(init)1`). Dymola and OpenModelica run and agree. `AC7B`, which it extends, runs in Impact. Likely cause, not tested: `EFD` starts from `Efd0`, far from the solution `VE0` with `K_C = 1.1` |
 | M62 | `Electrical/Controls/PSSE/Relays/BaseClasses/BusFrequency.mo` | More than 8 Hz off the nominal frequency the block takes the turning angle for steps and reads too little. By reading |
 | M63 | `Electrical/Solar/PowerFactory/WECC/PVD1`, `GenerationTripping` | Two negative trip factors have a positive product, which counts as no trip. By reading |
 | M64 | `Electrical/Solar/PowerFactory/DIgSILENT/PV_Plant.mo` | Below about 0.2 % of the rated power the plant does not start in steady state. The documentation says so only for `P_0=0`. By reading |
@@ -104,7 +104,7 @@ Status is *open* unless stated. *Fixed on* a branch means a local branch with a 
 | M68 | `Examples/OpenCPS/Network_Expanded_Noise.mo` | OpenModelica cannot start it, before and after M25. Cause not yet known |
 | M69 | `Tests` | No test for `ElmVac` at 60 Hz, `PV_Plant` with `P_0=0`, or two angle steps in one event; the fixes were checked with temporary models |
 | M70 | `Examples/N44/Base_Case/Nordic44_Base_Case.mo` | OpenModelica fails at the initialization, a nonlinear system of the network, before and after M27. The Nordic 44 examples were not run in OpenModelica before. Cause not yet known |
-| M71 | `Tests/Wind/GE/WT_Test.mo` | OpenModelica differs from Dymola and Impact by 3.9 % in the reactive power after the fault, also at 1e-8 and with ten times the output points, before and after M38. Cause not yet known |
+| M71 | `Tests/Wind/GE/WT_Test.mo` | OpenModelica differs from Dymola and Impact by 3.9 % in the reactive power after the fault, also at 1e-8 and with ten times the output points, before and after M38. Likely cause, not tested: M58 |
 
 M28 to M30 were found on 2026-12-24 in the comparison with stored PSAT and PSS/E results, not with the examples.
 M31 to M52 were found on 2026-12-24 in `OpenIPSL.Tests`, run in three tools (`OVERVIEW_TESTS.md`), M53 and M54 while fixing M36, M55 to M57 in the review of round 4 (2026-12-25), M58 to M71, H7 and H8 in round 5 (2026-12-28). The rows say which are fixed.
