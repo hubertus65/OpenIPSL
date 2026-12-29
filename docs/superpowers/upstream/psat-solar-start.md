@@ -15,6 +15,6 @@
 
 ## Limits
 
-Run in Dymola 2027x, OpenModelica 1.28.0 and Modelon Impact. Not compared with PSAT.
+Run in Dymola 2027x, OpenModelica 1.28.0 and Modelon Impact; the run in Modelon Impact was made on a branch that also has the other open pull requests. Not compared with PSAT.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

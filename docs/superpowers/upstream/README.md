@@ -72,8 +72,8 @@ State on 2026-12-29. All are merged into `dev/Impact` and submitted.
 
 ## After round 6
 
-State on 2026-12-29. Merged into `dev/Impact` locally; not pushed, not submitted. Starts from `upstream/master` d8b341e6.
+State on 2026-12-29. Merged into `dev/Impact` and submitted. Starts from `upstream/master` d8b341e6.
 
 | Branch | Draft | Findings | State |
 |---|---|---|---|
-| `fix/psat-solar-start` | `psat-solar-start.md` | M79 | ready to submit |
+| `fix/psat-solar-start` | `psat-solar-start.md` | M79 | PR 565 |
