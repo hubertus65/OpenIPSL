@@ -11,10 +11,10 @@
 
 ## Verification
 
-`SolarPQTest` and `SolarPVTest` give the same results in Dymola as before. OpenModelica 1.28.0 differed from them by 113 % and 18 % of the range at the start; now it agrees within 0.02 %.
+`SolarPQTest` and `SolarPVTest` give the same results in Dymola and in Modelon Impact as before. OpenModelica 1.28.0 differed from them by 113 % and 18 % of the range at the start; now it agrees within 0.02 %.
 
 ## Limits
 
-Run in Dymola 2027x and OpenModelica 1.28.0. Not run in Modelon Impact with the change. Not compared with PSAT.
+Run in Dymola 2027x, OpenModelica 1.28.0 and Modelon Impact. Not compared with PSAT.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

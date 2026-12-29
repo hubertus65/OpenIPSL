@@ -13,29 +13,28 @@ PSS/E is a separate set of 186 unit tests; on this state all of them pass in Dym
 | | Dymola | OpenModelica 1.28.0 | OpenModelica 1.27.1 | Impact | Impact, round 5 |
 |---|---|---|---|---|---|
 | Tests | 274 | 274 | 274 | 274 | 271 |
-| Agrees with the reference within 1 % of the range | 274 references | 254 | 256 | 263 | 260 |
-| Differs | | 20 | 18 | 10 | 10 |
+| Agrees with the reference within 1 % of the range | 274 references | 256 | 256 | 263 | 260 |
+| Differs | | 18 | 18 | 10 | 10 |
 | No result | 0 | 0 | 0 | 1 | 1 |
 
-In 247 tests all three agree (249 with OpenModelica 1.27.1). Three tests are new: `TestBusFrequencyTwoSteps`, `ElmVac60Hz` and `PV_PlantZeroPower`.
+In 249 tests all three agree. Three tests are new: `TestBusFrequencyTwoSteps`, `ElmVac60Hz` and `PV_PlantZeroPower`.
 
 Four tests have other results than in round 5, on purpose. `WT_Test` and `WT_GustTest` of GE now start at their power flow and hold their
 reactive power (M59). `ThreeWindingTransformer_Test` and `TwoWindingTransformer_Test` run at the power of their data, a hundred times more
 than before (M75). These four and the three new references were stored after looking at the curves. In 22 other references only
 variables were removed that the case does not name, such as `load.v` next to `LOAD.v` (H7). Nothing else moved.
 
-## Why OpenModelica differs, 20 tests
+## Why OpenModelica differs, 18 tests
 
 | Tests | Cause |
 |---|---|
 | 10 | Tolerance. Agrees at 1e-8 |
 | 5 | Output grid: a peak after an event is stored at other instants. Three agree with ten times the output points, two are within 0.2 % at the instants both results have |
 | 2 | Hidden state of `SimpleLagLim`, in `MNLEX2` and `PSSTypeI` (M39) |
-| 2 | Start values: `SolarPQTest` and `SolarPVTest` start at zero power (M79). Fixed on `fix/psat-solar-start`, not merged here |
 | 1 | `PSS2A`, at the limit of 1 % in both versions and in Impact (M80) |
 
-Against 1.27.1, `PhaseShiftingTransformer_Test` and `ThreeWindingTransformer_Test` now agree; `GGOV1Diesel` (1.06 %), `PSS2A` (1.00 %) and the
-two solar tests no longer do. The runs at 1e-8 and with more output points were repeated in 1.28.0 only for `GGOV1Diesel`,
+Against 1.27.1, `PhaseShiftingTransformer_Test` and `ThreeWindingTransformer_Test` now agree; `GGOV1Diesel` (1.06 %) and `PSS2A` (1.00 %)
+no longer do. `SolarPQTest` and `SolarPVTest` started at zero power in 1.28.0, up to 113 % off; with the fix of M79 all three tools agree. The runs at 1e-8 and with more output points were repeated in 1.28.0 only for `GGOV1Diesel`,
 `GGOV1AccelerationLimit` and `PSS2A`; the other causes are those found with 1.27.1.
 
 `WT_Test` of GE, 3.9 % off in round 5, now agrees within 0.3 %: the limiter compared two numbers for equality (M58, M71).
@@ -318,8 +317,8 @@ than 1 % off are the two with a hidden `SimpleLagLim` state (M39); the CSV of `c
 | Renewable.PSSE.UnitTests.REGCA1.REGCA1IqRateLimitNeg | reference | agrees 0.39% | agrees 0.39% |  |
 | Renewable.PSSE.UnitTests.REGCA1.REGCA1RampLimit | reference | agrees 0.78% | agrees 0.78% |  |
 | Renewable.PSSE.WindPlant | reference | agrees 0.02% | agrees 0.00% |  |
-| Solar.PSAT.SolarPQTest | reference | differs 113.44% | agrees 0.12% | OpenModelica, start values (M79) |
-| Solar.PSAT.SolarPVTest | reference | differs 17.59% | agrees 0.14% | OpenModelica, start values (M79) |
+| Solar.PSAT.SolarPQTest | reference | agrees 0.00% | agrees 0.12% |  |
+| Solar.PSAT.SolarPVTest | reference | agrees 0.14% | agrees 0.14% |  |
 | Solar.PowerFactory.DIgSILENT_PV | reference | agrees 0.00% | agrees 0.00% |  |
 | Solar.PowerFactory.ElmVac60Hz | reference | agrees, constant | agrees, constant |  |
 | Solar.PowerFactory.PVD1 | reference | agrees 0.00% | agrees 0.00% |  |
