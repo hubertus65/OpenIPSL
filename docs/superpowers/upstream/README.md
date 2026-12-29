@@ -50,4 +50,4 @@ State on 2026-12-28. All are submitted and merged into `dev/Impact`, which also 
 | `fix/three-phase-test-units` | `three-phase-units.md` | M45 | PR 554 |
 | `fix/cim-start-speed` | `cim-start.md` | M44 | PR 555 |
 
-`modcheck-openipsl-findings.md` is ModCheck PR 77, `openipsl-findings` (H1 to H6).
+`modcheck-openipsl-findings.md` is ModCheck PR 77, `openipsl-findings` (H1 to H6), merged.

@@ -12,7 +12,7 @@
 
 ## State on 2026-12-28
 
-Our pull requests 519 to 521, 524, 527 to 531 and 545 to 555 and ModCheck 77 are open without a review. `dev/Impact` contains all of them and the maintainer's open ones. Impact agrees in 260 of 271 tests and 75 of 79 examples; the 186 unit tests pass in Dymola and Impact.
+Our pull requests 519 to 521, 524, 527 to 531 and 545 to 555 are open without a review. ModCheck PR 77 is reviewed and merged. `dev/Impact` contains all of them and the maintainer's open ones. Impact agrees in 260 of 271 tests and 75 of 79 examples; the 186 unit tests pass in Dymola and Impact.
 
 Found while writing this plan:
 
@@ -110,12 +110,13 @@ M45, M46, M48, M52 and M59 have one thing in common: the start values given in t
 
 ### Task 7: ModCheck: letter case, unrequested names (H7, H8)
 
-**Branch:** `exact-variable-names` from `openipsl-findings` (PR 77), or from `main` if 77 is merged. **Files:** `backends/fmi.py`, `backends/impact.py`, `regression_testing.py`, `case_errors_acceptance.py`, `Documentation.md`.
+**Branch:** `exact-variable-names` from `main`, which has PR 77. **Files:** `backends/fmi.py`, `backends/impact.py`, `regression_testing.py`, `case_errors_acceptance.py`, `Documentation.md`.
 
 - [ ] **Step 1: Failing tests.** With `os.path.normcase` replaced by `str.lower`, as on Windows: `expand_globs(["LOAD.v"], ["LOAD.v", "load.v"])` gives `LOAD.v` alone, and `_excluded("load.v", ["LOAD.*"])` is false. For the steady-state, optimization and `compact` paths: a result with `a[11].b` and `a_11_.b` keeps the first only.
 - [ ] **Step 2: Fix.** `fnmatch.fnmatchcase` for every variable name (`fmi.py:210`, `regression_testing.py:1131, 2331, 2360, 2362`); not for file names. `requested_only()` wherever `server_filter()` is used.
 - [ ] **Step 3: Correct the comment** in `expand_globs`, which says that Impact takes `channel[1]` literally, after one request to the server with each form.
 - [ ] **Step 4: Run** all acceptance scripts of `ci.yml` and ruff. Expected: exit 0. Store `TCSC_Test` and `PVBus_SMIBPSAT` again: no more `tCSC.B` and `load.v`.
+- [ ] **Step 5: Remove the `?11?` rewriting** in `make_case_lists.py` on `dev/Impact`: ModCheck's `main` now takes `a[11].b` as written. Change `test_array_elements_in_impact` first. Expected: `GFL_SteadyStart`, `PNNL_Fault01s` and `LinearVsNonlinearDeadband` give the same results in Impact.
 
 ### Task 8: Merge, run, review, report
 
