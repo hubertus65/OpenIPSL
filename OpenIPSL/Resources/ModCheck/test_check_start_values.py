@@ -2,7 +2,7 @@
 import math
 import unittest
 
-from check_start_values import start_mismatches
+from check_start_values import EXPECTED, reason_for, start_mismatches
 
 S_B = 100e6
 
@@ -47,6 +47,28 @@ class Mismatches(unittest.TestCase):
 
     def test_a_component_without_the_result(self):
         self.assertEqual(self.rows({"A.v_0": 1.0, "v_0": 1.1}, {"v": 1.0, "B.v": 1.0}), [("", "v", "differs")])
+
+
+class Expected(unittest.TestCase):
+    LIST = ({"case": "*_CIM?Startup", "reason": "starts from standstill"},
+            {"case": "*_ULTC", "component": "load", "quantity": "P", "reason": "default voltage"})
+
+    def test_a_motor_start_is_expected(self):
+        self.assertEqual(reason_for("OIPSLT_Machines_PSSE_CIM5Startup", "LOAD", "v", self.LIST), "starts from standstill")
+
+    def test_only_the_named_quantity_of_the_named_component(self):
+        self.assertEqual(reason_for("T_ULTC", "load", "P", self.LIST), "default voltage")
+        self.assertIsNone(reason_for("T_ULTC", "load", "Q", self.LIST))
+        self.assertIsNone(reason_for("T_ULTC", "B1", "P", self.LIST))
+
+    def test_another_model_is_not_expected(self):
+        self.assertIsNone(reason_for("OIPSLT_Wind_GE_WT_Test", "WT", "angle", self.LIST))
+
+    def test_the_file_has_a_reason_for_every_entry(self):
+        self.assertTrue(EXPECTED)
+        for entry in EXPECTED:
+            self.assertTrue(entry["case"] and entry["reason"], entry)
+            self.assertLessEqual(set(entry), {"case", "component", "quantity", "reason"})
 
 
 if __name__ == "__main__":

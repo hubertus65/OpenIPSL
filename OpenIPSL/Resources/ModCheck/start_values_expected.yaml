@@ -1,0 +1,13 @@
+# Differences between given start values and the solution at t = 0 that have a reason (check_start_values.py). Glob patterns; component and
+# quantity (v, angle, P, Q) may be left out.
+- {case: "*_CIM?Startup", reason: "the motor starts from standstill, the power flow is without it"}
+- {case: "*_Microgrids_IEEEMicrogrid_*", quantity: angle, reason: "its two motors stand still at the start"}
+- {case: "*_SourcesWithRealInputs_*", reason: "the source under test replaces the machine of the test base"}
+- {case: "*_Solar_PSAT_Solar??Test", component: "S??", reason: "P_0 and Q_0 are per unit by declaration (M78)"}
+- {case: "*_Solar_PSAT_SolarPQTest", reason: "the load is half of that of the test base"}
+- {case: "*_Wind_PSAT_WT_Test", component: dfig_Turbine, reason: "P_0 and Q_0 are per unit by declaration (M78)"}
+- {case: "*_LoadBusFaultVariants", component: switchedLoad, reason: "switched off at the start"}
+- {case: "*_Branches_Generic_ULTC", component: load, quantity: P, reason: "default voltage of 1 pu, solution 1.0016"}
+- {case: "*_SevenBus_Network", reason: "rounded data: angles by 0.002 rad, powers by 0.02 %"}
+- {case: "*_DAEMode_SMIB_Examples_*", component: "G1*", quantity: P, reason: "rounded data, 0.01 %"}
+- {case: "*_Tutorial_Example_4_*", reason: "open, for the author: load at B03 in the model, at B04 in the data (M76)"}

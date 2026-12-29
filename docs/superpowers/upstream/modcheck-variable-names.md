@@ -10,7 +10,7 @@
 
 **This changes a run:** a name in the wrong letter case matched on Windows, and is now an error when the case is stored.
 
-Tests: seven new checks in `case_errors_acceptance.py`. Checked live: 17 OpenIPSL tests with array elements on Impact.
+Tests: eight new checks in `case_errors_acceptance.py`. Checked live: 17 OpenIPSL tests with array elements on Impact.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 

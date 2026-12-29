@@ -5,7 +5,8 @@
 effects: none, because it is only a guess for the solver; a run that does not start in steady state; or no solution at all in one of
 the tools.
 
-**350 models, 132 rows that differ, in 30 models.** In 241 models some component keeps the default of the library (1 pu at 0 rad); nearly all are buses, where it
+**350 models, 132 rows that differ, in 30 models.** The reasons below are also in `start_values_expected.yaml`, so that the check ends with an
+error only for a new difference. In 241 models some component keeps the default of the library (1 pu at 0 rad); nearly all are buses, where it
 is a guess and does no harm.
 
 ## Errors

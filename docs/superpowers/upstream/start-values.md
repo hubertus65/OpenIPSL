@@ -1,4 +1,4 @@
-**Title:** fix: start values that belong to the power flow, in eight examples and a transformer test
+**Title:** fix: start values that belong to the power flow, in nine examples and a transformer test
 
 **Gist.** All start values of buses, machines and loads were compared with the solution at the first instant. These did not belong to it.
 

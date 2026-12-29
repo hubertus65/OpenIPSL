@@ -5,12 +5,17 @@
 
 A model can start far from the power flow its parameters state, without a message and with the same
 result in every tool. For every component this compares v_0, angle_0, P_0 and Q_0 with its v, angle,
-P and Q at the start.
+P and Q at the start. start_values_expected.yaml has the differences with a known reason; the exit code
+is 1 if there is another one.
 """
 import math
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
+from fnmatch import fnmatchcase
 from pathlib import Path
+
+import yaml
 
 PAIRS = (("v_0", "v", "v"), ("angle_0", "angle", "angle"), ("P_0", "P", "P"), ("Q_0", "Q", "Q"),
          ("_V0", "generator1.Vt", "v"), ("_P0", "P", "P"), ("_Q0", "Q", "Q"),        # the GE turbine
@@ -18,6 +23,7 @@ PAIRS = (("v_0", "v", "v"), ("angle_0", "angle", "angle"), ("P_0", "P", "P"), ("
 DEFAULTS = {"v_0": 1.0, "angle_0": 0.0, "P_0": 1e6, "Q_0": 0.0}      # of Essentials.pfComponent
 BAND = 1e-3             # per unit and rad; powers relative to the base power
 WATT = 1e3              # a power above this is in W or var, below in per unit
+EXPECTED = yaml.safe_load((Path(__file__).parent / "start_values_expected.yaml").read_text())
 
 
 @dataclass
@@ -53,19 +59,29 @@ def start_mismatches(params: dict[str, float], start: dict[str, float], s_b: flo
     return rows
 
 
-def check(directories: list[str]) -> None:
+def reason_for(case: str, component: str, quantity: str, expected: Sequence[dict[str, str]]) -> str | None:
+    named = {"case": case, "component": component, "quantity": quantity}
+    return next((e["reason"] for e in expected if all(fnmatchcase(named[k], e.get(k, "*")) for k in named)), None)
+
+
+def check(directories: list[str]) -> int:
     import numpy as np
+    unexplained = 0
     print("| Case | Component | Quantity | Given | At the start | Kind |\n|---|---|---|---|---|---|")
     for directory in directories:
         for path in sorted(Path(directory).glob("*.npz")):
             with np.load(path) as data:
                 at0 = {k: float(data[k].flat[0]) for k in data.files}
             for r in start_mismatches(at0, at0, at0.get("SysData.S_b", 100e6)):
-                print(f"| {path.stem} | {r.component} | {r.quantity} | {r.given:.6g} | {r.found:.6g} | {r.kind} |")
+                reason = reason_for(path.stem, r.component, r.quantity, EXPECTED) if r.kind == "differs" else None
+                unexplained += r.kind == "differs" and reason is None
+                kind = f"expected: {reason}" if reason else r.kind
+                print(f"| {path.stem} | {r.component} | {r.quantity} | {r.given:.6g} | {r.found:.6g} | {kind} |")
+    print(f"\n{unexplained} without a known reason")
+    return 1 if unexplained else 0
 
 
 def write_cases(source: str) -> None:
-    import yaml
     cases = yaml.safe_load(Path(source).read_text())
     for c in cases["cases"]:
         for key in ("fixed_step", "solver", "compiler_options"):
@@ -77,7 +93,9 @@ def write_cases(source: str) -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
     if sys.argv[1].endswith(".yaml"):
         write_cases(sys.argv[1])
     else:
-        check(sys.argv[1:])
+        sys.exit(check(sys.argv[1:]))

@@ -11,7 +11,7 @@ Commit 0218cd88 changed the limits of the pitch angle from 27 to 0.471 rad, but 
 - If no pitch angle up to `pimax` gives the power at the start, the model stops with a message. It used to scale the power coefficient instead.
 - The start angle `_Ang0` is 0.4212 rad again. The same commit had divided it by 57.3 although it was in radians, so the turbine started away from its power flow.
 - The reactive power command is given in var. Since #396 it is divided by `Qbase`, but was still given per unit, so the reference was 0. The default of `Qbase` is now `GEN_base`, the base of the measured reactive power.
-- `lim_exc_s1` takes the excitation voltage before the limiter. It compared the limited voltage for equality with its limit, which Dymola and OpenModelica decided differently.
+- `lim_exc_s1` takes the excitation voltage before the limiter. It compared the limited voltage for equality with its limit, which Dymola and OpenModelica decided differently. The integrator now stops within 0.001 pu beyond a limit.
 - A `pimax` of a quarter turn or more stops the model: such a value was meant in degrees.
 - New test `WT_GustTest`. The turbine now stays within 1 % of its rated speed, with a pitch angle of 9.6 to 19.2 degrees.
 
