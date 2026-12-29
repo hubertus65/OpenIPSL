@@ -1,4 +1,4 @@
-**Draft issue for OpenIPSL/OpenIPSL** (not posted)
+**OpenIPSL issue 563** (posted 2026-12-29)
 
 **Title:** Examples.Microgrids.IEEEMicrogrid: is `Cdc = 1e-6` F intended?
 

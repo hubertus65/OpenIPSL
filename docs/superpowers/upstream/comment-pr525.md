@@ -1,4 +1,4 @@
-**Draft comment for upstream PR 525** (not posted)
+**Comment on upstream PR 525** (posted 2026-12-29)
 
 `Tests.Controls.PSSE.ES.AC7B_FEX` does not start in Modelon Impact, while Dymola and OpenModelica run it and agree. The cause is the start value
 of the exciter voltage in `AC7B`: `EFD(start=Efd0)` in `rotatingExciterWithDemagnetizationVarLim`. With `K_C = 1.1` it is 1.317 pu, so the input

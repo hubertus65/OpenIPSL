@@ -19,6 +19,8 @@ The examples and tests with this machine run in Dymola with the same results as 
 
 Run in Dymola 2027x, OpenModelica 1.27.1 and Modelon Impact. Not compared with PSAT.
 
+PR #560 also edits `Order4.mo` (frame and documentation). The two merge without a conflict.
+
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 https://claude.ai/code/session_01UmNZkR1a9GQBDoVAxwFbV9
