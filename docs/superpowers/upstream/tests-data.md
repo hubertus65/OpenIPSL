@@ -6,6 +6,7 @@
 
 - `Tests.Events.TestBreaker`: impedances instead of constant-power loads. With the breaker open a constant-power load has no solution, and the test stopped at 0.1 s in every tool.
 - `AVRTypeII_OEL_Test` and `ThreeWindingTransformer_Test`: load steps in var instead of per unit. The over-excitation limiter now acts. Its step is 9 Mvar; the 3.2 pu written there has no solution for a 20 MVA machine.
+- `ThreeWindingTransformer_Test`: loads and machine in MW. Their values are per unit on 100 MVA and were converted as if in MVA, so the test ran at a hundredth of its power. The machine now starts at exactly the power flow given for it, 0.0801245 + j0.0592517 pu.
 - `Tests.BaseClasses.SMIB`: fault impedance 1e-6 instead of `eps`.
 - `Tests/GFCs/GFMs/Limiters` is removed: no `package.mo`, not in `package.order`, and the same tests are in `REGFMA1.Components.PQLimitersAndCntrlSchemes`.
 - The changed tests describe their loads, load steps and fault impedance.

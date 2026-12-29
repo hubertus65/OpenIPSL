@@ -25,15 +25,14 @@ OpenIPSL.Tests.ThreePhase.IEEE4:
   variables: [InfiniteBus.P, InfiniteBus.Q, Bus4.Va, Bus4.Vb, Bus4.Vc]
 OpenIPSL.Tests.ThreePhase.IEEE4_MonoTri:
   variables: [infiniteBus.P, infiniteBus.Q, Bus3.Va, Bus3.Vb, Bus3.Vc]
-  openmodelica_options: [--tearingMethod=minimalTearing]      # M50
+  # With its default tearing OpenModelica starts from another solution than Dymola and Impact, without a message (FINDINGS.md, M50).
+  openmodelica_options: [--tearingMethod=minimalTearing]
 # The model asks for it: with its default tearing omc stops at initialization.
 OpenIPSL.Tests.FACTS.PSAT.tcsc_alpha_4bus:
   openmodelica_options: [--tearingMethod=minimalTearing]
-# With its default tearing OpenModelica starts this one and IEEE4_MonoTri from another solution of the initial equations than Dymola and
-# Impact, without a message; with minimal tearing it finds theirs (FINDINGS.md, M50). The variables show whether the limiter acts.
+# The variables show whether the limiter acts.
 OpenIPSL.Tests.Controls.PSAT.OEL.AVRTypeII_OEL_Test:
   variables: [bus1.v, bus4.v, generator.vf, oXL.v_ref, oXL.field_current.ifield]
-  openmodelica_options: [--tearingMethod=minimalTearing]
 # The script takes the buses only, because these extend another test; the stabilizer is what they test.
 OpenIPSL.Tests.Controls.PSSE.PSS.RampTrackingFilter.PSS2A_Bypass:
   variables: [constantLoad.v, GEN1.v, constantLoad.angle, pSS2A.VOTHSG, gENROE.SPEED, gENROE.PELEC, eSST1A.EFD]

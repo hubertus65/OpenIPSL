@@ -633,8 +633,6 @@ cases:
   - generator.vf
   - oXL.v_ref
   - oXL.field_current.ifield
-  compiler_options:
-  - --tearingMethod=minimalTearing
 - name: OIPSLT_Controls_PSAT_PSS_PSSTypeIII_LagLimWindupGuard
   enabled: true
   model: OpenIPSL.Tests.Controls.PSAT.PSS.PSSTypeIII_LagLimWindupGuard
